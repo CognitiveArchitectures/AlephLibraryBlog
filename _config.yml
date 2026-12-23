@@ -1,0 +1,23 @@
+title: Aleph Personal Library
+description: "A personal library for iPhone and iPad that gives you back what you read: your books, your highlights, your language."
+author: Cognitive Architectures S.A.S.
+lang: en
+app_store_url: ""
+perfil_ejemplo: ""
+turnstile_sitekey: "0x4AAAAAAF8INclDTH43zm0L"
+url: "https://alephlibrary.com"
+baseurl: ""
+permalink: /:title/
+markdown: kramdown
+timezone: America/Puerto_Rico
+plugins:
+  - jekyll-sitemap
+include:
+  - .well-known
+cloudkit:
+  container: "iCloud.ThinkBigApps.Aleph-Personal-Library"
+  environment: "production"
+  token: "2e56256f7bfb04a4cdc8e5f7b50c87bb3625240101e33d96cd0b066af8e5a171"
+exclude:
+  - README.md
+  - .gitignore

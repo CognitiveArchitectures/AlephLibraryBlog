@@ -1,0 +1,2194 @@
+---
+layout: default
+title: Aleph
+description: "A reader's profile on Aleph."
+permalink: /404.html
+noindex: true
+auto_idioma: true
+---
+<style>
+  .lector{padding:clamp(40px,7vw,80px) 0;position:relative;z-index:2}
+  .lector .wrap{max-width:720px}
+  .lec-cover{width:100%;aspect-ratio:3/1;max-width:100%;object-fit:cover;border-radius:14px;display:block;margin-bottom:16px}
+  .lec-head{display:flex;gap:20px;align-items:center}
+  .lec-avatar{width:88px;height:88px;border-radius:50%;flex:none;object-fit:cover;background:var(--rubric);
+    color:var(--paper);display:flex;align-items:center;justify-content:center;
+    font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:34px;font-weight:700}
+  .lec-name{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:clamp(28px,5vw,38px);font-weight:700;
+    letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0;max-width:none;text-align:left}
+  .lec-alias{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px;color:var(--ink-soft);margin-top:4px}
+  .lec-id{flex:1;min-width:0}
+  .lec-racha{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:8px 12px;background:var(--surface);border:1px solid var(--hair);border-radius:14px}
+  .lec-racha svg{width:22px;height:22px;fill:var(--gold)}
+  .lec-racha .n{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .lec-racha .d{font-size:11px;color:var(--ink-soft)}
+  .lec-bio{margin-top:20px;font-size:17px;color:var(--ink);max-width:60ch;text-wrap:pretty}
+  .lec-place{margin-top:6px;font-size:14px;color:var(--ink-faint)}
+  .lec-now{margin-top:24px;padding:16px 18px;background:var(--surface);border:1px solid var(--hair);border-radius:16px}
+  .lec-now .t{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:20px;font-weight:600;margin-top:4px;line-height:1.25;text-wrap:balance}
+  .lec-libro{display:flex;gap:14px;align-items:flex-start;margin-top:10px}
+  .lec-libro .lomo{flex:none;width:34px;aspect-ratio:.7;border-radius:3px;margin-top:3px;box-shadow:inset 3px 0 0 rgba(0,0,0,.18),0 4px 10px -5px rgba(0,0,0,.4)}
+  .lec-libro .x{flex:1;min-width:0}
+  .lec-libro .x>.t:first-child,.lec-libro .x>.r:first-child{margin-top:0}
+  .lec-also-list .lec-libro{margin-top:0}
+  .lec-also-list .lec-libro .lomo{width:22px;margin-top:2px}
+  .bg-mas .lec-libro .lomo{width:24px}
+  .lec-libro .lomo{position:relative;overflow:hidden}
+  .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+  .lec-blogbtn{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:16px 0 2px;padding:9px 16px;border:1.5px solid var(--hair);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600}
+  .lec-blogbtn:hover{border-color:var(--ink-soft)}
+  .lec-blogbtn .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lec-blogbtn .n{font-family:ui-monospace,monospace;font-size:12px;font-weight:400;color:var(--ink-soft)}
+  .bg-mas a.lec-now,.bg-mas a.lec-cifras{color:inherit;text-decoration:none;cursor:pointer}
+  .bg-mas a.lec-now:hover .t,.bg-mas a.lec-cifras:hover .n{text-decoration:underline;text-underline-offset:3px}
+  .lec-avatar.hoy{box-shadow:0 0 0 3px var(--paper),0 0 0 6px #5FA36F}
+  .lec-stars{color:var(--gold);letter-spacing:2px;font-size:15px;margin-top:6px}
+  .lec-pienso2{position:relative;margin-top:14px;padding:16px 18px 16px 20px;border-radius:14px;
+    background:color-mix(in srgb,var(--rubric) 7%,transparent);border:1px solid color-mix(in srgb,var(--rubric) 18%,transparent)}
+  .lec-pienso2:first-of-type{margin-top:0}
+  .lec-pienso2::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--rubric)}
+  .lec-pienso2 .ey{display:flex;align-items:center;gap:6px;font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;color:var(--rubric)}
+  .lec-pienso2 .ey svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .lec-pienso2 .ey .f{margin-left:auto;letter-spacing:.04em;color:var(--ink-faint)}
+  .lec-pienso2 .q{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:19px;line-height:1.42;margin-top:8px;text-wrap:pretty}
+  .lec-apr{display:flex;flex-wrap:wrap;gap:10px}
+  .lec-apr>.lec-apr-c{flex:1 1 150px;min-width:0}
+  .lec-apr-c{--c:var(--rubric);text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 14px 12px;border-radius:14px;
+    background:color-mix(in srgb,var(--c) 9%,transparent);border:1px solid var(--hair);transition:border-color .15s,transform .15s}
+  .lec-apr-c:hover{transform:translateY(-1px)}
+  .lec-apr-c.on{border-color:var(--c)}
+  .lec-apr-c .n{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .lec-apr-c .l{font-size:13px;color:var(--ink-soft);margin-top:2px}
+  .lec-apr-c .p{font-family:ui-monospace,monospace;font-size:10.5px;color:var(--c);margin-top:6px;line-height:1.4}
+  .lec-apr-i{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-top:10px;padding:14px;border-radius:14px;
+    background:color-mix(in srgb,#6E8CB0 8%,transparent);border:1px solid var(--hair)}
+  .lec-apr-i .t{font-weight:600;font-size:14.5px}
+  .lec-apr-i .b{display:flex;gap:2px;height:8px;margin-top:8px}
+  .lec-apr-i .b span{background:#6E8CB0;border-radius:4px;min-width:6px}
+  .lec-apr-i .p{font-family:ui-monospace,monospace;font-size:10.5px;color:var(--ink-soft);margin-top:6px}
+  .lec-apr-x{font-size:13px;color:var(--ink-faint);margin-top:10px;min-height:1.4em;text-wrap:pretty}
+  @media (prefers-reduced-motion:reduce){.lec-apr-c{transition:none}.lec-apr-c:hover{transform:none}}
+  .lec-pienso .q{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:18px;line-height:1.4}
+  .lec-resp{margin-top:10px;padding-left:12px;border-left:2px solid var(--acento,var(--ink-soft))}
+  .lec-resp.dis{border-left-color:var(--hair)}
+  .lec-resp .e{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .lec-resp .c{font-family:ui-serif,Georgia,serif;font-style:italic;font-size:15px;color:var(--ink-soft);margin-top:2px}
+  .lec-resp .f{font-size:13px;font-weight:600;margin-top:2px}
+  .lec-now .a{font-size:14px;color:var(--rubric)}
+  .lec-now .b{font-size:14px;color:var(--ink-soft);font-style:italic;margin-top:8px;text-wrap:pretty}
+  button.lec-spine{border:0;padding:0;cursor:pointer;font:inherit;text-align:left;width:100%}
+  button.lec-spine[disabled]{cursor:default}
+  .lec-spine.sel{outline:2px solid var(--ink);outline-offset:2px}
+  .lec-spine .q{position:absolute;top:4px;right:6px;color:#fff;font-size:12px;font-family:ui-serif,Georgia,serif;font-weight:700}
+  .lec-hint{font-size:12px;color:var(--ink-faint);margin-top:8px}
+  .lec-why{margin-top:12px}
+  .lec-cita{padding-left:16px;border-left:2px solid var(--acento,var(--rubric))}
+  .lec-cita + .lec-cita{margin-top:24px}
+  .lec-cita .q{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:18.5px;line-height:1.5;text-wrap:pretty}
+  .lec-cita .f{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink-faint);margin-top:8px}
+  .lec-mas{margin-top:14px;background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--acento,var(--rubric));cursor:pointer}
+  body.en-blog nav.links a.nl{display:none}
+  .lector .wrap.bg-ancho{max-width:1160px}
+  .bg{display:grid;grid-template-columns:264px minmax(0,1fr);gap:clamp(40px,6vw,84px);align-items:start}
+  .bg-riel{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow-y:auto;scrollbar-width:none;display:grid;gap:26px;font-size:15px;line-height:1.5}
+  .bg-riel::-webkit-scrollbar{display:none}
+  .bg-main{min-width:0}
+  .bg-quien{display:grid;gap:12px;text-decoration:none;color:inherit}
+  .bg-avatar{width:84px;height:84px;font-size:30px}
+  img.lec-avatar{background:var(--surface-2)}
+  .bg-nombre{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-.012em;line-height:1.15;text-wrap:balance}
+  .bg-quien .lec-alias{font-size:12.5px;margin-top:3px}
+  .bg-bio{margin-top:12px;color:var(--ink-soft);text-wrap:pretty}
+  .bg-redes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .bg-redes a{width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--hair);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
+    font-family:ui-monospace,monospace;font-size:10px;text-decoration:none;transition:color .2s,border-color .2s}
+  .bg-redes a:hover{color:var(--ink);border-color:var(--ink-soft)}
+  .bg-mas{display:grid;gap:18px;padding-top:22px;border-top:1px solid var(--hair)}
+  .bg-mas .lec-now{margin:0;padding:0;background:none;border:0;border-radius:0}
+  .bg-mas .lec-now .t{font-size:17px;line-height:1.25}
+  .bg-mas .lec-now .eyebrow{font-size:10.5px;letter-spacing:.2em;color:var(--ink-faint)}
+  .bg-mas .lec-now .a{font-size:13px;color:var(--ink-soft)}
+  .bg-mas .lec-now .b{font-size:13px}
+  .bg-mas .lec-also{font-size:13px;color:var(--ink-soft)}
+  .bg-mas .lec-cifras{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:6px;margin:0;padding:0;border:0;text-align:left}
+  .bg-mas .lec-cifras div{text-align:left}
+  .bg-mas .lec-cifras>div{display:flex;align-items:baseline;gap:7px}
+  .bg-mas .lec-cifras .n{font-size:15px;font-weight:700;white-space:nowrap}
+  .bg-mas .lec-cifras .l{font-size:13px;color:var(--ink-soft)}
+  .bg-gustos{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:13.5px;color:var(--ink-soft)}
+  .bg-gustos .eyebrow{flex-basis:100%;font-size:10.5px;letter-spacing:.2em;color:var(--ink-faint)}
+  .bg-ver{margin:0;font-size:13.5px;text-decoration:none;color:var(--ink-soft)}
+  .bg-ver:hover{color:var(--ink)}
+  .bg-linea{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
+  .bg-share{padding:6px 13px;font-size:13px;color:var(--ink-soft)}
+  .bg-h{font-family:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif;font-size:clamp(40px,6.4vw,68px);font-weight:700;letter-spacing:-.028em;line-height:1.02;max-width:none;margin:12px 0 0;text-wrap:balance;overflow-wrap:anywhere}
+  .bg-sub{font-family:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif;font-style:italic;font-size:clamp(18px,2.2vw,21px);line-height:1.4;color:var(--ink-soft);margin-top:14px;max-width:44ch;text-wrap:pretty}
+  .bg-contenido{margin-top:clamp(28px,4vw,44px);min-width:0;max-width:100%}
+  .bg-filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:18px}
+  .bg-filtros::-webkit-scrollbar{display:none}
+  .bg-chip{flex:none;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;line-height:1.3;padding:6px 12px;border-radius:999px;border:1px solid var(--hair-strong);background:none;color:var(--ink-soft);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+  .bg-chip:hover{color:var(--ink);border-color:var(--ink-soft)}
+  .bg-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .bg-chip i{font-style:normal;opacity:.55;margin-left:6px}
+  .bg-lista{list-style:none;margin:0;padding:0}
+  .bg-anio{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:.2em;color:var(--acento,var(--rubric));padding:26px 0 10px;border-top:1px solid var(--hair)}
+  .bg-anio:first-child{padding-top:18px}
+  .bg-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;column-gap:18px;padding:22px 0;border-top:1px solid var(--hair);text-decoration:none;color:inherit}
+  .bg-anio + li .bg-item{border-top:0;padding-top:6px}
+  .bg-f{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--ink-faint);padding-top:9px;white-space:nowrap}
+  .bg-x{min-width:0}
+  .bg-t{font-family:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif;font-size:clamp(23px,2.6vw,28px);font-weight:600;letter-spacing:-.014em;line-height:1.16;text-wrap:balance;transition:color .2s}
+  .bg-item:hover .bg-t{color:var(--rubric)}
+  .bg-e{font-size:16px;line-height:1.5;color:var(--ink-soft);margin-top:8px;text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .bg-m{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:10px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink-faint)}
+  .bg-m .solo-tel{display:none}
+  .bg-p{width:128px;aspect-ratio:4/3;max-width:100%;object-fit:cover;border-radius:10px;background:var(--surface-2);margin-top:6px}
+  .bg-vacio{color:var(--ink-soft);padding:22px 0;border-top:1px solid var(--hair)}
+  .bg-cargando{display:grid;gap:30px;padding-top:24px;border-top:1px solid var(--hair)}
+  .bg-cargando i{display:block;height:58px;border-radius:10px;background:var(--surface-2);opacity:.7}
+  .bg-pie{margin-top:12px}
+  .bg-pie .lec-note{margin-top:20px}
+  .ent-autor{display:none;gap:10px;align-items:center;color:var(--ink-soft);font-size:14px;text-decoration:none;margin-top:16px}
+  .ent-autor img,.ent-autor .lec-avatar{width:28px;height:28px;font-size:11px}
+  .ent-volver{color:var(--ink-soft);font-size:14px;text-decoration:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ent-volver:hover{color:var(--ink)}
+  .ent-h{font-family:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif;font-size:clamp(34px,5vw,54px);font-weight:700;letter-spacing:-.024em;line-height:1.06;max-width:none;margin:22px 0 0;text-wrap:balance;overflow-wrap:anywhere}
+  .ent-meta{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:14px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--ink-faint)}
+  .ent-cuerpo{margin-top:30px;max-width:66ch}
+  .ent-acciones{margin-top:30px}
+  .bg-sigue{margin-top:44px}
+  .bg-sigue .eyebrow{display:block;margin-bottom:14px;color:var(--ink-faint);font-size:11px}
+  .bg-sigue .bg-t{font-size:21px}
+  .bg-sigue .bg-e{font-size:15px;-webkit-line-clamp:2}
+  .bg-sigue .bg-item{grid-template-columns:64px minmax(0,1fr);padding:16px 0}
+  .bg-sigue .bg-f{padding-top:6px}
+  @media(max-width:900px){
+    .bg{display:flex;flex-direction:column;align-items:stretch;gap:0}
+    .bg-riel,.bg-main{display:contents}
+    .bg-cab{order:1}
+    .bg-id{order:2;margin-top:24px}
+    .bg-contenido{order:3}
+    .bg-mas{order:4;margin-top:36px}
+    .en-entrada .bg-contenido{order:2}
+    .en-entrada .bg-id{order:3;margin-top:44px;padding-top:26px;border-top:1px solid var(--hair)}
+    .ent-autor{display:inline-flex}
+    .bg-quien{grid-template-columns:auto minmax(0,1fr);align-items:center}
+    .bg-avatar{width:56px;height:56px;font-size:21px}
+    .bg-bio{margin-top:10px}
+    .bg-riel,.bg-id{font-size:15px;line-height:1.5}
+  }
+  @media(max-width:600px){
+    .bg-item{grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:18px 0}
+    .bg-f{display:none}
+    .bg-m .solo-tel{display:inline}
+    .bg-p{width:84px;margin-top:4px}
+    .bg-e{font-size:15px}
+    .bg-sigue .bg-item{grid-template-columns:minmax(0,1fr)}
+  }
+  .md{font-family:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif;font-size:18.5px;line-height:1.65;color:var(--ink)}
+  .md p{margin:0 0 16px;text-wrap:pretty}
+  .md>p:first-child{display:flow-root}
+  .md>p:first-child::first-letter{float:left;font-size:3.05em;line-height:.86;font-weight:700;padding:.07em .09em 0 0;color:var(--acento,var(--rubric))}
+  .md del{color:var(--ink-faint)}
+  .md .md-mate{white-space:pre-wrap}
+  .md .md-nota{font-family:ui-monospace,monospace;font-size:.62em;line-height:0;vertical-align:super;margin-left:1px}
+  .md .md-nota a{text-decoration:none;color:var(--acento,var(--rubric));scroll-margin-top:96px}
+  .md .md-refs{list-style:none;margin:0 0 16px;padding:0;font-size:16px;line-height:1.5}
+  .md .md-refs li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px;margin:0;padding:14px 0;border-top:1px solid var(--hair);scroll-margin-top:84px}
+  .md .md-refs li:target{background:color-mix(in srgb,var(--acento,var(--rubric)) 10%,transparent)}
+  .md .md-refs .n{font-family:ui-monospace,monospace;font-size:12px;padding-top:4px;text-decoration:none;color:var(--acento,var(--rubric))}
+  .md .md-refs cite{display:block;margin-top:5px;font-family:-apple-system,sans-serif;font-style:normal;font-size:13px;color:var(--ink-soft)}
+  .md h2,.md h3,.md h4{font-weight:700;letter-spacing:-.01em;margin:26px 0 10px;line-height:1.2}
+  .md h2{font-size:26px}.md h3{font-size:21px}.md h4{font-size:18px}
+  .md blockquote{margin:0 0 16px;padding-left:14px;border-left:3px solid var(--rubric);font-style:italic;color:var(--ink-soft)}
+  .md ul,.md ol{margin:0 0 16px;padding-left:22px}.md li{margin-bottom:6px}
+  .md hr{border:none;border-top:1px solid var(--hair);margin:26px 0}
+  .md code{font-family:ui-monospace,monospace;font-size:.85em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+  .md a{color:var(--rubric);text-underline-offset:2px}
+  .md .md-img{max-width:100%;height:auto;border-radius:10px;margin:6px 0 18px}
+  .md .md-code{margin:0 0 16px;padding:12px 14px;background:var(--surface-2);border-radius:10px;overflow-x:auto}
+  .md .md-code code{background:none;padding:0;font-size:13px;white-space:pre}
+  .md .md-card{display:block;margin:6px 0 18px;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;text-decoration:none;color:var(--ink)}
+  .md .md-card-t{font-weight:600;font-size:15px}
+  .md .md-card-s{font-size:13px;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
+  .md .md-video{padding:0;overflow:hidden}
+  .md .md-video .md-card-t{padding:10px 14px}
+  .md .md-thumb{display:block;position:relative;width:100%;aspect-ratio:16/9;max-width:100%;padding:0;border:0;background:var(--surface-2);cursor:pointer}
+  .md iframe.md-thumb{cursor:auto;background:#000}
+  .md .md-thumb:hover .md-play{background:var(--rubric)}
+  .md .md-abrir{display:block;text-decoration:none;color:inherit}
+  .md .md-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .md .md-play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .md .md-interna .md-card-s{font-family:ui-monospace,monospace;font-size:11px;margin:0 0 2px}
+  .lec-card .m,.lec-item .m{font-size:16px;font-weight:600;margin-top:8px;text-wrap:pretty}
+  .lec-block{margin-top:52px}
+  .lec-block h2{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:16px}
+  .lec-item{padding:18px 0;border-top:1px solid var(--hair)}
+  .lec-item:first-of-type{border-top:0;padding-top:2px}
+  .lec-item:last-child{padding-bottom:0}
+  .lec-spines{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .lec-spine{position:relative;aspect-ratio:.7;max-width:100%;border-radius:6px;overflow:hidden;
+    box-shadow:0 6px 14px -6px rgba(0,0,0,.35);display:flex;align-items:flex-end}
+  .lec-spine::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:rgba(0,0,0,.18)}
+  .lec-spine span{position:relative;padding:8px 8px 8px 10px;color:rgba(255,255,255,.96);
+    font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:12.5px;font-weight:700;line-height:1.2;
+    display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+  .lec-card{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:16px 18px}
+  .lec-card + .lec-card{margin-top:12px}
+  .lec-stats .lec-card,.lec-awards .lec-card{margin-top:0}
+  .lec-card .k,.lec-item .k{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+  .lec-card .q,.lec-item .q{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:19px;line-height:1.45;margin-top:8px;text-wrap:pretty}
+  .lec-card .o,.lec-item .o{font-size:15px;color:var(--ink-soft);margin-top:10px;padding-left:12px;border-left:2px solid var(--acento,var(--rubric));text-wrap:pretty}
+  .lec-interes .m{margin-top:0}
+  .lec-interes .k{margin-top:6px;letter-spacing:.04em;text-transform:none}
+  .lec-sub{font-size:14px;color:var(--ink-soft);margin-top:6px}
+  .lec-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .lec-tag{border-radius:999px;font-weight:600;border:1px solid}
+  .lec-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .lec-stat .n{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:28px;font-weight:700;color:var(--acento,var(--rubric))}
+  .lec-stat .l{font-size:13.5px;color:var(--ink-soft)}
+  .lec-awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:20px 24px}
+  .lec-award{display:flex;gap:12px;align-items:flex-start;min-width:0}
+  .lec-award .ic{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;
+    background:color-mix(in srgb,var(--acento,var(--rubric)) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acento,var(--rubric)) 30%,transparent)}
+  .lec-award .ic.sin::before{content:"✦";color:var(--acento,var(--rubric))}
+  .lec-award .x{min-width:0}
+  .lec-award .t{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:16.5px;font-weight:700;line-height:1.25;margin-top:3px;text-wrap:balance}
+  .lec-award .d{font-size:13.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px;text-wrap:pretty}
+  .lec-awards{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 12px}
+  button.lec-award{flex-direction:column;align-items:center;text-align:center;background:none;border:0;padding:6px 2px;font:inherit;color:inherit;cursor:pointer;border-radius:14px}
+  button.lec-award:hover .ic,button.lec-award:focus-visible .ic{transform:scale(1.06)}
+  button.lec-award:focus-visible{outline:2px solid var(--acento,var(--rubric));outline-offset:2px}
+  .lec-award .ic{width:56px;height:56px;color:var(--acento,var(--rubric));transition:transform .15s ease}
+  .lec-award .ic svg{width:26px;height:26px}
+  button.lec-award .t{font-size:13.5px;margin-top:6px}
+  .lec-lg-fondo{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:color-mix(in srgb,var(--ink) 38%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:lgIn .18s ease}
+  .lec-lg{background:var(--paper,var(--bg));color:var(--ink);border-radius:22px;max-width:340px;width:100%;padding:30px 26px 22px;text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.25);animation:lgUp .22s cubic-bezier(.2,.8,.2,1)}
+  .lec-lg .ic{width:96px;height:96px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--acento,var(--rubric));
+    background:color-mix(in srgb,var(--acento,var(--rubric)) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acento,var(--rubric)) 30%,transparent)}
+  .lec-lg .ic svg{width:44px;height:44px}
+  .lec-lg .t{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:23px;font-weight:700;line-height:1.2;margin-top:18px;text-wrap:balance}
+  .lec-lg .d{font-size:15px;line-height:1.5;color:var(--ink-soft);margin-top:8px;text-wrap:pretty}
+  .lec-lg button{margin-top:20px;background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--acento,var(--rubric));cursor:pointer;padding:6px 12px}
+  @keyframes lgIn{from{opacity:0}to{opacity:1}}
+  @keyframes lgUp{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.lec-lg-fondo,.lec-lg{animation:none}}
+  .lec-estantes .q{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:19px;margin-bottom:6px}
+  .lec-shelf{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 2.6rem;align-items:center;gap:12px;margin-top:9px}
+  .lec-shelf .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lec-shelf .bar{height:6px;border-radius:999px;background:var(--hair);overflow:hidden}
+  .lec-shelf .bar i{display:block;height:100%;border-radius:999px;background:var(--acento,var(--rubric))}
+  .lec-shelf .n{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-soft);text-align:right}
+  .lec-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .lec-link{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--hair);
+    border-radius:12px;text-decoration:none;min-width:0}
+  .lec-link b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;
+    align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:10.5px}
+  .lec-link span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .lec-linea{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .lec-linea a{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-width:0;font-size:14px;color:var(--ink);text-decoration:none;
+    padding:4px 12px 4px 4px;background:var(--surface);border:1px solid var(--hair);border-radius:999px;white-space:nowrap;transition:border-color .2s}
+  .lec-linea a:hover{border-color:var(--ink-soft)}
+  .lec-linea span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .lec-linea b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;
+    justify-content:center;font-family:ui-monospace,monospace;font-size:9.5px}
+  .lec-blogrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;text-decoration:none}
+  .lec-blogrow .t{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:19px;font-weight:700}
+  .lec-blogrow .x{font-size:13.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lec-blogrow .n{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-soft)}
+  .lec-tabs2{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:6px}
+  .lec-tabs2 button{background:none;border:0;padding:0 0 3px;font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:22px;
+    color:var(--ink-faint);cursor:pointer;white-space:nowrap}
+  .lec-tabs2 button.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--acento,var(--rubric))}
+  .lec-sub2{font-size:13px;color:var(--ink-faint);margin-bottom:18px}
+  button.lec-tag{cursor:pointer;font-family:inherit}
+  .lec-pct{font-size:14px;color:var(--ink-soft);margin-top:10px}
+  .lec-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));margin-top:22px;padding:12px 0;
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);width:100%;background:none;border-left:0;border-right:0;
+    font:inherit;color:inherit;cursor:pointer}
+  .lec-cifras div{text-align:center;min-width:0}
+  .lec-cifras .n{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+  .lec-cifras .l{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lec-cifras svg{width:15px;height:15px;fill:var(--gold);vertical-align:-1px;margin-left:2px}
+  .lec-now .r{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.14em;color:var(--acento,var(--rubric));margin-top:6px}
+  .lec-now .p{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:ui-monospace,monospace;font-size:11px;color:var(--ink-faint)}
+  .lec-now .p span{flex:1;height:5px;border-radius:999px;background:var(--hair);overflow:hidden}
+  .lec-now .p i{display:block;height:100%;background:var(--acento,var(--rubric))}
+  .lec-also{margin-top:10px;background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--acento,var(--rubric));cursor:pointer}
+  .lec-also-list{margin-top:8px}
+  .lec-also-list .row{padding:10px 0;border-top:1px solid var(--hair)}
+  .lec-also-list .row:first-child{border-top:0}
+  .lec-also-list .t{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:16px;font-weight:600}
+  .lec-also-list .a{font-size:13px;color:var(--ink-soft)}
+  .lec-anio .fr{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:21px;line-height:1.3;text-wrap:balance}
+  .lec-anio .ok{font-size:13px;color:var(--ink-soft);margin-top:4px}
+  .lec-semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:16px;text-align:center}
+  .lec-semana .c{width:32px;height:32px;margin:0 auto;border-radius:50%;border:3px solid var(--hair);display:flex;align-items:center;
+    justify-content:center;font-family:ui-monospace,monospace;font-size:10px;color:var(--ink-soft);box-sizing:border-box}
+  .lec-semana .c.si{border-color:var(--rubric);color:var(--rubric);font-size:13px}
+  .lec-semana .c.al{border-color:var(--gold)}
+  .lec-semana .c svg{width:14px;height:14px;fill:var(--rubric)}
+  .lec-semana .d{font-size:12px;color:var(--ink-soft);margin-top:4px}
+  .lec-semana .d.hoy{color:var(--acento,var(--rubric));font-weight:700}
+  .lec-minis{display:flex;gap:16px;margin-top:14px}
+  .lec-minis div{flex:1}.lec-minis .n{font-size:18px;font-weight:700}.lec-minis .l{font-size:12px;color:var(--ink-soft)}
+  .lec-tabs{display:flex;gap:16px;margin-top:18px}
+  .lec-tabs button{background:none;border:0;padding:0 0 3px;font:inherit;font-size:15px;color:var(--ink-faint);cursor:pointer}
+  .lec-tabs button.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--acento,var(--rubric))}
+  .lec-top{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .lec-top .av{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:ui-serif,Georgia,serif;font-size:12px;font-weight:700}
+  .lec-top .lo{flex:none;width:22px;height:31px;border-radius:3px}
+  .lec-top .x{flex:1;min-width:0}
+  .lec-top .h{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+  .lec-top .h span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lec-top .h span:last-child{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-soft)}
+  .lec-top .bar{height:4px;border-radius:999px;background:var(--hair);margin-top:5px;overflow:hidden}
+  .lec-top .bar i{display:block;height:100%;background:var(--gold)}
+  .lec-top:first-of-type .bar i{background:var(--acento,var(--rubric))}
+  .lec-ctx{font-size:14px;color:var(--ink-soft);margin-top:14px;text-wrap:pretty}
+  dialog.lec-modal{margin:auto;inset:0;width:min(560px,calc(100vw - 32px));max-height:min(80vh,760px);border:1px solid var(--hair);border-radius:20px;
+    padding:0;background:var(--paper);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+  dialog.lec-modal::backdrop{background:rgba(20,16,12,.45)}
+  .lec-despliegue{margin-top:12px;border:1px solid var(--hair);border-radius:16px;background:var(--paper);overflow:hidden;animation:lecBaja .22s ease-out}
+  .lec-despliegue .lec-modal-h{position:static}
+  @keyframes lecBaja{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.lec-despliegue{animation:none}}
+  .lec-modal-h{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--paper);border-bottom:1px solid var(--hair)}
+  .lec-modal-h .t{flex:1;font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:18px;font-weight:700;min-width:0}
+  .lec-x{background:var(--surface);border:1px solid var(--hair);border-radius:999px;width:32px;height:32px;font-size:18px;line-height:1;cursor:pointer;color:var(--ink)}
+  .lec-modal-b{padding:18px}
+  .lec-modal-b > * + *{margin-top:16px}
+  .lec-modal-b .k{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+  .lec-modal-b .m{font-size:17px;font-weight:600;text-wrap:pretty}
+  .lec-modal-b .q{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:19px;line-height:1.42;text-wrap:pretty}
+  .lec-modal-b .o{font-size:15px;color:var(--ink-soft);text-wrap:pretty}
+  .lec-meses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:110px}
+  .lec-meses div{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
+  .lec-meses i{display:block;width:100%;border-radius:3px;background:var(--gold);min-height:3px}
+  .lec-meses i.cero{background:var(--hair)}.lec-meses i.ahora{background:var(--acento,var(--rubric))}
+  .lec-meses i.cum3{background:#7FA88B}.lec-meses i.cum2{background:#9A968F}.lec-meses i.cum1{background:#C08BA0}
+  .lec-meses span{font-family:ui-monospace,monospace;font-size:10px;color:var(--ink-soft)}
+  .lec-leyenda{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--ink-soft)}
+  .lec-leyenda span{display:flex;align-items:center;gap:5px}
+  .lec-leyenda i{width:10px;height:10px;border-radius:2px;flex:none}
+  .lec-rotulo{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-top:20px}
+  .lec-now-det{margin-top:14px;border-top:1px solid var(--hair);padding-top:12px}
+  .lec-now-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
+  .lec-now-stats .n{font-size:17px;font-weight:600}
+  .lec-now-stats .l{font-size:12px;color:var(--ink-soft)}
+  .lec-chips{display:flex;gap:7px;flex-wrap:wrap}
+  .lec-chips .e{flex-basis:100%;font-size:12px;color:var(--ink-soft);margin-bottom:2px}
+  .lec-chips span.c{font-size:12px;background:var(--surface);border:1px solid var(--hair);padding:5px 10px;border-radius:20px}
+  .lec-fila{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--hair);font-size:14px}
+  .lec-fila:first-of-type{border-top:0}
+  .lec-fila .s{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-soft);white-space:nowrap}
+  .lec-fila .f{color:var(--ink-faint)}
+  .lec-cta{margin-top:52px;padding:26px;border-radius:20px;background:var(--surface);border:1px solid var(--hair);text-align:center}
+  .lec-cta p{color:var(--ink-soft);font-size:16px;max-width:46ch;margin:0 auto 18px;text-wrap:pretty}
+  .lec-cta .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .lec-note{margin-top:28px;font-size:13px;color:var(--ink-faint);text-align:center}
+  @media(max-width:560px){
+    .lec-head{gap:16px}.lec-avatar{width:68px;height:68px;font-size:26px}
+    .lec-block{margin-top:44px}
+    .lec-spines{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lec-spine span{font-size:12px;padding:7px 7px 7px 10px}
+    .lec-links{grid-template-columns:minmax(0,1fr)}
+    .lec-linea:has(a:nth-child(4)) a{padding:3px}
+    .lec-linea:has(a:nth-child(4)) b{width:30px;height:30px;font-size:10.5px}
+    .lec-linea:has(a:nth-child(4)) span{display:none}
+    .lec-tabs2 button{font-size:19px}
+    .lec-shelf{grid-template-columns:minmax(0,8.5rem) minmax(0,1fr) 2.2rem;gap:10px}
+    .lec-cita .q{font-size:17.5px}
+  }
+</style>
+
+<section class="lector" id="lector" hidden>
+  <div class="wrap" id="lector-raiz"></div>
+</section>
+
+<section class="legal" id="no-encontrada"><div class="wrap">
+  <h1 class="serif">Page not found</h1>
+  <p class="lede">This page doesn't exist, or it moved.</p>
+  <a class="back" href="{{ '/' | relative_url }}">← Back to Aleph</a>
+</div></section>
+
+<script>window.ALEPH_CLOUDKIT = {{ site.cloudkit | jsonify }};</script>
+{% raw %}
+<script>
+(function () {
+  var m = location.pathname.match(/^\/@([A-Za-z0-9_.]{3,20})(\/blog(?:\/([A-Za-z0-9-]{8,64}))?)?\/?$/);
+  if (!m) return;
+  var alias = m[1].toLowerCase();
+  var enBlog = !!m[2];
+  var uidEntrada = m[3] || null;
+  var IDIOMAS = ["en", "es", "fr", "pt", "ru"];
+  var pedido = (new URLSearchParams(location.search).get("idioma") || "").toLowerCase();
+  var loc = IDIOMAS.indexOf(pedido) >= 0 ? pedido : (navigator.language || "en").toLowerCase().slice(0, 2);
+  if (IDIOMAS.indexOf(loc) < 0) loc = "en";
+  function pl(n, f) { var a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2]; }
+  var DICC = { es: {
+    blogDe: function (n) { return "El blog de " + n; }, verVideo: "Reproducir el video", compartir: "Compartir", copiado: "Enlace copiado", todo: "Todo", tema: "Tema", temas: "Temas",
+    minLectura: function (n) { return n + " min de lectura"; }, citasMeta: function (n, l) { return n + (n === 1 ? " cita" : " citas") + (l ? " de " + l + (l === 1 ? " libro" : " libros") : ""); },
+    sinTitulo: "(sin título)", verPerfil: "Ver su perfil completo", sigue: "Sigue leyendo", refEntrada: "Referencia a una entrada", vacioBlog: "Todavía no hay entradas publicadas.",
+    ctaBlog: "Este blog se escribe en Aleph, la app de lectura para iPhone y iPad: subrayas, citas con su fuente y publicas lo que piensas de lo que lees.", notaBlog: "Este blog muestra solo lo que su autor decidió publicar.",
+    titulo: "@" + alias + " en Aleph", leyendo: "Leyendo ahora", citas: "Lo que destaco de cada obra",
+    verTodas: function (n) { return "Ver las " + n; }, verEstantes: function (n) { return "Ver los " + n; }, verMenos: "Ver menos", blog: "Mi blog",
+    noEntrada: "Esta entrada ya no está.", noEntradaSub: "Su autor la despublicó o cambió de alias.", busco: "Lo que busco: ", tocaLibro: "Toca un libro para ver por qué está aquí.",
+    destacados: "Destacados", llevo: "Lo que me llevo de mis obras leídas", ideas: "Mis tags", pienso: "Qué pienso", respalda: "Respalda", discute: "Discute", conversacion: "Mi conversación",
+    comprobada: "Mi año de lectura", logros: "Logros", enlaces: "Enlaces", estantes: "Mis estantes",
+    intereses: "Me interesa", intLibro: ["libro", "libros"], intSub: ["subrayado", "subrayados"], intTema: ["tema", "temas"],
+    totalLibros: function (n) { return n.toLocaleString("es") + " libros en mi biblioteca"; },
+    conv: function (a, b) { return "Converso con autores de " + anio(a) + " a " + anio(b); },
+    convSub: function (n) { return n + " años de obras, de la más antigua a la más nueva que he leído."; },
+    horas: "de lectura comprobada", libros: function (n) { return n === 1 ? "libro terminado este año" : "libros terminados este año"; },
+    cta: "Aleph es una app para leer en iPhone y iPad: tus libros, lo que subrayas y lo que aprendes, conectado. Las horas de lectura se comprueban mientras lees.",
+    conoce: "Conoce Aleph", abrir: "Ya tengo Aleph: abrir",
+    nota: "Este perfil muestra solo lo que su lector decidió compartir.",
+    dias: function (n) { return n === 1 ? "día" : "días"; },
+    rachaLabel: function (n) { return "Racha de lectura: " + n + (n === 1 ? " día seguido" : " días seguidos"); },
+    tambien: function (n) { return "También leyendo · " + n; }, releyendo: "RELEYENDO",
+    anioT: "Mi año de lectura", fraseAnio: function (h, n) { return "Este año leí " + h + (n ? " y terminé " + n + (n === 1 ? " libro." : " libros.") : "."); },
+    sinAnio: "Este año aún no hay lecturas registradas.", comprobadasA: function (h) { return "✓ " + h + " de lectura comprobada"; },
+    estaSemana: "esta semana", rachaLarga: "racha más larga", misAutores: "Mis autores", misLibros: "Mis libros",
+    obras: function (a, b) { return "Obras de " + anio(a) + " a " + anio(b); }, paises: function (n) { return "autores de " + n + " países"; },
+    momento: function (m) { return "leo " + m; }, verAnio: "Ver su año completo", mesAMes: "Mes a mes",
+    mejorMes: function (m, h) { return "Mi mejor mes: " + m + ", con " + h + "."; }, terminadosA: function (n) { return "Terminados este año · " + n; },
+    mesColor: "La altura es cuánto leíste; el color, si cumpliste tu meta ese mes.", cumpliste: "Cumpliste", aMedias: "A medias", flojo: "Flojo", cumpleMes: function (p) { return "Este mes vas cumpliendo tu meta el " + p + " % de los días."; }, tuTiempo: "Tu tiempo", seConecta: "Se conecta con",
+    sesiones: "Últimas sesiones", otroLibro: "Otro libro", horasLeyendo: function (h) { return h + " h leyéndolo"; },
+    fraseLleva: "La frase que me llevo", opinion: "Mi opinión", destacoEste: "Lo que destaco de este libro", cerrar: "Cerrar",
+    diasSeguidos: function (n) { return n === 1 ? "día seguido" : "días seguidos"; }, leidos: function (n) { return n === 1 ? "libro leído" : "libros leídos"; },
+    esteAnio: "este año", leyendoAnio: function (y) { return "leyendo en " + y; },
+    leyendoN: "leyendo", destaco: "Lo que destaco", llevoT: "Lo que me llevo", destacoSub: "Las palabras de los autores que marqué con ⭐",
+    llevoSub: "Mi frase y mi opinión de cada obra que terminé", pct: function (t, p, n, tot) { return "#" + t + ": " + p + " % de sus cosechas (" + n + " de " + tot + ")."; },
+    diasIni: ["D", "L", "M", "M", "J", "V", "S"], mesesIni: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+    meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    noHay: "No encontramos a @" + alias + ".", noHaySub: "Puede que haya cambiado de alias.",
+    soloApp: "Este perfil se ve completo en la app.",
+    aC: " a. C.", tituloPagina: function (a) { return "@" + a + " en Aleph"; }, pag: "pág. ", uH: "h", uMin: "min"
+  }, en: {
+    blogDe: function (n) { return n + "’s blog"; }, verVideo: "Play the video", compartir: "Share", copiado: "Link copied", todo: "All", tema: "Topic", temas: "Topics",
+    minLectura: function (n) { return n + " min read"; }, citasMeta: function (n, l) { return n + (n === 1 ? " quote" : " quotes") + (l ? " from " + l + (l === 1 ? " book" : " books") : ""); },
+    sinTitulo: "(untitled)", verPerfil: "See their full profile", sigue: "Keep reading", refEntrada: "Reference to a post", vacioBlog: "No posts published yet.",
+    ctaBlog: "This blog is written in Aleph, the reading app for iPhone and iPad: highlight, quote with the source, and publish what you think about what you read.", notaBlog: "This blog shows only what its author chose to publish.",
+    titulo: "@" + alias + " on Aleph", leyendo: "Reading now", citas: "What I highlight from each work",
+    verTodas: function (n) { return "See all " + n; }, verEstantes: function (n) { return "See all " + n; }, verMenos: "See less", blog: "My blog",
+    noEntrada: "This post is no longer available.", noEntradaSub: "Its author unpublished it or changed their alias.", busco: "What I'm looking for: ", tocaLibro: "Tap a book to see why it's here.",
+    destacados: "Featured", llevo: "What I take from the works I've read", ideas: "My tags", pienso: "What I think", respalda: "Supports", discute: "Challenges", conversacion: "My conversation",
+    comprobada: "My year in reading", logros: "Achievements", enlaces: "Links", estantes: "My shelves",
+    intereses: "What interests me", intLibro: ["book", "books"], intSub: ["highlight", "highlights"], intTema: ["topic", "topics"],
+    totalLibros: function (n) { return n.toLocaleString("en") + " books in my library"; },
+    conv: function (a, b) { return "In conversation with authors from " + anio(a) + " to " + anio(b); },
+    convSub: function (n) { return n + " years of works, from the oldest to the newest I've read."; },
+    horas: "of verified reading", libros: function (n) { return n === 1 ? "book finished this year" : "books finished this year"; },
+    cta: "Aleph is a reading app for iPhone and iPad: your books, what you highlight and what you learn, connected. Reading hours are verified as you read.",
+    conoce: "Discover Aleph", abrir: "I have Aleph: open",
+    nota: "This profile shows only what its reader chose to share.",
+    dias: function (n) { return n === 1 ? "day" : "days"; },
+    rachaLabel: function (n) { return "Reading streak: " + n + (n === 1 ? " day" : " days") + " in a row"; },
+    tambien: function (n) { return "Also reading · " + n; }, releyendo: "REREADING",
+    anioT: "My year in reading", fraseAnio: function (h, n) { return "This year I read " + h + (n ? " and finished " + n + (n === 1 ? " book." : " books.") : "."); },
+    sinAnio: "No reading logged yet this year.", comprobadasA: function (h) { return "✓ " + h + " of verified reading"; },
+    estaSemana: "this week", rachaLarga: "longest streak", misAutores: "My authors", misLibros: "My books",
+    obras: function (a, b) { return "Works from " + anio(a) + " to " + anio(b); }, paises: function (n) { return "authors from " + n + " countries"; },
+    momento: function (m) { return ({ "de madrugada": "I read in the small hours", "por la mañana": "I read in the morning", "por la tarde": "I read in the afternoon", "de noche": "I read at night" })[m] || ""; },
+    verAnio: "See their full year", mesAMes: "Month by month",
+    mejorMes: function (m, h) { return "My best month: " + m + ", with " + h + "."; }, terminadosA: function (n) { return "Finished this year · " + n; },
+    mesColor: "Height is how much you read; color, whether you met your goal that month.", cumpliste: "On track", aMedias: "So-so", flojo: "Slow", cumpleMes: function (p) { return "This month you're meeting your goal on " + p + " % of days."; }, tuTiempo: "Your time", seConecta: "Connects with",
+    sesiones: "Latest sessions", otroLibro: "Another book", horasLeyendo: function (h) { return h + " h reading it"; },
+    fraseLleva: "The line I take with me", opinion: "My take", destacoEste: "What I highlight from this book", cerrar: "Close",
+    diasSeguidos: function (n) { return n === 1 ? "day in a row" : "days in a row"; }, leidos: function (n) { return n === 1 ? "book read" : "books read"; },
+    esteAnio: "this year", leyendoAnio: function (y) { return "reading in " + y; },
+    leyendoN: "reading", destaco: "What I highlight", llevoT: "What I take", destacoSub: "Authors' words I marked with ⭐",
+    llevoSub: "My line and my take on each work I finished", pct: function (t, p, n, tot) { return "#" + t + ": " + p + "% of their harvest (" + n + " of " + tot + ")."; },
+    diasIni: ["S", "M", "T", "W", "T", "F", "S"], mesesIni: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+    meses: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    noHay: "We couldn't find @" + alias + ".", noHaySub: "They may have changed their alias.",
+    soloApp: "The full profile is in the app.",
+    aC: " BC", tituloPagina: function (a) { return "@" + a + " on Aleph"; }, pag: "p. ", uH: "h", uMin: "min"
+  }, fr: {
+    blogDe: function (n) { return "Le blog de " + n; }, verVideo: "Lire la vidéo", compartir: "Partager", copiado: "Lien copié", todo: "Tout", tema: "Thème", temas: "Thèmes",
+    minLectura: function (n) { return n + " min de lecture"; }, citasMeta: function (n, l) { return n + (n === 1 ? " citation" : " citations") + (l ? " de " + l + (l === 1 ? " livre" : " livres") : ""); },
+    sinTitulo: "(sans titre)", verPerfil: "Voir son profil complet", sigue: "Continuer la lecture", refEntrada: "Référence à un article", vacioBlog: "Aucun article publié pour l’instant.",
+    ctaBlog: "Ce blog est écrit dans Aleph, l’app de lecture pour iPhone et iPad : on surligne, on cite avec la source et on publie ce qu’on pense de ce qu’on lit.", notaBlog: "Ce blog ne montre que ce que son auteur a choisi de publier.",
+    titulo: "@" + alias + " sur Aleph", leyendo: "En cours de lecture", citas: "Ce que je retiens de chaque œuvre",
+    verTodas: function (n) { return "Voir les " + n; }, verEstantes: function (n) { return "Voir les " + n; }, verMenos: "Voir moins", blog: "Mon blog",
+    noEntrada: "Cet article n’est plus disponible.", noEntradaSub: "Son auteur l’a dépublié ou a changé d’alias.", busco: "Ce que je cherche : ", tocaLibro: "Touchez un livre pour voir pourquoi il est ici.",
+    destacados: "À la une", llevo: "Ce que je garde des œuvres lues", ideas: "Mes tags", pienso: "Ce que je pense", respalda: "Appuie", discute: "Conteste", conversacion: "Ma conversation",
+    comprobada: "Mon année de lecture", logros: "Succès", enlaces: "Liens", estantes: "Mes étagères",
+    intereses: "Ce qui m’intéresse", intLibro: ["livre", "livres"], intSub: ["surlignage", "surlignages"], intTema: ["thème", "thèmes"],
+    totalLibros: function (n) { return n.toLocaleString("fr") + " livres dans ma bibliothèque"; },
+    conv: function (a, b) { return "En conversation avec des auteurs de " + anio(a) + " à " + anio(b); },
+    convSub: function (n) { return n + " ans d’œuvres, de la plus ancienne à la plus récente que j’ai lue."; },
+    horas: "de lecture vérifiée", libros: function (n) { return n === 1 ? "livre terminé cette année" : "livres terminés cette année"; },
+    cta: "Aleph est une app de lecture pour iPhone et iPad : vos livres, ce que vous surlignez et ce que vous apprenez, reliés. Les heures de lecture sont vérifiées pendant que vous lisez.",
+    conoce: "Découvrir Aleph", abrir: "J’ai Aleph : ouvrir",
+    nota: "Ce profil ne montre que ce que son lecteur a choisi de partager.",
+    dias: function (n) { return n === 1 ? "jour" : "jours"; },
+    rachaLabel: function (n) { return "Série de lecture : " + n + (n === 1 ? " jour d’affilée" : " jours d’affilée"); },
+    tambien: function (n) { return "Lit aussi · " + n; }, releyendo: "RELECTURE",
+    anioT: "Mon année de lecture", fraseAnio: function (h, n) { return "Cette année, j’ai lu " + h + (n ? " et terminé " + n + (n === 1 ? " livre." : " livres.") : "."); },
+    sinAnio: "Pas encore de lecture enregistrée cette année.", comprobadasA: function (h) { return "✓ " + h + " de lecture vérifiée"; },
+    estaSemana: "cette semaine", rachaLarga: "plus longue série", misAutores: "Mes auteurs", misLibros: "Mes livres",
+    obras: function (a, b) { return "Œuvres de " + anio(a) + " à " + anio(b); }, paises: function (n) { return "auteurs de " + n + " pays"; },
+    momento: function (m) { return ({ "de madrugada": "je lis au cœur de la nuit", "por la mañana": "je lis le matin", "por la tarde": "je lis l’après-midi", "de noche": "je lis le soir" })[m] || ""; },
+    verAnio: "Voir son année complète", mesAMes: "Mois par mois",
+    mejorMes: function (m, h) { return "Mon meilleur mois : " + m + ", avec " + h + "."; }, terminadosA: function (n) { return "Terminés cette année · " + n; },
+    mesColor: "La hauteur, c’est combien tu as lu ; la couleur, si tu as atteint ton objectif ce mois-là.", cumpliste: "Atteint", aMedias: "Moyen", flojo: "Faible", cumpleMes: function (p) { return "Ce mois-ci, tu atteins ton objectif " + p + " % des jours."; }, tuTiempo: "Ton temps", seConecta: "En lien avec",
+    sesiones: "Dernières séances", otroLibro: "Un autre livre", horasLeyendo: function (h) { return h + " h de lecture"; },
+    fraseLleva: "La phrase que je garde", opinion: "Mon avis", destacoEste: "Ce que je retiens de ce livre", cerrar: "Fermer",
+    diasSeguidos: function (n) { return n === 1 ? "jour d’affilée" : "jours d’affilée"; }, leidos: function (n) { return n === 1 ? "livre lu" : "livres lus"; },
+    esteAnio: "cette année", leyendoAnio: function (y) { return "en lecture en " + y; },
+    leyendoN: "en lecture", destaco: "Ce que je retiens", llevoT: "Ce que je garde", destacoSub: "Les mots des auteurs marqués d’une ⭐",
+    llevoSub: "Ma phrase et mon avis sur chaque œuvre terminée", pct: function (t, p, n, tot) { return "#" + t + " : " + p + " % de sa récolte (" + n + " sur " + tot + ")."; },
+    diasIni: ["D", "L", "M", "M", "J", "V", "S"], mesesIni: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+    meses: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    noHay: "Impossible de trouver @" + alias + ".", noHaySub: "L’alias a peut-être changé.",
+    soloApp: "Le profil complet est dans l’app.",
+    aC: " av. J.-C.", tituloPagina: function (a) { return "@" + a + " sur Aleph"; }, pag: "p. ", uH: "h", uMin: "min"
+  }, pt: {
+    blogDe: function (n) { return "O blog de " + n; }, verVideo: "Reproduzir o vídeo", compartir: "Compartilhar", copiado: "Link copiado", todo: "Tudo", tema: "Tema", temas: "Temas",
+    minLectura: function (n) { return n + " min de leitura"; }, citasMeta: function (n, l) { return n + (n === 1 ? " citação" : " citações") + (l ? " de " + l + (l === 1 ? " livro" : " livros") : ""); },
+    sinTitulo: "(sem título)", verPerfil: "Ver o perfil completo", sigue: "Continue lendo", refEntrada: "Referência a um post", vacioBlog: "Ainda não há posts publicados.",
+    ctaBlog: "Este blog é escrito no Aleph, o app de leitura para iPhone e iPad: você destaca, cita com a fonte e publica o que pensa sobre o que lê.", notaBlog: "Este blog mostra só o que o autor decidiu publicar.",
+    titulo: "@" + alias + " no Aleph", leyendo: "Lendo agora", citas: "O que destaco de cada obra",
+    verTodas: function (n) { return "Ver as " + n; }, verEstantes: function (n) { return "Ver as " + n; }, verMenos: "Ver menos", blog: "Meu blog",
+    noEntrada: "Este post não está mais disponível.", noEntradaSub: "O autor despublicou ou mudou de alias.", busco: "O que procuro: ", tocaLibro: "Toque num livro para ver por que ele está aqui.",
+    destacados: "Destaques", llevo: "O que levo das obras que li", ideas: "Minhas tags", pienso: "O que eu penso", respalda: "Respalda", discute: "Contesta", conversacion: "Minha conversa",
+    comprobada: "Meu ano de leitura", logros: "Conquistas", enlaces: "Links", estantes: "Minhas estantes",
+    intereses: "O que me interessa", intLibro: ["livro", "livros"], intSub: ["destaque", "destaques"], intTema: ["tema", "temas"],
+    totalLibros: function (n) { return n.toLocaleString("pt") + " livros na minha biblioteca"; },
+    conv: function (a, b) { return "Converso com autores de " + anio(a) + " a " + anio(b); },
+    convSub: function (n) { return n + " anos de obras, da mais antiga à mais nova que li."; },
+    horas: "de leitura comprovada", libros: function (n) { return n === 1 ? "livro terminado este ano" : "livros terminados este ano"; },
+    cta: "O Aleph é um app de leitura para iPhone e iPad: seus livros, o que você destaca e o que aprende, conectados. As horas de leitura são comprovadas enquanto você lê.",
+    conoce: "Conheça o Aleph", abrir: "Já tenho o Aleph: abrir",
+    nota: "Este perfil mostra só o que o leitor decidiu compartilhar.",
+    dias: function (n) { return n === 1 ? "dia" : "dias"; },
+    rachaLabel: function (n) { return "Sequência de leitura: " + n + (n === 1 ? " dia seguido" : " dias seguidos"); },
+    tambien: function (n) { return "Também lendo · " + n; }, releyendo: "RELENDO",
+    anioT: "Meu ano de leitura", fraseAnio: function (h, n) { return "Este ano li " + h + (n ? " e terminei " + n + (n === 1 ? " livro." : " livros.") : "."); },
+    sinAnio: "Ainda não há leituras registradas este ano.", comprobadasA: function (h) { return "✓ " + h + " de leitura comprovada"; },
+    estaSemana: "esta semana", rachaLarga: "maior sequência", misAutores: "Meus autores", misLibros: "Meus livros",
+    obras: function (a, b) { return "Obras de " + anio(a) + " a " + anio(b); }, paises: function (n) { return "autores de " + n + " países"; },
+    momento: function (m) { return ({ "de madrugada": "leio de madrugada", "por la mañana": "leio de manhã", "por la tarde": "leio à tarde", "de noche": "leio à noite" })[m] || ""; },
+    verAnio: "Ver o ano completo", mesAMes: "Mês a mês",
+    mejorMes: function (m, h) { return "Meu melhor mês: " + m + ", com " + h + "."; }, terminadosA: function (n) { return "Terminados este ano · " + n; },
+    mesColor: "A altura é quanto você leu; a cor, se você cumpriu sua meta naquele mês.", cumpliste: "Cumprido", aMedias: "Mais ou menos", flojo: "Fraco", cumpleMes: function (p) { return "Este mês você está cumprindo sua meta em " + p + " % dos dias."; }, tuTiempo: "Seu tempo", seConecta: "Conecta com",
+    sesiones: "Últimas sessões", otroLibro: "Outro livro", horasLeyendo: function (h) { return h + " h lendo"; },
+    fraseLleva: "A frase que levo comigo", opinion: "Minha opinião", destacoEste: "O que destaco deste livro", cerrar: "Fechar",
+    diasSeguidos: function (n) { return n === 1 ? "dia seguido" : "dias seguidos"; }, leidos: function (n) { return n === 1 ? "livro lido" : "livros lidos"; },
+    esteAnio: "este ano", leyendoAnio: function (y) { return "lendo em " + y; },
+    leyendoN: "lendo", destaco: "O que destaco", llevoT: "O que levo", destacoSub: "As palavras dos autores que marquei com ⭐",
+    llevoSub: "Minha frase e minha opinião sobre cada obra que terminei", pct: function (t, p, n, tot) { return "#" + t + ": " + p + "% da sua colheita (" + n + " de " + tot + ")."; },
+    diasIni: ["D", "S", "T", "Q", "Q", "S", "S"], mesesIni: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+    meses: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    noHay: "Não encontramos @" + alias + ".", noHaySub: "Talvez o alias tenha mudado.",
+    soloApp: "O perfil completo está no app.",
+    aC: " a.C.", tituloPagina: function (a) { return "@" + a + " no Aleph"; }, pag: "p. ", uH: "h", uMin: "min"
+  }, ru: {
+    blogDe: function (n) { return "Блог: " + n; }, verVideo: "Смотреть видео", compartir: "Поделиться", copiado: "Ссылка скопирована", todo: "Все", tema: "Тема", temas: "Темы",
+    minLectura: function (n) { return n + " мин чтения"; }, citasMeta: function (n, l) { return n + " " + pl(n, ["цитата", "цитаты", "цитат"]) + (l ? " из " + l + " " + pl(l, ["книги", "книг", "книг"]) : ""); },
+    sinTitulo: "(без названия)", verPerfil: "Открыть полный профиль", sigue: "Читать дальше", refEntrada: "Ссылка на запись", vacioBlog: "Пока нет опубликованных записей.",
+    ctaBlog: "Этот блог ведётся в Aleph, приложении для чтения на iPhone и iPad: выделяйте, цитируйте с указанием источника и публикуйте мысли о прочитанном.", notaBlog: "В этом блоге только то, что автор решил опубликовать.",
+    titulo: "@" + alias + " в Aleph", leyendo: "Сейчас читаю", citas: "Что я выделяю в каждом произведении",
+    verTodas: function (n) { return "Показать все " + n; }, verEstantes: function (n) { return "Показать все " + n; }, verMenos: "Свернуть", blog: "Мой блог",
+    noEntrada: "Этой записи больше нет.", noEntradaSub: "Автор снял её с публикации или сменил alias.", busco: "Что я ищу: ", tocaLibro: "Нажмите на книгу, чтобы узнать, почему она здесь.",
+    destacados: "Избранное", llevo: "Что я вынес(ла) из прочитанного", ideas: "Мои теги", pienso: "Что я думаю", respalda: "Поддерживает", discute: "Оспаривает", conversacion: "Мой разговор",
+    comprobada: "Мой год чтения", logros: "Достижения", enlaces: "Ссылки", estantes: "Мои полки",
+    intereses: "Мне интересно", intLibro: ["книга", "книги", "книг"], intSub: ["выделение", "выделения", "выделений"], intTema: ["тема", "темы", "тем"],
+    totalLibros: function (n) { return n.toLocaleString("ru") + " " + pl(n, ["книга", "книги", "книг"]) + " в моей библиотеке"; },
+    conv: function (a, b) { return "В разговоре с авторами от " + anio(a) + " до " + anio(b); },
+    convSub: function (n) { var k = parseInt(String(n).replace(/\D/g, ""), 10) || 0; return n + " " + pl(k, ["год", "года", "лет"]) + " произведений: от самого старого до самого нового из прочитанного."; },
+    horas: "подтверждённого чтения", libros: function (n) { return pl(n, ["книга дочитана в этом году", "книги дочитаны в этом году", "книг дочитано в этом году"]); },
+    cta: "Aleph — приложение для чтения на iPhone и iPad: ваши книги, выделения и то, что вы узнаёте, связаны между собой. Часы чтения подтверждаются, пока вы читаете.",
+    conoce: "Узнать об Aleph", abrir: "У меня есть Aleph: открыть",
+    nota: "В этом профиле только то, чем читатель решил поделиться.",
+    dias: function (n) { return pl(n, ["день", "дня", "дней"]); },
+    rachaLabel: function (n) { return "Серия чтения: " + n + " " + pl(n, ["день", "дня", "дней"]) + " подряд"; },
+    tambien: function (n) { return "Также читаю · " + n; }, releyendo: "ПЕРЕЧИТЫВАЮ",
+    anioT: "Мой год чтения", fraseAnio: function (h, n) { return "В этом году: " + h + " чтения" + (n ? ", дочитано " + n + " " + pl(n, ["книга", "книги", "книг"]) : "") + "."; },
+    sinAnio: "В этом году ещё нет записанного чтения.", comprobadasA: function (h) { return "✓ " + h + " подтверждённого чтения"; },
+    estaSemana: "на этой неделе", rachaLarga: "самая длинная серия", misAutores: "Мои авторы", misLibros: "Мои книги",
+    obras: function (a, b) { return "Произведения от " + anio(a) + " до " + anio(b); }, paises: function (n) { return "авторы из " + n + " " + pl(n, ["страны", "стран", "стран"]); },
+    momento: function (m) { return ({ "de madrugada": "читаю перед рассветом", "por la mañana": "читаю утром", "por la tarde": "читаю днём", "de noche": "читаю вечером" })[m] || ""; },
+    verAnio: "Открыть весь год", mesAMes: "По месяцам",
+    mejorMes: function (m, h) { return "Мой лучший месяц: " + m + ", " + h + "."; }, terminadosA: function (n) { return "Дочитано в этом году · " + n; },
+    mesColor: "Высота — сколько вы прочитали; цвет — выполнили ли вы норму в этом месяце.", cumpliste: "Выполнено", aMedias: "Средне", flojo: "Слабо", cumpleMes: function (p) { return "В этом месяце вы выполняете норму в " + p + " % дней."; }, tuTiempo: "Ваше время", seConecta: "Связано с",
+    sesiones: "Последние сессии", otroLibro: "Другая книга", horasLeyendo: function (h) { return h + " ч за чтением"; },
+    fraseLleva: "Фраза, которую я забираю с собой", opinion: "Моё мнение", destacoEste: "Что я выделяю в этой книге", cerrar: "Закрыть",
+    diasSeguidos: function (n) { return pl(n, ["день подряд", "дня подряд", "дней подряд"]); }, leidos: function (n) { return pl(n, ["книга прочитана", "книги прочитаны", "книг прочитано"]); },
+    esteAnio: "в этом году", leyendoAnio: function (y) { return "читаю в " + y; },
+    leyendoN: "читаю", destaco: "Что я выделяю", llevoT: "Что я выношу", destacoSub: "Слова авторов, отмеченные ⭐",
+    llevoSub: "Моя фраза и моё мнение о каждом дочитанном произведении", pct: function (t, p, n, tot) { return "#" + t + ": " + p + " % собранного (" + n + " из " + tot + ")."; },
+    diasIni: ["В", "П", "В", "С", "Ч", "П", "С"], mesesIni: ["Я", "Ф", "М", "А", "М", "И", "И", "А", "С", "О", "Н", "Д"],
+    meses: ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"],
+    noHay: "Не удалось найти @" + alias + ".", noHaySub: "Возможно, alias изменился.",
+    soloApp: "Полный профиль доступен в приложении.",
+    aC: " до н. э.", tituloPagina: function (a) { return "@" + a + " в Aleph"; }, pag: "с. ", uH: "ч", uMin: "мин"
+  } };
+  var T = DICC[loc];
+  var EXTRA = {
+    es: { destacados: "Favoritos", tCitas: "Citas", tLlevo: "Me llevo", tOpiniones: "Opiniones", tPocas: "En pocas palabras",
+      subCitas: "Las palabras de los autores que marqué con ⭐", subLlevo: "La frase que me llevo de cada obra que terminé",
+      subOpiniones: "Lo que opino de cada obra, con mis estrellas", subPocas: "De qué trata cada obra, dicho por mí",
+      pienso: "Lo que pienso", piensoEy: "LO QUE PIENSO", estrellas: function (n) { return n + " de 5 estrellas"; },
+      aprendo: "Mi lectura en cifras", apPag: "páginas leídas", apRitmo: "páginas por hora", apPpm: function (n) { return n + " palabras por minuto en Modo Foco"; },
+      apVocab: "palabras nuevas", apConc: "conceptos", apPal: "palabras leídas", apAnio: function (n) { return n + " este año"; },
+      apMarca: function (f, m) { return "a " + f + " de las " + m; }, apIdiomas: function (n) { return n === 1 ? "Leo en un idioma" : "Leo en " + n + " idiomas"; },
+      apToca: "Toca una cifra para ver cómo se mide.",
+      apX: { pag: "Las páginas que marcó como leídas en sus sesiones. Los saltos al hojear no cuentan.",
+        ritmo: "Páginas comprobadas entre el tiempo de lectura, solo de sesiones de al menos 2 minutos con cifras creíbles. Las palabras por minuto salen del Modo Foco.",
+        vocab: "Palabras que guardó en su vocabulario mientras leía.", conc: "Conceptos que definió al leer.",
+        pal: "Las palabras de las páginas que leyó en Modo Foco.", idiomas: "Libros con lectura registrada, por el idioma en que los lee." },
+      leyoHoy: "Leyó hoy", ctaPerfil: "Este perfil se arma solo mientras lees en Aleph: tus horas comprobadas, tus citas y lo que aprendes. Arma el tuyo en iPhone y iPad." },
+    en: { destacados: "Favorites", tCitas: "Quotes", tLlevo: "What I take", tOpiniones: "Reviews", tPocas: "In a nutshell",
+      subCitas: "Authors' words I marked with ⭐", subLlevo: "The line I take from each work I finished",
+      subOpiniones: "What I think of each work, with my stars", subPocas: "What each work is about, in my words",
+      pienso: "What I think", piensoEy: "WHAT I THINK", estrellas: function (n) { return n + " out of 5 stars"; },
+      aprendo: "My reading in numbers", apPag: "pages read", apRitmo: "pages per hour", apPpm: function (n) { return n + " words per minute in Focus Mode"; },
+      apVocab: "new words", apConc: "concepts", apPal: "words read", apAnio: function (n) { return n + " this year"; },
+      apMarca: function (f, m) { return f + " to go until " + m; }, apIdiomas: function (n) { return n === 1 ? "I read in one language" : "I read in " + n + " languages"; },
+      apToca: "Tap a number to see how it's measured.",
+      apX: { pag: "Pages checked off as read in their sessions. Skimming jumps don't count.",
+        ritmo: "Checked pages divided by reading time, only from sessions of at least 2 minutes with believable numbers. Words per minute come from Focus Mode.",
+        vocab: "Words saved to their vocabulary while reading.", conc: "Concepts they defined while reading.",
+        pal: "Words on the pages they read in Focus Mode.", idiomas: "Books with logged reading, by the language they read them in." },
+      leyoHoy: "Read today", ctaPerfil: "This profile builds itself while you read in Aleph: your verified hours, your quotes and what you learn. Build yours on iPhone and iPad." },
+    fr: { destacados: "Favoris", tCitas: "Citations", tLlevo: "Ce que je garde", tOpiniones: "Avis", tPocas: "En quelques mots",
+      subCitas: "Les mots des auteurs marqués d’une ⭐", subLlevo: "La phrase que je garde de chaque œuvre terminée",
+      subOpiniones: "Ce que je pense de chaque œuvre, avec mes étoiles", subPocas: "De quoi parle chaque œuvre, avec mes mots",
+      pienso: "Ce que je pense", piensoEy: "CE QUE JE PENSE", estrellas: function (n) { return n + " sur 5 étoiles"; },
+      aprendo: "Ma lecture en chiffres", apPag: "pages lues", apRitmo: "pages par heure", apPpm: function (n) { return n + " mots par minute en mode Focus"; },
+      apVocab: "mots nouveaux", apConc: "concepts", apPal: "mots lus", apAnio: function (n) { return n + " cette année"; },
+      apMarca: function (f, m) { return "encore " + f + " avant " + m; }, apIdiomas: function (n) { return n === 1 ? "Je lis dans une langue" : "Je lis en " + n + " langues"; },
+      apToca: "Touchez un chiffre pour voir comment il est mesuré.",
+      apX: { pag: "Les pages cochées comme lues pendant ses sessions. Les sauts en feuilletant ne comptent pas.",
+        ritmo: "Pages vérifiées divisées par le temps de lecture, seulement pour des sessions d’au moins 2 minutes aux chiffres crédibles. Les mots par minute viennent du mode Focus.",
+        vocab: "Mots enregistrés dans son vocabulaire pendant la lecture.", conc: "Concepts définis pendant la lecture.",
+        pal: "Les mots des pages lues en mode Focus.", idiomas: "Livres avec une lecture enregistrée, par langue de lecture." },
+      leyoHoy: "A lu aujourd’hui", ctaPerfil: "Ce profil se construit tout seul pendant que vous lisez dans Aleph : vos heures vérifiées, vos citations et ce que vous apprenez. Créez le vôtre sur iPhone et iPad." },
+    pt: { destacados: "Favoritos", tCitas: "Citações", tLlevo: "O que levo", tOpiniones: "Opiniões", tPocas: "Em poucas palavras",
+      subCitas: "As palavras dos autores que marquei com ⭐", subLlevo: "A frase que levo de cada obra que terminei",
+      subOpiniones: "O que acho de cada obra, com minhas estrelas", subPocas: "Do que trata cada obra, nas minhas palavras",
+      pienso: "O que eu penso", piensoEy: "O QUE EU PENSO", estrellas: function (n) { return n + " de 5 estrelas"; },
+      aprendo: "Minha leitura em números", apPag: "páginas lidas", apRitmo: "páginas por hora", apPpm: function (n) { return n + " palavras por minuto no Modo Foco"; },
+      apVocab: "palavras novas", apConc: "conceitos", apPal: "palavras lidas", apAnio: function (n) { return n + " este ano"; },
+      apMarca: function (f, m) { return "faltam " + f + " para " + m; }, apIdiomas: function (n) { return n === 1 ? "Leio em um idioma" : "Leio em " + n + " idiomas"; },
+      apToca: "Toque um número para ver como é medido.",
+      apX: { pag: "As páginas marcadas como lidas nas sessões. Saltos ao folhear não contam.",
+        ritmo: "Páginas comprovadas divididas pelo tempo de leitura, só de sessões de pelo menos 2 minutos com números críveis. As palavras por minuto vêm do Modo Foco.",
+        vocab: "Palavras guardadas no vocabulário durante a leitura.", conc: "Conceitos definidos ao ler.",
+        pal: "As palavras das páginas lidas no Modo Foco.", idiomas: "Livros com leitura registrada, pelo idioma em que são lidos." },
+      leyoHoy: "Leu hoje", ctaPerfil: "Este perfil se monta sozinho enquanto você lê no Aleph: suas horas comprovadas, suas citações e o que você aprende. Monte o seu no iPhone e no iPad." },
+    ru: { destacados: "Избранное", tCitas: "Цитаты", tLlevo: "Что я выношу", tOpiniones: "Мнения", tPocas: "В двух словах",
+      subCitas: "Слова авторов, отмеченные ⭐", subLlevo: "Фраза, которую я выношу из каждой прочитанной книги",
+      subOpiniones: "Что я думаю о каждой книге — с оценкой", subPocas: "О чём каждая книга, своими словами",
+      pienso: "Что я думаю", piensoEy: "ЧТО Я ДУМАЮ", estrellas: function (n) { return n + " из 5 звёзд"; },
+      aprendo: "Моё чтение в цифрах", apPag: "прочитано страниц", apRitmo: "страниц в час", apPpm: function (n) { return n + " слов в минуту в режиме фокуса"; },
+      apVocab: "новых слов", apConc: "понятий", apPal: "прочитано слов", apAnio: function (n) { return n + " в этом году"; },
+      apMarca: function (f, m) { return "до " + m + " осталось " + f; }, apIdiomas: function (n) { return "Языков чтения: " + n; },
+      apToca: "Нажмите на цифру, чтобы узнать, как она считается.",
+      apX: { pag: "Страницы, отмеченные как прочитанные в сессиях. Пролистанные не считаются.",
+        ritmo: "Подтверждённые страницы, делённые на время чтения, — только сессии от 2 минут с правдоподобными цифрами. Слова в минуту — из режима фокуса.",
+        vocab: "Слова, сохранённые в словарь во время чтения.", conc: "Понятия, определённые во время чтения.",
+        pal: "Слова на страницах, прочитанных в режиме фокуса.", idiomas: "Книги с записанным чтением — по языку чтения." },
+      leyoHoy: "Сегодня читали", ctaPerfil: "Этот профиль собирается сам, пока вы читаете в Aleph: подтверждённые часы, цитаты и всё, что вы узнаёте. Создайте свой на iPhone и iPad." }
+  };
+  Object.keys(EXTRA[loc] || {}).forEach(function (k) { T[k] = EXTRA[loc][k]; });
+  if (loc !== "en") document.documentElement.lang = loc;
+  document.querySelectorAll("[data-idioma-auto]").forEach(function (a) { if (a.getAttribute("data-idioma-auto") === loc) a.setAttribute("aria-current", "page"); });
+  function anio(n) { return n < 0 ? (-n) + T.aC : String(n); }
+  var PALETA = ["#7FA88B", "#6E8CB0", "#6FB0AE", "#9182B0", "#C08BA0", "#9A968F", "#CF9A6A"];
+
+  document.getElementById("no-encontrada").hidden = true;
+  var seccion = document.getElementById("lector");
+  var raiz = document.getElementById("lector-raiz");
+  seccion.hidden = false;
+  document.title = T.titulo;
+  document.querySelectorAll('header.top a[href^="#"]').forEach(function (a) { a.setAttribute("href", "/" + a.getAttribute("href")); });
+  if (enBlog) document.body.classList.add("en-blog");
+
+  function el(tag, cls, texto) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+  function campo(r, k) { return r && r.fields && r.fields[k] ? r.fields[k].value : undefined; }
+
+  function cta(texto) {
+    var c = el("div", "lec-cta");
+    c.appendChild(el("p", null, texto || T.cta));
+    var row = el("div", "row");
+    var a1 = el("a", "btn btn-primary", T.conoce); a1.href = "/";
+    var a2 = el("a", "btn btn-ghost", T.abrir); a2.href = "aleph://perfil/" + alias;
+    row.appendChild(a1); row.appendChild(a2); c.appendChild(row);
+    return c;
+  }
+
+  function avatar(nombre, url, cls) {
+    if (url) { var img = el("img", cls); img.src = url; img.alt = ""; return img; }
+    var ini = (nombre || alias).split(/\s+/).slice(0, 2).map(function (p) { return p.charAt(0); }).join("").toUpperCase();
+    return el("div", cls, ini || "ℵ");
+  }
+  function urlAvatar(p) {
+    var av = campo(p, "avatar");
+    return av && av.downloadURL ? av.downloadURL.replace("${f}", "avatar.jpg") : null;
+  }
+  function urlPortadaPerfil(p) {
+    var pr = campo(p, "portada");
+    return pr && pr.downloadURL ? pr.downloadURL.replace("${f}", "portada.jpg") : null;
+  }
+  function cabecera(nombre, avatarURL, bio, lugar) {
+    var h = el("div", "lec-head");
+    h.appendChild(avatar(nombre, avatarURL, "lec-avatar"));
+    var t = el("div", "lec-id");
+    t.appendChild(el("h1", "lec-name", nombre || "@" + alias));
+    if (nombre) t.appendChild(el("div", "lec-alias", "@" + alias));
+    h.appendChild(t);
+    raiz.appendChild(h);
+    if (bio) raiz.appendChild(el("p", "lec-bio", bio));
+    if (lugar) raiz.appendChild(el("p", "lec-place", lugar));
+  }
+
+  function rachaVigente(c) {
+    if (!c || typeof c.racha !== "number" || c.racha < 1 || typeof c.rachaDia !== "string") return 0;
+    var m = c.rachaDia.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return 0;
+    var dia = new Date(+m[1], +m[2] - 1, +m[3]);
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    var dias = Math.round((hoy - dia) / 86400000);
+    return dias <= 1 ? c.racha : 0;
+  }
+  function fuego(n) {
+    var f = el("div", "lec-racha");
+    f.setAttribute("role", "img");
+    f.setAttribute("aria-label", T.rachaLabel(n));
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M12 2c.6 3.2-1.2 5-2.8 6.9C7.6 10.8 6 12.7 6 15.4 6 19 8.7 22 12 22s6-3 6-6.6c0-2.3-1-4.1-2.3-5.6-.3 1.4-1 2.4-2.1 2.9.4-3.6-.7-7.6-1.6-10.7z");
+    svg.appendChild(path); f.appendChild(svg);
+    f.appendChild(el("div", "n", String(n)));
+    f.appendChild(el("div", "d", T.dias(n)));
+    return f;
+  }
+
+  function soloAlias(titulo, sub) {
+    raiz.textContent = "";
+    raiz.classList.remove("bg-ancho");
+    cabecera("", null, titulo, sub);
+    raiz.appendChild(cta());
+  }
+
+  var aliasActual = alias;
+  var ck = window.ALEPH_CLOUDKIT || {};
+  if (!ck.token) { soloAlias(T.soloApp, ""); return; }
+
+  var base = "https://api.apple-cloudkit.com/database/1/" + ck.container + "/" + ck.environment +
+             "/public/records/lookup?ckAPIToken=" + encodeURIComponent(ck.token);
+  function lookup(nombres, campos) {
+    var ctl = new AbortController();
+    setTimeout(function () { ctl.abort(); }, 9000);
+    var cuerpo = { zoneID: { zoneName: "_defaultZone" }, records: nombres.map(function (n) { return { recordName: n }; }) };
+    if (campos) cuerpo.desiredKeys = campos;
+    return fetch(base, {
+      method: "POST", signal: ctl.signal,
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(cuerpo)
+    }).then(function (r) { if (!r.ok) throw new Error("ck " + r.status); return r.json(); })
+      .then(function (j) { return (j.records || []).filter(function (x) { return !x.serverErrorCode; }); });
+  }
+  function leerUsuario(uid) {
+    return lookup(["perfil_" + uid, "leyendo_" + uid, "mod_" + uid]).then(function (rs) {
+      var perfil = rs.filter(function (x) { return x.recordType === "Perfil"; })[0];
+      if (!perfil || rs.some(function (x) { return x.recordType === "Moderacion"; })) return null;
+      var c = null;
+      try { c = JSON.parse(campo(perfil, "cuaderno") || "null"); } catch (e) { c = null; }
+      return { perfil: perfil, c: c, leyendo: rs.filter(function (x) { return x.recordType === "Leyendo"; })[0] };
+    });
+  }
+  function leerAlias() {
+    return lookup(["alias_" + alias]).then(function (rs) {
+      var uid = campo(rs[0], "usuario");
+      return uid ? leerUsuario(uid) : null;
+    });
+  }
+
+  function tituloBlog(u) {
+    var propio = u.c && typeof u.c.blogTitulo === "string" ? u.c.blogTitulo.trim() : "";
+    return propio || T.blogDe(campo(u.perfil, "nombre") || "@" + aliasActual);
+  }
+  function fechaCorta(f) { return new Intl.DateTimeFormat(loc, { day: "numeric", month: "short" }).format(f); }
+  function fechaLarga(f) { return new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric" }).format(f); }
+
+  var RE_REF = /^\*\*\[(\d+)\]\*\*\s+/;
+  var RE_REGLA = /^(-{3,}|\*{3,}|_{3,})$/;
+  var RE_URL_SOLA = /^(https?|aleph):\/\/\S+$/;
+  var TIPO_TEMA = "Tema";
+
+  function plano(s) {
+    return s.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
+      .replace(/\[\d+(?:,\s?\d+)*\]/g, "")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/\*\*\*|\*\*|~~|`/g, "")
+      .replace(/(^|[^\p{L}\p{N}])[*_]+(?=\S)/gu, "$1")
+      .replace(/(\S)[*_]+(?=$|[^\p{L}\p{N}])/gu, "$1")
+      .replace(/\s+/g, " ").trim();
+  }
+  function cortar(s, n) {
+    if (s.length <= n) return s;
+    var c = s.slice(0, n), i = c.lastIndexOf(" ");
+    return (i > n * .6 ? c.slice(0, i) : c).replace(/[\s.,;:—-]+$/, "") + "…";
+  }
+  function extractoDe(cuerpo) {
+    var lineas = cuerpo.split("\n"), t = [];
+    for (var i = 0; i < lineas.length; i++) {
+      var l = lineas[i].trim();
+      if (RE_REF.test(l)) { if (t.length && /^#/.test(lineas.slice(0, i).reverse().filter(function (x) { return x.trim(); })[0] || "")) t.pop(); break; }
+      if (RE_REGLA.test(l)) { if (t.length) break; continue; }
+      if (!l || /^\[img:\d+\]$/.test(l) || RE_URL_SOLA.test(l) || /^```/.test(l) || /^(\$\$|\\\[)/.test(l)) continue;
+      t.push(l.replace(/^#{1,3}\s+/, "").replace(/^>\s?/, "").replace(/^([-*]|\d+\.)\s+/, ""));
+    }
+    return cortar(plano(t.join(" ")), 280);
+  }
+  function portadaDe(cuerpo, imgs) {
+    var lineas = cuerpo.split("\n");
+    for (var i = 0; i < lineas.length; i++) {
+      var l = lineas[i].trim(), x = l.match(/^\[img:(\d+)\]$/);
+      if (x && imgs[parseInt(x[1], 10) - 1]) return imgs[parseInt(x[1], 10) - 1];
+      if (/^https?:\/\/\S+$/.test(l)) {
+        try { var yt = idYouTube(new URL(l)); if (yt && /^[A-Za-z0-9_-]{6,20}$/.test(yt)) return "https://i.ytimg.com/vi/" + yt + "/hqdefault.jpg"; } catch (e) {}
+      }
+    }
+    return null;
+  }
+  function imagenesDe(r) {
+    return (campo(r, "imagenes") || []).map(function (x) { return x && x.downloadURL ? x.downloadURL.replace("${f}", "imagen.jpg") : null; });
+  }
+  function citasDe(cuerpo) {
+    var n = 0, libros = {};
+    cuerpo.split("\n").forEach(function (l) {
+      if (!RE_REF.test(l.trim())) return;
+      n++;
+      var x = l.trim().match(/\s—\s\*([^*]+)\*$/);
+      if (x) libros[x[1].split(",")[0].trim()] = true;
+    });
+    return { n: n, libros: Object.keys(libros).length };
+  }
+  function urlDeEnlace(r) {
+    var u = (campo(r, "urlExterna") || "").trim();
+    try {
+      var v = new URL(/^https?:\/\//i.test(u) ? u : "https://" + u);
+      return /^https?:$/.test(v.protocol) ? v : null;
+    } catch (e) { return null; }
+  }
+  function etiquetasDe(tags, tipo) {
+    if (tags && tags.length) return tags;
+    tipo = (tipo || "").trim();
+    return !tipo || tipo === "General" ? [] : [tipo];
+  }
+  function entradasDe(c, completas) {
+    var lista = (c && c.blog) || [];
+    if (!lista.length) return Promise.resolve([]);
+    var nombres = [];
+    lista.forEach(function (e) { nombres.push("blog_" + e.uid, "mod_blog_" + e.uid); });
+    return lookup(nombres, completas ? null : ["tipo", "esLink", "urlExterna", "publicadaEn"]).then(function (rs) {
+      var regs = {}, ocultas = {};
+      rs.forEach(function (r) {
+        if (r.recordType === "Moderacion") ocultas[r.recordName.replace(/^mod_blog_/, "")] = true;
+        else if (r.recordType === "Entrada") regs[r.recordName.replace(/^blog_/, "")] = r;
+      });
+      return lista.filter(function (e) { return regs[e.uid] && !ocultas[e.uid]; }).map(function (e) {
+        var r = regs[e.uid], cuerpo = campo(r, "cuerpo") || "", esLink = campo(r, "esLink") === 1, destino = esLink ? urlDeEnlace(r) : null;
+        var f = campo(r, "publicadaEn");
+        return {
+          uid: e.uid, titulo: e.titulo || campo(r, "titulo") || T.sinTitulo,
+          fecha: f ? new Date(f) : fechaSwift(e.fecha),
+          etiquetas: etiquetasDe(e.tags, campo(r, "tipo")),
+          destino: destino ? destino.href : null,
+          extracto: destino ? destino.hostname.replace(/^www\./, "") : (completas ? extractoDe(cuerpo) : plano(e.extracto || "")),
+          minutos: completas && !esLink ? Math.max(1, Math.round(plano(cuerpo).split(" ").length / 220)) : 0,
+          citas: citasDe(cuerpo),
+          portada: completas ? portadaDe(cuerpo, imagenesDe(r)) : null
+        };
+      });
+    });
+  }
+
+  var RUTA_COMPARTIR = "M12 15V3m0 0L8 7m4-4 4 4M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1";
+  function botonCompartir(titulo) {
+    var ns = "http://www.w3.org/2000/svg", b = el("button", "btn btn-ghost bg-share"), rotulo = el("span", null, T.compartir);
+    var svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.8"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("d", RUTA_COMPARTIR); svg.appendChild(path);
+    b.type = "button"; b.appendChild(svg); b.appendChild(rotulo);
+    b.addEventListener("click", function () {
+      var url = location.origin + location.pathname;
+      if (navigator.share) { navigator.share({ title: titulo, url: url }).catch(function () {}); return; }
+      if (!navigator.clipboard) { rotulo.textContent = url; return; }
+      navigator.clipboard.writeText(url).then(function () {
+        rotulo.textContent = T.copiado;
+        setTimeout(function () { rotulo.textContent = T.compartir; }, 1800);
+      }, function () { rotulo.textContent = url; });
+    });
+    return b;
+  }
+
+  function redes(c) {
+    var enl = (c.enlaces || []).filter(function (e) { return urlRed(e.plataforma, e.valor); });
+    if (!enl.length) return null;
+    var d = el("div", "bg-redes");
+    enl.forEach(function (e) {
+      var a = el("a", null, MONO[e.plataforma] || "·");
+      a.href = urlRed(e.plataforma, e.valor); a.rel = "me noopener nofollow"; a.target = "_blank";
+      a.title = visible(e.plataforma, e.valor); a.setAttribute("aria-label", a.title);
+      d.appendChild(a);
+    });
+    return d;
+  }
+  function gustos(c) {
+    var d = el("div", "bg-gustos"), items = [], rotulo;
+    if (c.intereses && c.intereses.length) {
+      rotulo = T.intereses;
+      items = c.intereses.slice(0, 5).map(function (i) { return ((i.emoji || "") + " " + (i.nombre || "")).trim(); });
+    } else if (c.ideas && c.ideas.length) {
+      rotulo = T.ideas;
+      items = c.ideas.slice(0, 6).map(function (i) { return "#" + i.tag; });
+    }
+    if (!items.length) return null;
+    d.appendChild(el("span", "eyebrow", rotulo));
+    items.forEach(function (t) { d.appendChild(el("span", null, t)); });
+    return d;
+  }
+  function riel(u) {
+    var p = u.perfil, c = u.c, nombre = campo(p, "nombre") || "", bio = campo(p, "bio"), lugar = campo(p, "lugar");
+    var aside = el("aside", "bg-riel"), id = el("div", "bg-id"), quien = el("a", "bg-quien"), texto = el("div");
+    quien.href = "/@" + aliasActual;
+    quien.appendChild(avatar(nombre, urlAvatar(p), "lec-avatar bg-avatar"));
+    texto.appendChild(el("div", "bg-nombre", nombre || "@" + aliasActual));
+    texto.appendChild(el("div", "lec-alias", "@" + aliasActual));
+    quien.appendChild(texto); id.appendChild(quien);
+    if (bio) id.appendChild(el("p", "bg-bio", bio));
+    if (lugar) id.appendChild(el("p", "lec-place", lugar));
+    var rd = c ? redes(c) : null; if (rd) id.appendChild(rd);
+    aside.appendChild(id);
+    var mas = el("div", "bg-mas");
+    var perfilURL = "/@" + aliasActual;
+    if (c && Array.isArray(c.leyendo) && c.leyendo.length) mas.appendChild(leyendoLista(c.leyendo, perfilURL));
+    var cif = cifras(c, perfilURL); if (cif) mas.appendChild(cif);
+    var gs = c ? gustos(c) : null; if (gs) mas.appendChild(gs);
+    var ver = el("a", "lec-mas bg-ver", T.verPerfil + " →"); ver.href = "/@" + aliasActual;
+    mas.appendChild(ver);
+    aside.appendChild(mas);
+    return aside;
+  }
+  function armarPagina(u, esEntrada) {
+    raiz.textContent = "";
+    raiz.classList.add("bg-ancho");
+    if (u.c && typeof u.c.acento === "number" && PALETA[u.c.acento]) seccion.style.setProperty("--acento", PALETA[u.c.acento]);
+    var bg = el("div", "bg" + (esEntrada ? " en-entrada" : "")), main = el("main", "bg-main");
+    bg.appendChild(riel(u)); bg.appendChild(main);
+    raiz.appendChild(bg);
+    return main;
+  }
+  function pie(notaT) {
+    var d = el("div", "bg-pie");
+    d.appendChild(cta(T.ctaBlog));
+    d.appendChild(el("p", "lec-note", notaT));
+    raiz.appendChild(d);
+  }
+
+  function filaEntrada(e) {
+    var li = el("li"), a = el("a", "bg-item"), x = el("div", "bg-x"), meta = el("div", "bg-m"), fecha = e.fecha ? fechaCorta(e.fecha) : "";
+    if (e.destino) { a.href = e.destino; a.target = "_blank"; a.rel = "noopener nofollow"; } else a.href = "/@" + aliasActual + "/blog/" + e.uid;
+    a.appendChild(el("div", "bg-f", fecha));
+    x.appendChild(el("h2", "bg-t", e.titulo + (e.destino ? " ↗" : "")));
+    if (e.extracto) x.appendChild(el("p", "bg-e", e.extracto));
+    if (fecha) meta.appendChild(el("span", "solo-tel", fecha));
+    if (e.minutos) meta.appendChild(el("span", null, T.minLectura(e.minutos)));
+    if (e.citas.n) meta.appendChild(el("span", null, T.citasMeta(e.citas.n, e.citas.libros)));
+    e.etiquetas.forEach(function (t) { meta.appendChild(el("span", null, t === TIPO_TEMA ? T.tema : "#" + t)); });
+    if (meta.childNodes.length) x.appendChild(meta);
+    a.appendChild(x);
+    if (e.portada) { var im = el("img", "bg-p"); im.src = e.portada; im.alt = ""; im.loading = "lazy"; a.appendChild(im); }
+    li.appendChild(a);
+    return li;
+  }
+  function pintarEntradas(cont, entradas) {
+    var cuenta = {};
+    entradas.forEach(function (e) { e.etiquetas.forEach(function (t) { cuenta[t] = (cuenta[t] || 0) + 1; }); });
+    var nombres = Object.keys(cuenta).sort(function (a, b) {
+      if ((a === TIPO_TEMA) !== (b === TIPO_TEMA)) return a === TIPO_TEMA ? -1 : 1;
+      return cuenta[b] - cuenta[a] || a.localeCompare(b, loc);
+    });
+    var pedido = ""; try { pedido = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var actual = cuenta[pedido] ? pedido : null, chips = [], lista = el("ol", "bg-lista");
+    var variosAnios = entradas.some(function (e) { return e.fecha && entradas[0].fecha && e.fecha.getFullYear() !== entradas[0].fecha.getFullYear(); });
+    function ver(valor) {
+      actual = valor;
+      chips.forEach(function (c) { c.b.setAttribute("aria-pressed", String(c.v === valor)); });
+      lista.textContent = "";
+      var anio = null;
+      entradas.filter(function (e) { return !valor || e.etiquetas.indexOf(valor) >= 0; }).forEach(function (e) {
+        var y = e.fecha ? e.fecha.getFullYear() : null;
+        if (variosAnios && y && y !== anio) { anio = y; lista.appendChild(el("li", "bg-anio", String(y))); }
+        lista.appendChild(filaEntrada(e));
+      });
+    }
+    function chip(rotulo, valor, n) {
+      var b = el("button", "bg-chip", rotulo); b.type = "button";
+      b.appendChild(el("i", null, String(n)));
+      b.addEventListener("click", function () {
+        ver(valor);
+        history.replaceState(null, "", valor ? "#" + encodeURIComponent(valor) : location.pathname);
+      });
+      chips.push({ b: b, v: valor });
+      return b;
+    }
+    if (nombres.length) {
+      var f = el("div", "bg-filtros");
+      f.appendChild(chip(T.todo, null, entradas.length));
+      nombres.forEach(function (t) { f.appendChild(chip(t === TIPO_TEMA ? T.temas : "#" + t, t, cuenta[t])); });
+      cont.appendChild(f);
+    }
+    cont.appendChild(lista);
+    ver(actual);
+  }
+
+  function pintarBlog() {
+    leerAlias().then(function (u) {
+      if (!u) { soloAlias(T.noHay, T.noHaySub); return; }
+      aliasActual = campo(u.perfil, "alias") || alias;
+      var titulo = tituloBlog(u), sub = u.c && typeof u.c.blogSubtitulo === "string" ? u.c.blogSubtitulo.trim() : "";
+      document.title = titulo + " · Aleph";
+      var main = armarPagina(u, false), cab = el("header", "bg-cab"), linea = el("div", "bg-linea");
+      linea.appendChild(el("span", "eyebrow", "Blog"));
+      linea.appendChild(botonCompartir(titulo));
+      cab.appendChild(linea);
+      cab.appendChild(el("h1", "bg-h", titulo));
+      if (sub) cab.appendChild(el("p", "bg-sub", sub));
+      main.appendChild(cab);
+      var cont = el("div", "bg-contenido"), carga = el("div", "bg-cargando");
+      carga.appendChild(el("i")); carga.appendChild(el("i")); carga.appendChild(el("i"));
+      cont.appendChild(carga); main.appendChild(cont);
+      pie(T.notaBlog);
+      return entradasDe(u.c, true).then(function (entradas) {
+        cont.textContent = "";
+        if (entradas.length) pintarEntradas(cont, entradas);
+        else cont.appendChild(el("p", "bg-vacio", T.vacioBlog));
+      });
+    }).catch(function () { soloAlias(T.soloApp, ""); });
+  }
+
+  function pintarEntrada(uid) {
+    lookup(["blog_" + uid, "mod_blog_" + uid]).then(function (rs) {
+      var r = rs.filter(function (x) { return x.recordType === "Entrada"; })[0];
+      if (!r || rs.some(function (x) { return x.recordType === "Moderacion"; })) { soloAlias(T.noEntrada, T.noEntradaSub); return; }
+      return leerUsuario(campo(r, "usuario")).then(function (u) {
+        if (!u) { soloAlias(T.noEntrada, T.noEntradaSub); return; }
+        dibujarEntrada(r, u, uid);
+      });
+    }).catch(function () { soloAlias(T.soloApp, ""); });
+  }
+  function dibujarEntrada(r, u, uid) {
+    aliasActual = campo(u.perfil, "alias") || campo(r, "alias") || alias;
+    if (aliasActual.toLowerCase() !== alias) history.replaceState(null, "", "/@" + aliasActual + "/blog/" + uid);
+    var c = u.c, nombre = campo(u.perfil, "nombre") || campo(r, "nombre") || "", tituloE = campo(r, "titulo") || T.sinTitulo;
+    document.title = tituloE + " · " + (nombre || "@" + aliasActual);
+    var main = armarPagina(u, true), cab = el("header", "bg-cab"), linea = el("div", "bg-linea");
+    var volver = el("a", "ent-volver", "← " + tituloBlog(u)); volver.href = "/@" + aliasActual + "/blog";
+    linea.appendChild(volver); linea.appendChild(botonCompartir(tituloE));
+    cab.appendChild(linea);
+    cab.appendChild(el("h1", "ent-h", tituloE));
+    var f = campo(r, "publicadaEn"), cuerpo = campo(r, "cuerpo") || "", esLink = campo(r, "esLink") === 1, meta = el("div", "ent-meta");
+    if (f) meta.appendChild(el("span", null, fechaLarga(new Date(f))));
+    if (!esLink && cuerpo) meta.appendChild(el("span", null, T.minLectura(Math.max(1, Math.round(plano(cuerpo).split(" ").length / 220)))));
+    var breve = (c && c.blog || []).filter(function (e) { return e.uid === uid; })[0];
+    etiquetasDe(breve && breve.tags, campo(r, "tipo")).forEach(function (t) { meta.appendChild(el("span", null, t === TIPO_TEMA ? T.tema : "#" + t)); });
+    cab.appendChild(meta);
+    var au = el("a", "ent-autor"); au.href = "/@" + aliasActual;
+    au.appendChild(avatar(nombre, urlAvatar(u.perfil), "lec-avatar"));
+    au.appendChild(el("span", null, nombre || "@" + aliasActual));
+    cab.appendChild(au);
+    main.appendChild(cab);
+
+    var cont = el("div", "bg-contenido");
+    var texto = el("div", "ent-cuerpo");
+    if (esLink) {
+      var d = urlDeEnlace(r), a = d ? enlaceSeguro(d.href, d.hostname.replace(/^www\./, "") + " ↗") : null;
+      if (a) { a.className = "btn btn-primary"; texto.appendChild(a); }
+    } else {
+      var titulos = {};
+      (c && c.blog || []).forEach(function (e) { titulos[e.uid] = e.titulo; });
+      texto.appendChild(markdown(cuerpo, { imgs: imagenesDe(r), alias: aliasActual, titulos: titulos }));
+    }
+    cont.appendChild(texto);
+    var acciones = el("div", "ent-acciones"); acciones.appendChild(botonCompartir(tituloE)); cont.appendChild(acciones);
+    var sigue = el("div", "bg-sigue"); cont.appendChild(sigue);
+    main.appendChild(cont);
+    pie(T.notaBlog);
+    entradasDe(c, false).then(function (todas) {
+      var i = todas.map(function (e) { return e.uid; }).indexOf(uid);
+      var otras = (i < 0 ? todas : todas.slice(i + 1).concat(todas.slice(0, i))).slice(0, 3);
+      if (!otras.length) return;
+      sigue.appendChild(el("span", "eyebrow", T.sigue));
+      var lista = el("ol", "bg-lista");
+      otras.forEach(function (e) { lista.appendChild(filaEntrada(e)); });
+      sigue.appendChild(lista);
+    }).catch(function () {});
+  }
+
+  function enlaceSeguro(href, texto) {
+    try {
+      var u = new URL(href);
+      if (!/^(https?|mailto):$/.test(u.protocol)) return null;
+      var a = el("a", null, texto); a.href = u.href; a.target = "_blank"; a.rel = "noopener nofollow";
+      return a;
+    } catch (e) { return null; }
+  }
+  function destinoAleph(href) {
+    var x = href.match(/^aleph:\/\/blog\/([A-Za-z0-9-]{8,64})$/);
+    if (x) return "/@" + aliasActual + "/blog/" + x[1];
+    x = href.match(/^aleph:\/\/perfil\/@?([A-Za-z0-9_.]{3,20})$/);
+    return x ? "/@" + x[1] : null;
+  }
+  function enlaceMD(href, texto, ctx) {
+    var interno = destinoAleph(href), a;
+    if (interno) { a = el("a"); a.href = interno; }
+    else a = enlaceSeguro(href, "");
+    if (!a) a = el("span");
+    enLinea(texto, a, ctx);
+    return a;
+  }
+  function marcaCita(numeros, ctx) {
+    var sup = el("sup", "md-nota");
+    numeros.forEach(function (n, i) {
+      if (i) sup.appendChild(document.createTextNode(","));
+      var a = el("a", null, n); a.href = "#ref-" + n;
+      if (ctx.refs[n] !== true) a.title = ctx.refs[n];
+      ctx.vistas = ctx.vistas || {};
+      if (!ctx.vistas[n]) { ctx.vistas[n] = true; a.id = "cita-" + n; }
+      sup.appendChild(a);
+    });
+    return sup;
+  }
+  function cierreDe(s, desde, d) {
+    for (var j = desde; j <= s.length - d.length; j++) {
+      if (s[j] === "\\") { j++; continue; }
+      if (s.substr(j, d.length) !== d) continue;
+      var run = j; while (s[run + d.length] === d[0]) run++;
+      var antes = s[j - 1], tras = s[run + d.length];
+      if (d.length === 1 && (s[j + 1] === d || s[j - 1] === d)) { j = run + d.length - 1; continue; }
+      if (!antes || /\s/.test(antes)) { j = run + d.length - 1; continue; }
+      if (d[0] === "_" && tras && /[\p{L}\p{N}]/u.test(tras)) { j = run + d.length - 1; continue; }
+      return run;
+    }
+    return -1;
+  }
+  var ENFASIS = [["***", function () { var s = el("strong"), e = el("em"); s.appendChild(e); return [s, e]; }],
+                 ["___", function () { var s = el("strong"), e = el("em"); s.appendChild(e); return [s, e]; }],
+                 ["**", function () { var s = el("strong"); return [s, s]; }], ["__", function () { var s = el("strong"); return [s, s]; }],
+                 ["~~", function () { var s = el("del"); return [s, s]; }],
+                 ["*", function () { var s = el("em"); return [s, s]; }], ["_", function () { var s = el("em"); return [s, s]; }]];
+  function enLinea(s, padre, ctx) {
+    ctx = ctx || {};
+    var i = 0, buf = "", x;
+    function volcar() { if (buf) { padre.appendChild(document.createTextNode(buf)); buf = ""; } }
+    while (i < s.length) {
+      var ch = s[i];
+      if (ch === "\n") { volcar(); padre.appendChild(el("br")); i++; continue; }
+      if (ch === "\\" && /[\\`*_{}\[\]()#+\-.!~$]/.test(s[i + 1] || "")) { buf += s[i + 1]; i += 2; continue; }
+      if (ch === "`" && (x = s.slice(i).match(/^`([^`\n]+)`/))) { volcar(); padre.appendChild(el("code", null, x[1])); i += x[0].length; continue; }
+      if (ch === "$" && (x = s.slice(i).match(/^\$([^$\n]+)\$/)) && /[\\^_]/.test(x[1])) { volcar(); padre.appendChild(el("code", "md-mate", x[1])); i += x[0].length; continue; }
+      if (ch === "[") {
+        if ((x = s.slice(i).match(/^\[((?:[^\[\]\n]|\[[^\]\n]*\])+)\]\(([^)\s]+)\)/))) { volcar(); padre.appendChild(enlaceMD(x[2], x[1], ctx)); i += x[0].length; continue; }
+        if (ctx.refs && (x = s.slice(i).match(/^\[(\d+(?:,\s?\d+)*)\]/))) {
+          var nums = x[1].split(/,\s?/);
+          if (nums.every(function (n) { return ctx.refs[n]; })) { volcar(); padre.appendChild(marcaCita(nums, ctx)); i += x[0].length; continue; }
+        }
+      }
+      if (ch === "*" || ch === "_" || ch === "~") {
+        var hecho = false;
+        for (var k = 0; k < ENFASIS.length && !hecho; k++) {
+          var d = ENFASIS[k][0];
+          if (s.substr(i, d.length) !== d) continue;
+          var tras = s[i + d.length], antes = s[i - 1];
+          if (!tras || /\s/.test(tras)) continue;
+          if (ch === "_" && antes && /[\p{L}\p{N}]/u.test(antes)) continue;
+          var fin = cierreDe(s, i + d.length, d);
+          if (fin < 0) continue;
+          var par = ENFASIS[k][1]();
+          volcar();
+          enLinea(s.slice(i + d.length, fin), par[1], ctx);
+          padre.appendChild(par[0]);
+          i = fin + d.length;
+          hecho = true;
+        }
+        if (hecho) continue;
+      }
+      if (ch === "h" && !(s[i - 1] && /[\p{L}\p{N}]/u.test(s[i - 1])) && (x = s.slice(i).match(/^https?:\/\/[^\s<]*[^\s<.,;:!?)\]"']/))) {
+        volcar();
+        padre.appendChild(enlaceSeguro(x[0], x[0]) || document.createTextNode(x[0]));
+        i += x[0].length;
+        continue;
+      }
+      buf += ch; i++;
+    }
+    volcar();
+  }
+  function idYouTube(u) {
+    var h = u.hostname.replace(/^www\.|^m\./, "");
+    if (h === "youtu.be") return u.pathname.slice(1).split("/")[0];
+    if (h === "youtube.com" || h === "youtube-nocookie.com") {
+      if (u.searchParams.get("v")) return u.searchParams.get("v");
+      var m = u.pathname.match(/^\/(shorts|embed|live)\/([A-Za-z0-9_-]{6,})/);
+      if (m) return m[2];
+    }
+    return null;
+  }
+  function segundosDe(t) {
+    var m = (t || "").match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+    return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
+  }
+  function videoYouTube(yt, u) {
+    var caja = el("div", "md-card md-video"), b = el("button", "md-thumb"), im = el("img");
+    var a = el("a", "md-card-t md-abrir", "YouTube ↗");
+    b.type = "button"; b.setAttribute("aria-label", T.verVideo);
+    im.src = "https://i.ytimg.com/vi/" + yt + "/hqdefault.jpg"; im.alt = ""; im.loading = "lazy";
+    b.appendChild(im); b.appendChild(el("span", "md-play", "▶"));
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe"), inicio = segundosDe(u.searchParams.get("t") || u.searchParams.get("start"));
+      f.className = "md-thumb";
+      f.src = "https://www.youtube-nocookie.com/embed/" + yt + "?autoplay=1&rel=0&playsinline=1" + (inicio ? "&start=" + inicio : "");
+      f.title = "YouTube";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      b.replaceWith(f);
+    });
+    a.href = u.href; a.target = "_blank"; a.rel = "noopener nofollow";
+    caja.appendChild(b); caja.appendChild(a);
+    return caja;
+  }
+  function tarjetaEnlace(href) {
+    var u; try { u = new URL(href); } catch (e) { return null; }
+    if (!/^https?:$/.test(u.protocol)) return null;
+    var yt = idYouTube(u);
+    if (yt && /^[A-Za-z0-9_-]{6,20}$/.test(yt)) return videoYouTube(yt, u);
+    var a = el("a", "md-card"); a.href = u.href; a.target = "_blank"; a.rel = "noopener nofollow";
+    a.appendChild(el("div", "md-card-t", u.hostname.replace(/^www\./, "")));
+    var ruta = (u.pathname + u.search).replace(/\/$/, "");
+    if (ruta) a.appendChild(el("div", "md-card-s", decodeURIComponent(ruta).slice(0, 80)));
+    return a;
+  }
+  function referenciasDe(lineas) {
+    var refs = {};
+    lineas.forEach(function (l) {
+      var y = l.trim().match(RE_REF);
+      if (y) refs[y[1]] = plano(l.trim().replace(RE_REF, "").replace(/\s—\s\*[^*]+\*$/, "")) || true;
+    });
+    return refs;
+  }
+  function filaReferencia(n, texto, ctx) {
+    var li = el("li"), num = el("a", "n", n), cuerpo = el("div"), partes = texto.match(/^([\s\S]*?)\s—\s\*([^*]+)\*$/);
+    li.id = "ref-" + n; num.href = "#cita-" + n; num.setAttribute("aria-label", "↑ " + n);
+    var sinMarcas = { alias: ctx.alias, titulos: ctx.titulos };
+    enLinea(partes ? partes[1] : texto, cuerpo, sinMarcas);
+    if (partes) cuerpo.appendChild(el("cite", null, partes[2]));
+    li.appendChild(num); li.appendChild(cuerpo);
+    return li;
+  }
+  function tarjetaInterna(href, ctx) {
+    var a = el("a", "md-card md-interna"), uid = (href.match(/^aleph:\/\/blog\/([A-Za-z0-9-]{8,64})$/) || [])[1];
+    var destino = destinoAleph(href);
+    if (!destino) return null;
+    a.href = destino;
+    a.appendChild(el("div", "md-card-s", uid ? T.refEntrada : "Aleph"));
+    a.appendChild(el("div", "md-card-t", "→ " + (uid ? (ctx.titulos && ctx.titulos[uid]) || T.sigue : "@" + destino.slice(2))));
+    return a;
+  }
+  function markdown(texto, ctx) {
+    var cont = el("div", "md"), lineas = texto.split("\n"), i = 0, parrafo = [], imgs = ctx.imgs || [];
+    ctx.refs = referenciasDe(lineas);
+    function cerrar() { if (parrafo.length) { var p = el("p"); enLinea(parrafo.join("\n"), p, ctx); cont.appendChild(p); parrafo = []; } }
+    while (i < lineas.length) {
+      var t = lineas[i].trim(), x;
+      if (!t) { cerrar(); i++; continue; }
+      if (RE_REF.test(t)) {
+        cerrar(); var refs = el("ol", "md-refs");
+        while (i < lineas.length) {
+          var l = lineas[i].trim(), y = l.match(RE_REF);
+          if (!l) { i++; continue; }
+          if (!y) break;
+          var trozo = [l.replace(RE_REF, "")]; i++;
+          while (i < lineas.length && lineas[i].trim() && !RE_REF.test(lineas[i].trim())) { trozo.push(lineas[i].trim()); i++; }
+          refs.appendChild(filaReferencia(y[1], trozo.join("\n"), ctx));
+        }
+        cont.appendChild(refs); continue;
+      }
+      if ((x = t.match(/^(#{1,3})\s+(.*)$/))) { cerrar(); var h = el("h" + (x[1].length + 1)); enLinea(x[2], h, ctx); cont.appendChild(h); i++; continue; }
+      if (RE_REGLA.test(t)) { cerrar(); cont.appendChild(el("hr")); i++; continue; }
+      if ((x = t.match(/^\[img:(\d+)\]$/))) {
+        cerrar(); var src = imgs[parseInt(x[1], 10) - 1];
+        if (src) { var im = el("img", "md-img"); im.src = src; im.alt = ""; im.loading = "lazy"; cont.appendChild(im); }
+        i++; continue;
+      }
+      if (/^```/.test(t)) {
+        cerrar(); var codigo = []; i++;
+        while (i < lineas.length && !/^```/.test(lineas[i].trim())) { codigo.push(lineas[i]); i++; }
+        var pre = el("pre", "md-code"); pre.appendChild(el("code", null, codigo.join("\n"))); cont.appendChild(pre); i++; continue;
+      }
+      if (/^(\$\$|\\\[)/.test(t)) {
+        cerrar();
+        var cierra = t.indexOf("$$") === 0 ? "$$" : "\\]", resto = t.slice(2), formula = [], acabo = resto.indexOf(cierra);
+        if (acabo >= 0) { formula.push(resto.slice(0, acabo)); i++; }
+        else {
+          formula.push(resto); i++;
+          while (i < lineas.length) {
+            var fin = lineas[i].indexOf(cierra);
+            if (fin >= 0) { formula.push(lineas[i].slice(0, fin)); i++; break; }
+            formula.push(lineas[i]); i++;
+          }
+        }
+        var preF = el("pre", "md-code"); preF.appendChild(el("code", "md-mate", formula.join("\n").trim())); cont.appendChild(preF); continue;
+      }
+      if (/^https?:\/\/\S+$/.test(t)) { cerrar(); var tarjeta = tarjetaEnlace(t); if (tarjeta) cont.appendChild(tarjeta); i++; continue; }
+      if (/^aleph:\/\/\S+$/.test(t)) { cerrar(); var ref = tarjetaInterna(t, ctx); if (ref) cont.appendChild(ref); i++; continue; }
+      if (/^>\s?/.test(t)) {
+        cerrar(); var q = [];
+        while (i < lineas.length && /^>\s?/.test(lineas[i].trim())) { q.push(lineas[i].trim().replace(/^>\s?/, "")); i++; }
+        var bq = el("blockquote"); enLinea(q.join("\n"), bq, ctx); cont.appendChild(bq); continue;
+      }
+      if (/^([-*]|\d+\.)\s+/.test(t)) {
+        cerrar(); var lista = el(/^\d+\./.test(t) ? "ol" : "ul");
+        while (i < lineas.length && /^([-*]|\d+\.)\s+/.test(lineas[i].trim())) {
+          var li = el("li"); enLinea(lineas[i].trim().replace(/^([-*]|\d+\.)\s+/, ""), li, ctx); lista.appendChild(li); i++;
+        }
+        cont.appendChild(lista); continue;
+      }
+      parrafo.push(t); i++;
+    }
+    cerrar();
+    return cont;
+  }
+
+  function cargarPerfil() {
+    leerAlias().then(function (u) {
+      if (!u) { soloAlias(T.noHay, T.noHaySub); return; }
+      pintar(u);
+    }).catch(function () { soloAlias(T.soloApp, ""); });
+  }
+
+  function pintar(u) {
+    var p = u.perfil, leyendo = u.leyendo, c = u.c;
+    raiz.textContent = "";
+    var aliasReal = campo(p, "alias") || alias;
+    aliasActual = aliasReal;
+    document.title = T.tituloPagina(aliasReal);
+    var portadaURL = urlPortadaPerfil(p);
+    if (portadaURL) { var cov = el("img", "lec-cover"); cov.src = portadaURL; cov.alt = ""; raiz.appendChild(cov); }
+    cabecera(campo(p, "nombre"), urlAvatar(p), campo(p, "bio"), campo(p, "lugar"));
+    var linea = raiz.querySelector(".lec-alias") || raiz.querySelector(".lec-name");
+    linea.textContent = "@" + aliasReal;
+
+    if (c && typeof c.acento === "number" && c.acento >= 0 && PALETA[c.acento]) seccion.style.setProperty("--acento", PALETA[c.acento]);
+    if (c) lineaEnlaces(c);
+    var bb = c ? botonBlog(c) : null; if (bb) raiz.appendChild(bb);
+    var cif = cifras(c); if (cif) raiz.appendChild(cif);
+    if (c && Array.isArray(c.leyendo) && c.leyendo.length) {
+      raiz.appendChild(leyendoLista(c.leyendo));
+    } else {
+      var leyendoPublico = campo(p, "leyendoPublico");
+      var titulo = campo(leyendo, "tituloLibro");
+      var cuando = campo(leyendo, "actualizadoEn");
+      var reciente = !cuando || (Date.now() - cuando) < 1000 * 60 * 60 * 24 * 90;
+      if (leyendoPublico !== 0 && titulo && reciente) {
+        var now = el("div", "lec-now");
+        now.appendChild(el("div", "eyebrow", T.leyendo));
+        now.appendChild(el("div", "t", titulo));
+        var autor = campo(leyendo, "autorLibro");
+        if (autor) now.appendChild(el("div", "a", autor));
+        var claveL = campo(leyendo, "claveLibro");
+        var nota = c && c.busco && claveL ? c.busco[claveL] : null;
+        if (nota) now.appendChild(el("div", "b", T.busco + nota));
+        raiz.appendChild(now);
+      }
+    }
+
+    if (c && Array.isArray(c.bloques)) {
+      if (c.bloques.indexOf("comprobada") >= 0) { var an = miAnio(c); if (an) raiz.appendChild(an); }
+      var juntas = false;
+      c.bloques.forEach(function (b) {
+        if (["enlaces", "conversacion", "comprobada", "ideas", "blog"].indexOf(b) >= 0) return;
+        if (b === "citas" || b === "llevo") {
+          if (juntas) return; juntas = true;
+          var cl = citasYLlevo(c); if (cl) raiz.appendChild(cl); return;
+        }
+        var n = bloque(b, c); if (n) raiz.appendChild(n);
+      });
+      if (c.bloques.indexOf("ideas") >= 0) { var ni = bloque("ideas", c); if (ni) raiz.appendChild(ni); }
+    }
+    raiz.appendChild(cta(T.ctaPerfil));
+    raiz.appendChild(el("p", "lec-note", T.nota));
+  }
+
+  function horas(min) {
+    min = Math.round(min || 0);
+    var h = "\u00a0" + T.uH, m = "\u00a0" + T.uMin;
+    if (min >= 600) return Math.round(min / 60) + h;
+    if (min >= 60) return min % 60 === 0 ? (min / 60) + h : Math.floor(min / 60) + h + " " + (min % 60) + m;
+    return min + m;
+  }
+  function flama() {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M12 2c.6 3.2-1.2 5-2.8 6.9C7.6 10.8 6 12.7 6 15.4 6 19 8.7 22 12 22s6-3 6-6.6c0-2.3-1-4.1-2.3-5.6-.3 1.4-1 2.4-2.1 2.9.4-3.6-.7-7.6-1.6-10.7z");
+    svg.appendChild(path); return svg;
+  }
+  function parseDia(t) {
+    var m = typeof t === "string" ? t.match(/^(\d{4})-(\d{2})-(\d{2})$/) : null;
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  var CUM = { cum3: "#7FA88B", cum2: "#9A968F", cum1: "#C08BA0" };
+  function claseMes(a, i, m) {
+    if (!(m > 0)) return "cero";
+    var mc = a.mesesCumplidos;
+    if (mc && mc.length === 12 && typeof mc[i] === "number")
+      return mc[i] >= 0.66 ? "cum3" : mc[i] >= 0.33 ? "cum2" : "cum1";
+    return i === new Date().getMonth() ? "ahora" : "";
+  }
+  function rielMeses(a) {
+    var meses = a.meses || []; if (meses.length !== 12) return null;
+    var frag = document.createDocumentFragment();
+    var g = el("div", "lec-meses"), tope = Math.max.apply(null, meses.concat([1])), mc = a.mesesCumplidos;
+    var conColor = mc && mc.length === 12;
+    meses.forEach(function (m, i) {
+      var col = el("div"), bar = el("i", claseMes(a, i, m));
+      bar.style.height = Math.max(3, 90 * m / tope) + "px";
+      var pct = (conColor && typeof mc[i] === "number" && m > 0) ? " · " + Math.round(mc[i] * 100) + " %" : "";
+      bar.title = T.meses[i] + ": " + horas(m) + pct;
+      col.appendChild(bar); col.appendChild(el("span", null, T.mesesIni[i])); g.appendChild(col);
+    });
+    frag.appendChild(g);
+    if (conColor) {
+      var lg = el("div", "lec-leyenda");
+      [["cum3", T.cumpliste], ["cum2", T.aMedias], ["cum1", T.flojo]].forEach(function (p) {
+        var s = el("span"), ic = el("i"); ic.style.background = CUM[p[0]];
+        s.appendChild(ic); s.appendChild(document.createTextNode(p[1])); lg.appendChild(s);
+      });
+      frag.appendChild(lg);
+      frag.appendChild(el("div", "lec-ctx", T.mesColor));
+    }
+    var mejor = meses.indexOf(Math.max.apply(null, meses));
+    if (meses[mejor] > 0) frag.appendChild(el("div", "o", T.mejorMes(T.meses[mejor], horas(meses[mejor]))));
+    return frag;
+  }
+  function desplegar(ancla, clave, titulo, cuerpo) {
+    var prev = ancla.nextElementSibling;
+    if (prev && prev.classList.contains("lec-despliegue")) {
+      var misma = prev.getAttribute("data-clave") === clave;
+      prev.remove();
+      if (misma) return;
+    }
+    var p = el("div", "lec-despliegue"); p.setAttribute("data-clave", clave);
+    var h = el("div", "lec-modal-h"); h.appendChild(el("div", "t", titulo));
+    var x = el("button", "lec-x", "×"); x.type = "button"; x.setAttribute("aria-label", T.cerrar);
+    x.addEventListener("click", function () { p.remove(); });
+    h.appendChild(x); p.appendChild(h); p.appendChild(cuerpo);
+    ancla.insertAdjacentElement("afterend", p);
+    if (p.scrollIntoView) p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function modal(titulo, cuerpo) {
+    var d = document.createElement("dialog"); d.className = "lec-modal";
+    var h = el("div", "lec-modal-h"); h.appendChild(el("div", "t", titulo));
+    var x = el("button", "lec-x", "×"); x.type = "button"; x.setAttribute("aria-label", T.cerrar);
+    x.addEventListener("click", function () { d.close(); });
+    h.appendChild(x); d.appendChild(h); d.appendChild(cuerpo);
+    d.addEventListener("close", function () { d.remove(); });
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    var est = seccion.style.getPropertyValue("--acento");
+    if (est) d.style.setProperty("--acento", est);
+    document.body.appendChild(d);
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  }
+  function botonBlog(c) {
+    if (!c.bloques || c.bloques.indexOf("blog") < 0 || !c.blog || !c.blog.length) return null;
+    var a = el("a", "lec-blogbtn"); a.href = "/@" + aliasActual + "/blog";
+    var defectoBlog = loc === "ru" ? "Блог" : "Blog";
+    a.appendChild(el("span", "t", "✎ " + (typeof c.blogTitulo === "string" && c.blogTitulo.trim() ? c.blogTitulo.trim() : defectoBlog)));
+    a.appendChild(el("span", "n", c.blog.length + " ›"));
+    return a;
+  }
+  function lineaEnlaces(c) {
+    var enl = (c.enlaces || []).filter(function (e) { return urlRed(e.plataforma, e.valor); });
+    if (!enl.length) return;
+    var ln = el("div", "lec-linea");
+    enl.forEach(function (e) {
+      var a = el("a"); a.href = urlRed(e.plataforma, e.valor); a.rel = "me noopener nofollow"; a.target = "_blank";
+      a.title = visible(e.plataforma, e.valor); a.setAttribute("aria-label", a.title);
+      var mono = el("b", null, MONO[e.plataforma] || "·"); mono.setAttribute("aria-hidden", "true");
+      a.appendChild(mono);
+      a.appendChild(el("span", null, a.title));
+      ln.appendChild(a);
+    });
+    raiz.appendChild(ln);
+  }
+  function cifras(c, href) {
+    if (!c) return null;
+    var items = [], r = rachaVigente(c), a = c.anio;
+    if (r) items.push([String(r), T.diasSeguidos(r), true]);
+    if (r && !href) {
+      var hoyS = new Date(); var hs = hoyS.getFullYear() + "-" + String(hoyS.getMonth() + 1).padStart(2, "0") + "-" + String(hoyS.getDate()).padStart(2, "0");
+      var av = document.querySelector(".lec-avatar");
+      if (av && c.rachaDia === hs) { av.classList.add("hoy"); av.title = T.leyoHoy; av.setAttribute("aria-label", T.leyoHoy); }
+    }
+    if (a) {
+      if (a.terminadosTotal > 0) items.push([String(a.terminadosTotal), T.leidos(a.terminadosTotal)]);
+      else if (c.leyendo && c.leyendo.length) items.push([String(c.leyendo.length), T.leyendoN]);
+      items.push([horas(a.minutos), T.leyendoAnio(a.anio)]);
+    }
+    if (!items.length) return null;
+    var b;
+    if (href) { b = el("a", "lec-cifras"); b.href = href; b.title = T.verPerfil; }
+    else { b = el("button", "lec-cifras"); b.type = "button"; }
+    b.style.gridTemplateColumns = "repeat(" + items.length + ",minmax(0,1fr))";
+    items.forEach(function (it) {
+      var d = el("div"), n = el("div", "n", it[0]);
+      if (it[2]) n.appendChild(flama());
+      d.appendChild(n); d.appendChild(el("div", "l", it[1])); b.appendChild(d);
+    });
+    if (href) return b;
+    if (a) b.addEventListener("click", function () { abrirAnio(c, b); }); else b.style.cursor = "default";
+    return b;
+  }
+  function urlPortada(id) { return typeof id === "number" && id > 0 ? "https://covers.openlibrary.org/b/id/" + id + "-M.jpg" : null; }
+  function conPortada(caja, id) {
+    var u = urlPortada(id); if (!u) return;
+    var im = el("img", "cv"); im.src = u; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+    im.referrerPolicy = "no-referrer";
+    im.addEventListener("error", function () { im.remove(); });
+    caja.appendChild(im);
+  }
+  function pintaLibro(padre, l, grande) {
+    var fila = el("div", "lec-libro"), lomo = el("span", "lomo"), x = el("div", "x");
+    lomo.style.background = PALETA[l.color] || PALETA[5]; lomo.setAttribute("aria-hidden", "true");
+    conPortada(lomo, l.portada);
+    fila.appendChild(lomo); fila.appendChild(x); padre.appendChild(fila);
+    if (l.releyendo) x.appendChild(el("div", "r", T.releyendo));
+    x.appendChild(el("div", "t", l.titulo));
+    if (l.autor) x.appendChild(el("div", "a", l.autor));
+    if (grande && l.busco) x.appendChild(el("div", "b", T.busco + l.busco));
+    if (l.progreso > 0 && !l.releyendo) {
+      var pr = el("div", "p"), sp = el("span"), i = el("i");
+      i.style.width = Math.min(100, l.progreso) + "%"; sp.appendChild(i); pr.appendChild(sp);
+      pr.appendChild(document.createTextNode(l.progreso + " %")); x.appendChild(pr);
+    }
+  }
+  function leyendoLista(lista, href) {
+    var now;
+    if (href) { now = el("a", "lec-now"); now.href = href; now.title = T.verPerfil; }
+    else now = el("div", "lec-now");
+    now.appendChild(el("div", "eyebrow", T.leyendo));
+    pintaLibro(now, lista[0], true);
+    if (href) {
+      if (lista.length > 1) now.appendChild(el("div", "lec-also", T.tambien(lista.length - 1)));
+      return now;
+    }
+    var l0 = lista[0];
+    if (l0.minutos || l0.subrayados || (l0.conexiones && l0.conexiones.length)) {
+      var det = el("div", "lec-now-det"), stats = el("div", "lec-now-stats"), hay = false;
+      if (l0.minutos) { var c1 = el("div"); c1.appendChild(el("div", "n", horas(l0.minutos))); c1.appendChild(el("div", "l", T.tuTiempo)); stats.appendChild(c1); hay = true; }
+      if (l0.subrayados) { var c2 = el("div"); c2.appendChild(el("div", "n", String(l0.subrayados))); c2.appendChild(el("div", "l", T.intSub[1])); stats.appendChild(c2); hay = true; }
+      if (hay) det.appendChild(stats);
+      if (l0.conexiones && l0.conexiones.length) {
+        var ch = el("div", "lec-chips"); ch.appendChild(el("div", "e", T.seConecta));
+        l0.conexiones.forEach(function (x) { ch.appendChild(el("span", "c", x)); });
+        det.appendChild(ch);
+      }
+      now.appendChild(det);
+    }
+    if (lista.length > 1) {
+      var bt = el("button", "lec-also", T.tambien(lista.length - 1)); bt.type = "button";
+      bt.setAttribute("aria-expanded", "false");
+      var box = el("div", "lec-also-list"); box.hidden = true;
+      lista.slice(1).forEach(function (l) { var row = el("div", "row"); pintaLibro(row, l, false); box.appendChild(row); });
+      bt.addEventListener("click", function () { box.hidden = !box.hidden; bt.setAttribute("aria-expanded", String(!box.hidden)); });
+      now.appendChild(bt); now.appendChild(box);
+    }
+    return now;
+  }
+  function iniciales(n) {
+    var p = (n || "").split(/\s+/).filter(function (x) { return x.length > 2 || /^[A-ZÁÉÍÓÚÑ]/.test(x); });
+    var t = [p[0], p.length > 1 ? p[p.length - 1] : null].filter(Boolean).map(function (x) { return x.charAt(0); }).join("");
+    return (t || "?").toUpperCase();
+  }
+  function miAnio(c) {
+    var a = c.anio, d, k;
+    if (!a) {
+      if (!(c.horasComprobadas > 0 || c.terminadosAnio > 0)) return null;
+      d = caja(T.comprobada);
+      var st = el("div", "lec-stats");
+      [[c.horasComprobadas + "\u00a0" + T.uH, T.horas], [String(c.terminadosAnio || 0), T.libros(c.terminadosAnio || 0)]].forEach(function (p) {
+        var x = el("div", "lec-card lec-stat"); x.appendChild(el("div", "n", p[0])); x.appendChild(el("div", "l", p[1])); st.appendChild(x);
+      });
+      d.appendChild(st); return d;
+    }
+    if (!((a.minutos || 0) > 0 || (a.terminadosTotal || 0) > 0)) return null;
+    d = caja(T.anioT);
+    k = el("div", "lec-card lec-anio");
+    var nt = (a.terminados || []).length;
+    k.appendChild(el("div", "fr", (a.minutos > 0 || nt) ? T.fraseAnio(horas(a.minutos), nt) : T.sinAnio));
+    if (a.minutosComprobados > 0) k.appendChild(el("div", "ok", T.comprobadasA(horas(a.minutosComprobados))));
+    var sem = el("div", "lec-semana"), hoy = parseDia(a.hoy) || new Date();
+    (a.semana || []).forEach(function (m, i) {
+      var dia = new Date(hoy); dia.setDate(hoy.getDate() - ((a.semana.length - 1) - i));
+      var cum = a.semanaCumplidos && a.semanaCumplidos[i];
+      var cell = el("div"), circ = el("div", "c" + (cum ? " si" : m > 0 ? " al" : ""));
+      if (cum) circ.appendChild(flama()); else if (m > 0) circ.textContent = String(m);
+      cell.appendChild(circ);
+      cell.appendChild(el("div", "d" + (i === a.semana.length - 1 ? " hoy" : ""), T.diasIni[dia.getDay()]));
+      sem.appendChild(cell);
+    });
+    k.appendChild(sem);
+    var mn = el("div", "lec-minis");
+    [[horas((a.semana || []).reduce(function (x, y) { return x + y; }, 0)), T.estaSemana]]
+      .concat(a.rachaMasLarga > 0 ? [[a.rachaMasLarga + " " + T.dias(a.rachaMasLarga), T.rachaLarga]] : [])
+      .forEach(function (p) { var x = el("div"); x.appendChild(el("div", "n", p[0])); x.appendChild(el("div", "l", p[1])); mn.appendChild(x); });
+    k.appendChild(mn);
+    var aut = a.autores || [], lib = a.libros || [];
+    if (aut.length || lib.length) {
+      var tabs = el("div", "lec-tabs"), lista = el("div");
+      var bA = el("button", null, T.misAutores), bL = el("button", null, T.misLibros);
+      bA.type = "button"; bL.type = "button";
+      var ver = function (libros) {
+        bA.className = libros ? "" : "on"; bL.className = libros ? "on" : "";
+        lista.textContent = "";
+        var xs = (libros ? lib : aut).slice(0, 3), tope = Math.max(1, xs.length ? xs[0].minutos : 1);
+        xs.forEach(function (t, n) {
+          var row = el("div", "lec-top");
+          if (libros) { var lo = el("span", "lo"); lo.style.background = PALETA[t.color] || PALETA[5]; row.appendChild(lo); }
+          else { var av = el("span", "av", iniciales(t.nombre)); av.style.background = PALETA[t.color] || PALETA[5]; row.appendChild(av); }
+          var x = el("div", "x"), h = el("div", "h");
+          h.appendChild(el("span", null, t.nombre)); h.appendChild(el("span", null, horas(t.minutos))); x.appendChild(h);
+          var bar = el("div", "bar"), f = el("i"); f.style.width = Math.max(3, 100 * t.minutos / tope) + "%";
+          if (n === 0) f.style.background = "var(--acento,var(--rubric))";
+          bar.appendChild(f); x.appendChild(bar);
+          row.appendChild(x); lista.appendChild(row);
+        });
+      };
+      bA.addEventListener("click", function () { ver(false); });
+      bL.addEventListener("click", function () { ver(true); });
+      if (!aut.length) bA.disabled = true;
+      if (!lib.length) bL.disabled = true;
+      tabs.appendChild(bA); tabs.appendChild(bL); k.appendChild(tabs); k.appendChild(lista);
+      ver(!aut.length);
+    }
+    var ctx = [];
+    if (typeof c.conversacionDesde === "number" && typeof c.conversacionHasta === "number" && c.conversacionHasta > c.conversacionDesde) ctx.push(T.obras(c.conversacionDesde, c.conversacionHasta));
+    if (a.paises) ctx.push(T.paises(a.paises));
+    if (a.momento && T.momento(a.momento)) ctx.push(T.momento(a.momento));
+    if (ctx.length) { var t = ctx.join(" · "); k.appendChild(el("div", "lec-ctx", t.charAt(0).toUpperCase() + t.slice(1))); }
+    var rm = rielMeses(a);
+    if (rm) {
+      k.appendChild(el("div", "lec-rotulo", T.mesAMes));
+      k.appendChild(rm);
+      var mcNow = (a.mesesCumplidos && a.mesesCumplidos.length === 12) ? a.mesesCumplidos[new Date().getMonth()] : null;
+      if (typeof mcNow === "number" && mcNow > 0) k.appendChild(el("div", "o", T.cumpleMes(Math.round(mcNow * 100))));
+    }
+    var mas = el("button", "lec-mas", T.verAnio + " →"); mas.type = "button";
+    mas.addEventListener("click", function () { abrirAnio(c, k); });
+    k.appendChild(mas);
+    d.appendChild(k);
+    return d;
+  }
+  function abrirAnio(c, ancla) {
+    var a = c.anio; if (!a) return;
+    var b = el("div", "lec-modal-b"), mn = el("div", "lec-minis"), r = rachaVigente(c);
+    (r ? [[String(r), T.diasSeguidos(r)]] : [])
+      .concat([[a.rachaMasLarga + " " + T.dias(a.rachaMasLarga), T.rachaLarga], [horas(a.minutos), T.esteAnio]])
+      .forEach(function (p) { var x = el("div"); x.appendChild(el("div", "n", p[0])); x.appendChild(el("div", "l", p[1])); mn.appendChild(x); });
+    b.appendChild(mn);
+    if (a.minutosComprobados > 0) b.appendChild(el("div", "o", T.comprobadasA(horas(a.minutosComprobados))));
+    var rmModal = rielMeses(a);
+    if (rmModal) { b.appendChild(el("div", "k", T.mesAMes)); b.appendChild(rmModal); }
+    if (a.terminados && a.terminados.length) {
+      b.appendChild(el("div", "k", T.terminadosA(a.terminados.length)));
+      var lt = el("div");
+      a.terminados.forEach(function (t) {
+        var f = el("div", "lec-fila"), izq = el("div"), fecha = fechaSwift(t.fecha);
+        izq.appendChild(el("div", null, t.titulo)); if (t.autor) izq.appendChild(el("div", "f", t.autor));
+        f.appendChild(izq);
+        f.appendChild(el("div", "s", [fecha ? T.meses[fecha.getMonth()] : "", t.horas ? t.horas + "\u00a0" + T.uH : ""].filter(Boolean).join(" · ")));
+        lt.appendChild(f);
+      });
+      b.appendChild(lt);
+    }
+    if (a.sesiones && a.sesiones.length) {
+      b.appendChild(el("div", "k", T.sesiones));
+      var ls = el("div");
+      a.sesiones.forEach(function (s) {
+        var f = el("div", "lec-fila"), fecha = fechaSwift(s.fecha);
+        var txt = (fecha ? new Intl.DateTimeFormat(loc, { day: "numeric", month: "short" }).format(fecha) + " · " : "") + (s.titulo || T.otroLibro);
+        f.appendChild(el("div", s.titulo ? null : "f", txt));
+        f.appendChild(el("div", "s", s.minutos + "\u00a0" + T.uMin + (s.comprobada ? " ✓" : "")));
+        ls.appendChild(f);
+      });
+      b.appendChild(ls);
+    }
+    desplegar(ancla, "anio", T.anioT + " " + a.anio, b);
+  }
+  function abrirDestacado(l, ancla) {
+    var b = el("div", "lec-modal-b");
+    if (l.autor) b.appendChild(el("div", "o", l.autor));
+    if (l.horas >= 0.1) b.appendChild(el("div", "o", T.horasLeyendo(Math.round(l.horas * 10) / 10)));
+    if (l.motivo) b.appendChild(el("div", "m", l.motivo));
+    if (l.frase) { b.appendChild(el("div", "k", T.fraseLleva)); b.appendChild(el("div", "q", "“" + l.frase + "”")); }
+    if (l.opinion) { b.appendChild(el("div", "k", T.opinion)); b.appendChild(el("div", "o", l.opinion)); }
+    if (l.citas && l.citas.length) {
+      b.appendChild(el("div", "k", T.destacoEste));
+      l.citas.forEach(function (x) { var q = el("div", "lec-cita"); q.appendChild(el("div", "q", "“" + x + "”")); b.appendChild(q); });
+    }
+    desplegar(ancla, "dest:" + l.titulo, l.titulo, b);
+  }
+  var ICONOS = { "book.closed.fill": "📕", "books.vertical.fill": "📚", "building.columns.fill": "🏛️", "character.book.closed.fill": "📖",
+    "checkmark.seal.fill": "✅", "eye.fill": "👁️", "globe.americas.fill": "🌎", "lightbulb.fill": "💡", "link": "🔗", "moon.stars.fill": "🌙",
+    "person.crop.circle.badge.checkmark": "🤝", "person.text.rectangle.fill": "🪪", "questionmark.diamond.fill": "❓", "signpost.right.fill": "🪧",
+    "square.and.pencil": "✍️", "sun.max.fill": "☀️", "text.book.closed.fill": "📘", "network": "🕸️", "hourglass": "⏳", "highlighter": "🖍️",
+    "brain.head.profile": "🧠", "atom": "⚛️", "moon.haze.fill": "🌙", "cloud.rain.fill": "🌧️" };
+  var LOGROS = {
+    genesis: { ic: "📕", es: ["Génesis", "Añade tu primer libro"], en: ["Genesis", "Add your first book"], fr: ["Genèse", "Ajoutez votre premier livre"], pt: ["Gênesis", "Adicione seu primeiro livro"], ru: ["Бытие", "Добавьте первую книгу"] },
+    atomico: { ic: "🖍️", es: ["Atómico", "Tu primer subrayado"], en: ["Atomic", "Your first highlight"], fr: ["Atomique", "Votre premier surlignage"], pt: ["Atômico", "Seu primeiro destaque"], ru: ["Атомарный", "Ваше первое выделение"] },
+    escribano: { ic: "✍️", es: ["Escribano", "Tu primera nota"], en: ["Scribe", "Your first note"], fr: ["Scribe", "Votre première note"], pt: ["Escriba", "Sua primeira nota"], ru: ["Писарь", "Ваша первая заметка"] },
+    presento: { ic: "🔗", es: ["Nice to meet you", "Tu primera relación entre libros"], en: ["Nice to meet you", "Your first relation between books"], fr: ["Enchanté", "Votre première relation entre livres"], pt: ["Muito prazer", "Sua primeira relação entre livros"], ru: ["Приятно познакомиться", "Ваша первая связь между книгами"] },
+    dontknow: { ic: "❓", es: ["Solo sé que no sé nada", "Registra tu primera duda"], en: ["All I know is that I know nothing", "Log your first question"], fr: ["Je sais que je ne sais rien", "Notez votre première question"], pt: ["Só sei que nada sei", "Registre sua primeira dúvida"], ru: ["Я знаю, что ничего не знаю", "Запишите свой первый вопрос"] },
+    nativo: { ic: "📘", es: ["Nativo", "Termina un libro en tu lengua madre"], en: ["Native", "Finish a book in your mother tongue"], fr: ["Natif", "Terminez un livre dans votre langue maternelle"], pt: ["Nativo", "Termine um livro na sua língua materna"], ru: ["Носитель языка", "Дочитайте книгу на родном языке"] },
+    roadless: { ic: "🪧", es: ["The road less traveled", "Completa una sesión de estudio"], en: ["The road less traveled", "Complete a study session"], fr: ["Le chemin le moins fréquenté", "Terminez une séance d’étude"], pt: ["A estrada menos percorrida", "Conclua uma sessão de estudo"], ru: ["Нехоженая дорога", "Завершите учебную сессию"] },
+    verificado: { ic: "👁️", es: ["Lectura Verificada", "Sesión con atención monitoreada"], en: ["Verified reading", "A session with attention tracking"], fr: ["Lecture vérifiée", "Une séance avec suivi de l’attention"], pt: ["Leitura verificada", "Uma sessão com atenção monitorada"], ru: ["Чтение с проверкой", "Сессия с контролем внимания"] },
+    noche: { ic: "🌙", es: ["Una noche fría, oscura y solitaria", "Lee de noche, entre las 10\u00a0p.\u00a0m. y las 5\u00a0a.\u00a0m."], en: ["A cold, dark and lonely night", "Read at night, between 10\u00a0p.m. and 5\u00a0a.m."], fr: ["Une nuit froide, sombre et solitaire", "Lisez la nuit, entre 22\u00a0h et 5\u00a0h"], pt: ["Uma noite fria, escura e solitária", "Leia à noite, entre 22h e 5h"], ru: ["Холодная, тёмная, одинокая ночь", "Читайте ночью, с 22:00 до 5:00"] },
+    gatolluvia: { ic: "🌧️", es: ["El gato bajo la lluvia", "Lee una tarde de lluvia"], en: ["Cat in the Rain", "Read on a rainy afternoon"], fr: ["Le Chat sous la pluie", "Lisez un après-midi de pluie"], pt: ["Gato na chuva", "Leia numa tarde de chuva"], ru: ["Кошка под дождём", "Почитайте в дождливый день"] },
+    bibliotecario: { ic: "📚", es: ["Bibliotecario", "3 categorías con 3 libros cada una"], en: ["Librarian", "3 categories with 3 books each"], fr: ["Bibliothécaire", "3 catégories de 3 livres chacune"], pt: ["Bibliotecário", "3 categorias com 3 livros cada"], ru: ["Библиотекарь", "3 категории по 3 книги в каждой"] },
+    bilingue: { ic: "📖", es: ["Bilingüe", "Termina un libro en un 2.º idioma"], en: ["Bilingual", "Finish a book in a second language"], fr: ["Bilingue", "Terminez un livre dans une deuxième langue"], pt: ["Bilíngue", "Termine um livro num segundo idioma"], ru: ["Билингв", "Дочитайте книгу на втором языке"] },
+    coleccionista: { ic: "⏳", es: ["Coleccionista", "3 libros de más de 100 años"], en: ["Collector", "3 books over 100 years old"], fr: ["Collectionneur", "3 livres de plus de 100 ans"], pt: ["Colecionador", "3 livros com mais de 100 anos"], ru: ["Коллекционер", "3 книги старше 100 лет"] },
+    alrededorsol: { ic: "☀️", es: ["Alrededor del sol", "Agrega un autor contemporáneo"], en: ["Around the sun", "Add a contemporary author"], fr: ["Autour du soleil", "Ajoutez un auteur contemporain"], pt: ["Ao redor do sol", "Adicione um autor contemporâneo"], ru: ["Вокруг солнца", "Добавьте современного автора"] },
+    atardecer: { ic: "🌅", es: ["57 años, 7 meses…", "57 años, 7 meses y 11 días, con sus noches. Agrega a un autor que ya vio su último atardecer."], en: ["57 years, 7 months…", "57 years, 7 months and 11 days and nights. Add an author who has already seen their last sunset."], fr: ["57 ans, 7 mois…", "57 ans, 7 mois et 11 jours et nuits. Ajoutez un auteur qui a déjà vu son dernier coucher de soleil."], pt: ["57 anos, 7 meses…", "57 anos, 7 meses e 11 dias, com suas noites. Adicione um autor que já viu seu último pôr do sol."], ru: ["57 лет, 7 месяцев…", "57 лет, 7 месяцев и 11 дней и ночей. Добавьте автора, который уже видел свой последний закат."] },
+    lookinggood: { ic: "🪪", es: ["Looking good", "Completa la ficha de un autor"], en: ["Looking good", "Complete an author's profile"], fr: ["Fière allure", "Complétez la fiche d’un auteur"], pt: ["Caprichado", "Complete a ficha de um autor"], ru: ["Красота", "Заполните карточку автора"] },
+    perfil_full: { ic: "🪶", es: ["Confieso que he vivido", "Completa tu perfil de usuario"], en: ["I Confess That I Have Lived", "Complete your user profile"], fr: ["J’avoue que j’ai vécu", "Complétez votre profil"], pt: ["Confesso que vivi", "Complete seu perfil"], ru: ["Признаюсь: я жил", "Заполните свой профиль"] },
+    erudito: { ic: "💡", es: ["Erudito", "Resuelve 5 dudas"], en: ["Erudite", "Resolve 5 questions"], fr: ["Érudit", "Résolvez 5 questions"], pt: ["Erudito", "Resolva 5 dúvidas"], ru: ["Эрудит", "Решите 5 вопросов"] },
+    polimata: { ic: "🧠", es: ["Polímata", "Libros en 5 categorías distintas"], en: ["Polymath", "Books in 5 different categories"], fr: ["Polymathe", "Des livres dans 5 catégories différentes"], pt: ["Polímata", "Livros em 5 categorias diferentes"], ru: ["Энциклопедист", "Книги в 5 разных категориях"] },
+    poliglota: { ic: "🌎", es: ["Políglota", "Termina un libro en un 3.er idioma"], en: ["Polyglot", "Finish a book in a third language"], fr: ["Polyglotte", "Terminez un livre dans une troisième langue"], pt: ["Poliglota", "Termine um livro num terceiro idioma"], ru: ["Полиглот", "Дочитайте книгу на третьем языке"] },
+    menteatomica: { ic: "⚛️", es: ["Mente atómica", "50 subrayados · 20 notas · 5 relaciones"], en: ["Atomic mind", "50 highlights · 20 notes · 5 relations"], fr: ["Esprit atomique", "50 surlignages · 20 notes · 5 relations"], pt: ["Mente atômica", "50 destaques · 20 notas · 5 relações"], ru: ["Атомарный ум", "50 выделений · 20 заметок · 5 связей"] },
+    interconectado: { ic: "🕸️", es: ["Interconectado", "Crea 10 relaciones entre libros"], en: ["Interconnected", "Create 10 relations between books"], fr: ["Interconnecté", "Créez 10 relations entre livres"], pt: ["Interconectado", "Crie 10 relações entre livros"], ru: ["Всё связано", "Создайте 10 связей между книгами"] },
+    alexandria: { ic: "🏛️", es: ["¿La nueva Alejandría?", "Reúne 50 libros"], en: ["The new Alexandria?", "Gather 50 books"], fr: ["La nouvelle Alexandrie ?", "Rassemblez 50 livres"], pt: ["A nova Alexandria?", "Reúna 50 livros"], ru: ["Новая Александрия?", "Соберите 50 книг"] },
+    estantecompleto: { ic: "✅", es: ["Estante completo", "Termina todos los libros de una categoría (5 o más)"], en: ["Shelf complete", "Finish every book in a category (5 or more)"], fr: ["Étagère complète", "Terminez tous les livres d’une catégorie (5 ou plus)"], pt: ["Estante completa", "Termine todos os livros de uma categoria (5 ou mais)"], ru: ["Полка прочитана", "Дочитайте все книги одной категории (5 или больше)"] }
+  };
+  var SVG_LOGRO = {
+    libro: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>',
+    libros: '<rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="m16.5 5.2 3.6-.9 3 13.6-3.6.9z"/>',
+    pluma: '<path d="M20 4c-6 0-12 5-13 13l-2 3"/><path d="M7 17c5 0 9-3 11-8"/><path d="M11 13h5"/>',
+    lapiz: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+    marcador: '<path d="m9 15-4 4h5l2-2"/><path d="m9 15 8-8 3 3-8 8z"/><path d="M4 21h16"/>',
+    enlace: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    duda: '<path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.5-1.5 1.2-1.5 2.3v.5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9.5"/>',
+    ojo: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    luna: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 3.5v3M15.5 5h3"/>',
+    lluvia: '<path d="M7 15a4.5 4.5 0 1 1 1-8.9A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    ocaso: '<path d="M7 17a5 5 0 0 1 10 0"/><path d="M3 17h18M6 21h12M12 4v4M4.9 9.4l1.4 1.4M19.1 9.4l-1.4 1.4"/>',
+    columnas: '<path d="M3 9.5 12 4l9 5.5z"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/>',
+    globo: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.7 2.6 4 5.8 4 9.5s-1.3 6.9-4 9.5c-2.7-2.6-4-5.8-4-9.5s1.3-6.9 4-9.5z"/>',
+    foco: '<path d="M9 18h6M10 21h4"/><path d="M8.5 15a6 6 0 1 1 7 0c-.7.5-1 1.2-1 2v1h-5v-1c0-.8-.3-1.5-1-2z"/>',
+    mente: '<path d="M9 21v-3H7a2 2 0 0 1-2-2v-2.5L3.5 12 5 10C5 5.6 8.1 3 12 3a7 7 0 0 1 4 12.7V21"/><path d="M12 8a2 2 0 0 1 2 2"/>',
+    atomo: '<circle cx="12" cy="12" r="1.3" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/>',
+    red: '<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M11 7 6 16M13 7l5 9M7.2 18h9.6"/>',
+    reloj: '<path d="M6 2.5h12M6 21.5h12"/><path d="M7 2.5c0 5 10 5 10 9.5s-10 4.5-10 9.5M17 2.5c0 5-10 5-10 9.5s10 4.5 10 9.5"/>',
+    letrero: '<path d="M12 3v18M8 21h8"/><path d="M12 5h7l2 2.5-2 2.5h-7zM12 12H5l-2 2.5L5 17h7"/>',
+    ficha: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M14.5 10H18M14.5 13.5H18"/>',
+    sello: '<path d="M12 2.5l2.2 1.6 2.7-.1.8 2.6 2.2 1.6-.9 2.6.9 2.6-2.2 1.6-.8 2.6-2.7-.1L12 21.5l-2.2-1.6-2.7.1-.8-2.6-2.2-1.6.9-2.6-.9-2.6 2.2-1.6.8-2.6 2.7.1z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
+    estrella: '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>'
+  };
+  var SVG_DE_LOGRO = {"genesis": "libro", "atomico": "marcador", "escribano": "lapiz", "presento": "enlace", "dontknow": "duda", "nativo": "libro", "roadless": "letrero", "verificado": "ojo", "noche": "luna", "gatolluvia": "lluvia", "bibliotecario": "libros", "bilingue": "libro", "coleccionista": "reloj", "alrededorsol": "sol", "atardecer": "ocaso", "lookinggood": "ficha", "perfil_full": "pluma", "erudito": "foco", "polimata": "mente", "poliglota": "globo", "menteatomica": "atomo", "interconectado": "red", "alexandria": "columnas", "estantecompleto": "sello"};
+  var SVG_DE_ICONO = {"book.closed.fill": "libro", "books.vertical.fill": "libros", "building.columns.fill": "columnas", "character.book.closed.fill": "libro", "checkmark.seal.fill": "sello", "eye.fill": "ojo", "globe.americas.fill": "globo", "lightbulb.fill": "foco", "link": "enlace", "moon.stars.fill": "luna", "person.crop.circle.badge.checkmark": "ficha", "person.text.rectangle.fill": "ficha", "questionmark.diamond.fill": "duda", "signpost.right.fill": "letrero", "square.and.pencil": "lapiz", "sun.max.fill": "sol", "text.book.closed.fill": "libro", "network": "red", "hourglass": "reloj", "highlighter": "marcador", "brain.head.profile": "mente", "atom": "atomo", "moon.haze.fill": "luna", "cloud.rain.fill": "lluvia"};
+  var CERRAR = { es: "Cerrar", en: "Close", fr: "Fermer", pt: "Fechar", ru: "Закрыть" };
+  function svgLogro(clave) {
+    var d = SVG_LOGRO[clave] || SVG_LOGRO.estrella;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  }
+  function abrirLogro(nombre, desc, clave, origen) {
+    var fondo = el("div", "lec-lg-fondo"), caja = el("div", "lec-lg"), ic = el("div", "ic"), b = el("button", null, CERRAR[loc] || CERRAR.en);
+    caja.setAttribute("role", "dialog"); caja.setAttribute("aria-modal", "true"); caja.setAttribute("aria-label", nombre);
+    ic.innerHTML = svgLogro(clave); caja.appendChild(ic);
+    caja.appendChild(el("div", "t", nombre));
+    if (desc) caja.appendChild(el("div", "d", desc));
+    b.type = "button"; caja.appendChild(b); fondo.appendChild(caja);
+    function cerrar() { document.removeEventListener("keydown", tecla); fondo.remove(); if (origen) origen.focus(); }
+    function tecla(e) { if (e.key === "Escape") cerrar(); }
+    fondo.addEventListener("click", function (e) { if (e.target === fondo) cerrar(); });
+    b.addEventListener("click", cerrar);
+    document.addEventListener("keydown", tecla);
+    document.body.appendChild(fondo); b.focus();
+  }
+  var LOGRO_POR_NOMBRE = { "Los presento": "presento", "Su último atardecer": "atardecer" };
+  Object.keys(LOGROS).forEach(function (k) { LOGRO_POR_NOMBRE[LOGROS[k].es[0]] = k; });
+
+  function citasYLlevo(c) {
+    var hayC = c.bloques.indexOf("citas") >= 0 && c.citas && c.citas.length;
+    var llevo = c.bloques.indexOf("llevo") >= 0 ? (c.frases || []) : [];
+    var pest = [];
+    if (hayC) pest.push(["citas", T.tCitas, T.subCitas]);
+    if (llevo.some(function (f) { return f.frase; })) pest.push(["llevo", T.tLlevo, T.subLlevo]);
+    if (llevo.some(function (f) { return f.opinion; })) pest.push(["opiniones", T.tOpiniones, T.subOpiniones]);
+    if (llevo.some(function (f) { return f.pocas; })) pest.push(["pocas", T.tPocas, T.subPocas]);
+    if (!pest.length) return null;
+    var d = el("div", "lec-block"), tabs = el("div", "lec-tabs2"), sub = el("div", "lec-sub2"), cuerpo = el("div");
+    tabs.setAttribute("role", "tablist");
+    var botones = pest.map(function (p) {
+      var bt = el("button", null, p[1]); bt.type = "button"; bt.setAttribute("role", "tab");
+      bt.addEventListener("click", function () { ver(p); });
+      tabs.appendChild(bt); return bt;
+    });
+    function ver(p) {
+      botones.forEach(function (bt, i) { var on = pest[i] === p; bt.className = on ? "on" : ""; bt.setAttribute("aria-selected", on ? "true" : "false"); });
+      sub.textContent = p[2];
+      cuerpo.textContent = "";
+      var n = bloque(p[0], c);
+      if (n) { var h = n.querySelector("h2"); if (h) h.remove(); n.style.marginTop = "0"; cuerpo.appendChild(n); }
+    }
+    d.appendChild(tabs); d.appendChild(sub); d.appendChild(cuerpo);
+    ver(pest[0]);
+    return d;
+  }
+  function estrellasDe(n) {
+    var e = el("div", "lec-stars", "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n));
+    e.setAttribute("role", "img"); e.setAttribute("aria-label", T.estrellas(n)); return e;
+  }
+  function metaObra(f) {
+    var fecha = fechaSwift(f.terminado);
+    return f.titulo + (f.autor ? " · " + f.autor : "") + (fecha ? " · " + new Intl.DateTimeFormat(loc, { month: "short", year: "numeric" }).format(fecha) : "");
+  }
+  var MARCAS = [100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000];
+  function nombreIdioma(c) {
+    if (/^[a-z]{2,3}$/.test(c) && window.Intl && Intl.DisplayNames) {
+      try { var n = new Intl.DisplayNames([loc], { type: "language" }).of(c); if (n && n !== c) return n.charAt(0).toLocaleUpperCase(loc) + n.slice(1); } catch (e) {}
+    }
+    return c;
+  }
+  function aprendo(c) {
+    var a = c.aprendo; if (!a) return null;
+    var fmt = function (n) { return Number(n || 0).toLocaleString(loc); };
+    var d = caja(T.aprendo), g = el("div", "lec-apr"), x = el("div", "lec-apr-x");
+    x.setAttribute("aria-live", "polite");
+    var tarjetas = [];
+    function tarjeta(clave, color, cifra, titulo, pie) {
+      var t = el("button", "lec-apr-c"); t.type = "button"; t.style.setProperty("--c", color);
+      t.appendChild(el("div", "n", cifra)); t.appendChild(el("div", "l", titulo));
+      if (pie) t.appendChild(el("div", "p", pie));
+      t.addEventListener("click", function () {
+        var on = !t.classList.contains("on");
+        tarjetas.forEach(function (o) { o.classList.remove("on"); o.setAttribute("aria-pressed", "false"); });
+        if (on) { t.classList.add("on"); t.setAttribute("aria-pressed", "true"); }
+        x.textContent = on ? T.apX[clave] : T.apToca;
+      });
+      t.setAttribute("aria-pressed", "false");
+      tarjetas.push(t); g.appendChild(t);
+    }
+    if (a.paginas > 0) {
+      var pie = [];
+      if (a.paginasAnio > 0 && a.paginasAnio !== a.paginas) pie.push(T.apAnio(fmt(a.paginasAnio)));
+      var m = MARCAS.filter(function (v) { return v > a.paginas; })[0];
+      if (m) pie.push(T.apMarca(fmt(m - a.paginas), fmt(m)));
+      tarjeta("pag", "#CF9A6A", fmt(a.paginas), T.apPag, pie.join(" · "));
+    }
+    if (a.paginasHora) tarjeta("ritmo", "var(--rubric)", "~" + a.paginasHora, T.apRitmo, a.palabrasMinuto ? T.apPpm(a.palabrasMinuto) : "");
+    if (a.vocabulario > 0) tarjeta("vocab", "#7FA88B", fmt(a.vocabulario), T.apVocab,
+      (a.vocabularioIdiomas || []).slice(0, 3).map(function (i) { return nombreIdioma(i.codigo) + " " + i.n; }).join(" · "));
+    if (a.conceptos > 0) tarjeta("conc", "#9182B0", fmt(a.conceptos), T.apConc, "");
+    if (a.palabrasLeidas >= 1000) {
+      var comp = Number(a.palabrasLeidas).toLocaleString(loc, { notation: "compact", maximumFractionDigits: 1 });
+      tarjeta("pal", "#9A968F", comp, T.apPal, "");
+    }
+    d.appendChild(g);
+    var idi = a.idiomas || [];
+    if (idi.length) {
+      var w = el("button", "lec-apr-i"); w.type = "button";
+      w.appendChild(el("div", "t", T.apIdiomas(idi.length)));
+      var barra = el("div", "b"), total = idi.reduce(function (s, i) { return s + i.n; }, 0) || 1;
+      idi.forEach(function (i, k) {
+        var seg = el("span"); seg.style.flex = String(i.n / total); seg.style.opacity = String(1 - k * 0.14);
+        seg.title = nombreIdioma(i.codigo) + " · " + i.n; barra.appendChild(seg);
+      });
+      w.appendChild(barra);
+      w.appendChild(el("div", "p", idi.map(function (i) { return nombreIdioma(i.codigo) + " " + i.n; }).join(" · ")));
+      w.addEventListener("click", function () {
+        tarjetas.forEach(function (o) { o.classList.remove("on"); });
+        x.textContent = x.textContent === T.apX.idiomas ? T.apToca : T.apX.idiomas;
+      });
+      d.appendChild(w);
+    }
+    if (!g.children.length && !idi.length) return null;
+    x.textContent = T.apToca;
+    d.appendChild(x);
+    return d;
+  }
+  function caja(titulo) { var d = el("div", "lec-block"); d.appendChild(el("h2", null, titulo)); return d; }
+  function cifrasInteres(i) {
+    return [[i.libros, T.intLibro], [i.horas, [T.uH, T.uH]], [i.subrayados, T.intSub], [i.temas, T.intTema]]
+      .filter(function (p) { return p[0] > 0; })
+      .map(function (p) { return p[0].toLocaleString(loc) + " " + (p[1].length === 3 ? pl(p[0], p[1]) : p[1][p[0] === 1 ? 0 : 1]); })
+      .join(" · ");
+  }
+
+  function fechaSwift(s) { return typeof s === "number" ? new Date((s + 978307200) * 1000) : null; }
+
+  function bloque(b, c) {
+    var d;
+    switch (b) {
+      case "destacados":
+        if (!c.destacados || !c.destacados.length) return null;
+        d = caja(T.destacados);
+        var g = el("div", "lec-spines");
+        var algunoConPorque = false;
+        c.destacados.forEach(function (l) {
+          var tiene = !!(l.motivo || l.frase || l.opinion || l.horas >= 0.1 || (l.citas && l.citas.length));
+          if (tiene) algunoConPorque = true;
+          var s = el("button", "lec-spine"); s.type = "button"; s.style.background = PALETA[l.color] || PALETA[5];
+          s.title = l.titulo + (l.autor ? " — " + l.autor : "");
+          s.appendChild(el("span", null, l.titulo));
+          conPortada(s, l.portada);
+          if (tiene) { s.appendChild(el("i", "q", "“")); } else { s.disabled = true; }
+          s.addEventListener("click", function () { abrirDestacado(l, g); });
+          g.appendChild(s);
+        });
+        d.appendChild(g);
+        if (algunoConPorque) d.appendChild(el("div", "lec-hint", T.tocaLibro));
+        return d;
+      case "dicho":
+        if (!c.dichos || !c.dichos.length) return null;
+        d = caja(T.pienso);
+        c.dichos.slice(0, 8).forEach(function (x) {
+          var k = el("div", "lec-pienso2");
+          var ey = el("div", "ey");
+          ey.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+          var fx = fechaSwift(x.fecha);
+          if (fx) ey.appendChild(el("span", "f", new Intl.DateTimeFormat(loc, { day: "numeric", month: "short", year: "numeric" }).format(fx)));
+          k.appendChild(ey);
+          k.appendChild(el("div", "q", x.texto));
+          (x.respaldos || []).forEach(function (r) {
+            var rr = el("div", "lec-resp" + (r.alinea ? "" : " dis"));
+            rr.appendChild(el("div", "e", r.alinea ? T.respalda : T.discute));
+            rr.appendChild(el("div", "c", "“" + r.texto + "”"));
+            var fuente = [r.autor, r.titulo].filter(Boolean).join(" · ");
+            if (fuente) rr.appendChild(el("div", "f", "— " + fuente));
+            k.appendChild(rr);
+          });
+          d.appendChild(k);
+        });
+        return d;
+      case "intereses":
+        if (!c.intereses || !c.intereses.length) return null;
+        d = caja(T.intereses);
+        c.intereses.forEach(function (i) {
+          var k = el("div", "lec-item lec-interes");
+          k.appendChild(el("div", "m", ((i.emoji || "") + " " + (i.nombre || "")).trim()));
+          var cifras = cifrasInteres(i);
+          if (cifras) k.appendChild(el("div", "k", cifras));
+          if (i.porQue) k.appendChild(el("div", "o", i.porQue));
+          d.appendChild(k);
+        });
+        return d;
+      case "llevo":
+        var conFrase = (c.frases || []).filter(function (f) { return f.frase; });
+        if (!conFrase.length) return null;
+        d = caja(T.llevo);
+        conFrase.forEach(function (f) {
+          var k = el("div", "lec-item");
+          k.appendChild(el("div", "k", metaObra(f)));
+          k.appendChild(el("div", "q", "“" + f.frase + "”"));
+          d.appendChild(k);
+        });
+        return d;
+      case "opiniones":
+        var conOp = (c.frases || []).filter(function (f) { return f.opinion; });
+        if (!conOp.length) return null;
+        d = caja(T.tOpiniones);
+        conOp.forEach(function (f) {
+          var k = el("div", "lec-item");
+          k.appendChild(el("div", "k", metaObra(f)));
+          if (f.estrellas > 0) k.appendChild(estrellasDe(Math.min(5, f.estrellas)));
+          k.appendChild(el("div", "o", f.opinion));
+          d.appendChild(k);
+        });
+        return d;
+      case "pocas":
+        var conPocas = (c.frases || []).filter(function (f) { return f.pocas; });
+        if (!conPocas.length) return null;
+        d = caja(T.tPocas);
+        conPocas.forEach(function (f) {
+          var k = el("div", "lec-item");
+          k.appendChild(el("div", "k", metaObra(f)));
+          k.appendChild(el("div", "m", f.pocas));
+          d.appendChild(k);
+        });
+        return d;
+      case "aprendo":
+        return aprendo(c);
+      case "ideas":
+        if (!c.ideas || !c.ideas.length) return null;
+        d = caja(T.ideas);
+        var maximo = Math.max.apply(null, c.ideas.map(function (i) { return i.citas; }).concat([1]));
+        var w = el("div", "lec-tags"), pctBox = el("div", "lec-pct");
+        c.ideas.forEach(function (i) {
+          var peso = i.citas / maximo;
+          var suma = 0; for (var x = 0; x < i.tag.length; x++) suma += i.tag.codePointAt(x) || 0;
+          var color = PALETA[suma % PALETA.length];
+          var t = el("button", "lec-tag", "#" + i.tag); t.type = "button";
+          t.addEventListener("click", function () {
+            var tot = c.totalCosechas || 0;
+            pctBox.textContent = tot > 0 ? T.pct(i.tag, Math.round(i.citas / tot * 100), i.citas, tot) : "#" + i.tag + ": " + i.citas;
+          });
+          t.style.fontSize = (13 + 6 * peso) + "px";
+          t.style.padding = (6 + 4 * peso) + "px " + (11 + 6 * peso) + "px";
+          t.style.color = color; t.style.borderColor = color;
+          t.style.background = "color-mix(in srgb, " + color + " 14%, transparent)";
+          w.appendChild(t);
+        });
+        d.appendChild(w); d.appendChild(pctBox); return d;
+      case "conversacion":
+        var a = c.conversacionDesde, z = c.conversacionHasta;
+        if (typeof a !== "number" || typeof z !== "number" || z <= a) return null;
+        d = caja(T.conversacion);
+        var k2 = el("div", "lec-card");
+        var q = el("div", "q", T.conv(a, z)); q.style.marginTop = "0"; k2.appendChild(q);
+        k2.appendChild(el("p", "lec-sub", T.convSub((z - a).toLocaleString(loc))));
+        d.appendChild(k2); return d;
+      case "comprobada":
+        if (!(c.horasComprobadas > 0 || c.terminadosAnio > 0)) return null;
+        d = caja(T.comprobada);
+        var st = el("div", "lec-stats");
+        [[c.horasComprobadas + "\u00a0" + T.uH, T.horas], [String(c.terminadosAnio || 0), T.libros(c.terminadosAnio || 0)]].forEach(function (p) {
+          var k = el("div", "lec-card lec-stat"); k.appendChild(el("div", "n", p[0])); k.appendChild(el("div", "l", p[1])); st.appendChild(k);
+        });
+        d.appendChild(st); return d;
+      case "estantes":
+        if (!c.estantes || !c.estantes.length) return null;
+        d = caja(T.estantes);
+        var ks = el("div", "lec-estantes"), filasE = el("div"), todosE = false;
+        if (typeof c.totalLibros === "number" && c.totalLibros > 0) ks.appendChild(el("div", "q", T.totalLibros(c.totalLibros)));
+        var mx = Math.max.apply(null, c.estantes.map(function (e) { return e.libros; }).concat([1]));
+        var pintarEstantes = function () {
+          filasE.textContent = "";
+          (todosE ? c.estantes : c.estantes.slice(0, 8)).forEach(function (e) {
+            var row = el("div", "lec-shelf");
+            row.appendChild(el("span", "nm", e.nombre)); row.title = e.nombre;
+            var bar = el("span", "bar"), fill = el("i");
+            fill.style.width = Math.max(3, 100 * e.libros / mx) + "%";
+            bar.appendChild(fill); row.appendChild(bar);
+            row.appendChild(el("span", "n", String(e.libros)));
+            filasE.appendChild(row);
+          });
+          if (c.estantes.length > 8) {
+            var b = el("button", "lec-mas", todosE ? T.verMenos : T.verEstantes(c.estantes.length)); b.type = "button";
+            b.addEventListener("click", function () { todosE = !todosE; pintarEstantes(); });
+            filasE.appendChild(b);
+          }
+        };
+        pintarEstantes();
+        ks.appendChild(filasE);
+        d.appendChild(ks); return d;
+      case "citas":
+        if (!c.citas || !c.citas.length) return null;
+        d = caja(T.citas);
+        var kc = el("div", "lec-citas");
+        var abiertas = false;
+        function pintarCitas() {
+          kc.textContent = "";
+          (abiertas ? c.citas : c.citas.slice(0, 4)).forEach(function (x) {
+            var q = el("div", "lec-cita");
+            q.appendChild(el("div", "q", "“" + x.texto + "”"));
+            q.appendChild(el("div", "f", ["— " + (x.titulo || ""), x.autor || "", x.pagina ? T.pag + x.pagina : ""]
+              .filter(function (t) { return t && t !== "— "; }).join(" · ")));
+            kc.appendChild(q);
+          });
+          if (c.citas.length > 4) {
+            var b = el("button", "lec-mas", abiertas ? T.verMenos : T.verTodas(c.citas.length)); b.type = "button";
+            b.addEventListener("click", function () { abiertas = !abiertas; pintarCitas(); });
+            kc.appendChild(b);
+          }
+        }
+        pintarCitas();
+        d.appendChild(kc); return d;
+      case "blog":
+        if (!c.blog || !c.blog.length) return null;
+        d = el("div", "lec-block");
+        var row = el("a", "lec-card lec-blogrow"); row.href = "/@" + aliasActual + "/blog";
+        var tx = el("div"); tx.style.minWidth = "0";
+        tx.appendChild(el("div", "t", typeof c.blogTitulo === "string" && c.blogTitulo.trim() ? c.blogTitulo.trim() : T.blog));
+        tx.appendChild(el("div", "x", c.blog[0].titulo || ""));
+        row.appendChild(tx); row.appendChild(el("span", "n", c.blog.length + " ›"));
+        d.appendChild(row); return d;
+      case "logros":
+        if (!c.logros || !c.logros.length) return null;
+        d = caja(T.logros);
+        var lg = el("div", "lec-awards");
+        c.logros.forEach(function (l) {
+          var id = LOGROS[l.id] ? l.id : LOGRO_POR_NOMBRE[l.nombre], def = LOGROS[id], tx = def ? def[loc] || def.en : null;
+          var clave = SVG_DE_LOGRO[id] || SVG_DE_ICONO[l.icono] || "estrella";
+          var nombre = tx ? tx[0] : l.nombre, desc = tx ? tx[1] : "";
+          var x = el("button", "lec-award"), m = el("span", "ic");
+          x.type = "button"; m.innerHTML = svgLogro(clave);
+          x.appendChild(m); x.appendChild(el("div", "t", nombre));
+          x.addEventListener("click", function () { abrirLogro(nombre, desc, clave, x); });
+          lg.appendChild(x);
+        });
+        d.appendChild(lg); return d;
+      case "enlaces":
+        if (!c.enlaces || !c.enlaces.length) return null;
+        d = caja(T.enlaces);
+        var ln = el("div", "lec-links");
+        c.enlaces.forEach(function (e) {
+          var u = urlRed(e.plataforma, e.valor); if (!u) return;
+          var a = el("a", "lec-link"); a.href = u; a.rel = "me noopener nofollow"; a.target = "_blank";
+          a.appendChild(el("b", null, MONO[e.plataforma] || "·"));
+          a.appendChild(el("span", null, visible(e.plataforma, e.valor)));
+          ln.appendChild(a);
+        });
+        d.appendChild(ln); return d;
+    }
+    return null;
+  }
+
+  var MONO = { "X": "X", "Instagram": "IG", "GitHub": "GH", "LinkedIn": "in", "YouTube": "YT",
+               "Mastodon": "M", "Bluesky": "BS", "Sitio web": "www", "Email": "@" };
+  function handle(v) { return v.replace(/@/g, "").replace(/ /g, ""); }
+  function urlRed(p, valor) {
+    var v = (valor || "").trim(); if (!v) return null;
+    var u;
+    switch (p) {
+      case "Sitio web": case "Mastodon": case "Bluesky": u = /^https?:\/\//i.test(v) ? v : "https://" + v; break;
+      case "Email": return /^[^\s@]+@[^\s@]+$/.test(v) ? "mailto:" + v : null;
+      case "X": u = "https://x.com/" + encodeURIComponent(handle(v)); break;
+      case "Instagram": u = "https://instagram.com/" + encodeURIComponent(handle(v)); break;
+      case "GitHub": u = "https://github.com/" + encodeURIComponent(handle(v)); break;
+      case "LinkedIn": u = "https://www.linkedin.com/in/" + encodeURIComponent(handle(v)); break;
+      case "YouTube": u = "https://youtube.com/@" + encodeURIComponent(handle(v)); break;
+      default: return null;
+    }
+    try { var url = new URL(u); return /^https?:$/.test(url.protocol) ? url.href : null; } catch (e) { return null; }
+  }
+  function visible(p, v) {
+    var t = (v || "").trim().replace(/^(https?:\/\/)?(www\.)?/i, "").replace(/\/$/, "");
+    if (["Sitio web", "Email", "Mastodon", "Bluesky", "LinkedIn"].indexOf(p) >= 0) return t;
+    return t.charAt(0) === "@" ? t : "@" + t;
+  }
+
+  if (uidEntrada) pintarEntrada(uidEntrada);
+  else if (enBlog) pintarBlog();
+  else cargarPerfil();
+})();
+</script>
+{% endraw %}

@@ -1,0 +1,1098 @@
+---
+layout: default
+title: Share your favorite books — Aleph
+description: "Pick your favorite books, add your photo and your handle, and share them as an image. Free, no sign-up, nothing is saved."
+permalink: /shareyourbooks/
+auto_idioma: true
+---
+<style>
+  .compartir{padding:clamp(40px,7vw,80px) 0;position:relative;z-index:2}
+  .compartir .wrap{max-width:1080px}
+  .cl-h1{font-size:clamp(34px,6vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:14px 0 12px;text-wrap:balance}
+  .cl-lead{color:var(--ink-soft);max-width:620px;font-size:17px}
+  .cl-layout{display:grid;grid-template-columns:1fr;gap:36px;margin-top:34px;align-items:start}
+  @media(min-width:900px){.cl-layout{grid-template-columns:1fr 1fr}}
+  .cl-campos{display:grid;gap:14px;margin-bottom:18px}
+  .cl-campos label,.cl-etq{display:grid;gap:6px;font-size:13px;color:var(--ink-soft);font-weight:600}
+  .cl-input{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--hair-strong);
+    border-radius:12px;padding:11px 14px;width:100%}
+  .cl-input:focus{outline:none;border-color:var(--rubric);box-shadow:0 0 0 3px color-mix(in srgb,var(--rubric) 18%,transparent)}
+  .cl-yo{display:flex;align-items:center;gap:14px}
+  .cl-foto{width:64px;height:64px;border-radius:50%;flex:none;border:1.5px dashed var(--hair-strong);background:var(--surface);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--ink-faint);font-size:22px;cursor:pointer;padding:0}
+  .cl-foto img{width:100%;height:100%;object-fit:cover}
+  .cl-foto-txt{display:grid;gap:4px;font-size:14px}
+  .cl-foto-txt button{font:inherit;font-size:14px;border:0;background:none;color:var(--rubric);font-weight:600;cursor:pointer;padding:0;text-align:left}
+  .cl-foto-txt span{font-size:12px;color:var(--ink-faint)}
+  .cl-redes{display:flex;gap:6px;flex-wrap:wrap}
+  .cl-red{display:flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;
+    border:1px solid var(--hair-strong);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+  .cl-red svg{width:16px;height:16px}
+  .cl-red[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .cl-usuario{display:flex;align-items:center;gap:0;margin-top:8px}
+  .cl-usuario span{padding:11px 0 11px 14px;border:1px solid var(--hair-strong);border-right:0;border-radius:12px 0 0 12px;
+    background:var(--surface);color:var(--ink-faint);font-size:16px}
+  .cl-usuario input{border-radius:0 12px 12px 0;border-left:0;padding-left:4px}
+  .cl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .cl-slot{position:relative;aspect-ratio:2/3;border-radius:10px;border:1.5px dashed var(--hair-strong);background:var(--surface);
+    display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:28px;cursor:pointer;overflow:hidden;
+    font-family:inherit;padding:0;width:100%}
+  .cl-slot:hover{border-color:var(--rubric);color:var(--rubric)}
+  .cl-slot.lleno{border-style:solid;border-color:var(--hair);cursor:default;background:var(--paper-2)}
+  .cl-slot img{width:100%;height:100%;object-fit:cover;display:block}
+  .cl-slot .sin{padding:10px 10px 48px;font-family:ui-serif,Georgia,serif;font-size:13px;line-height:1.2;color:#F7F2E8;text-align:left;
+    width:100%;height:100%;display:flex;align-items:flex-end}
+  .cl-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:6px;
+    background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .cl-ctl button{width:32px;height:32px;border-radius:16px;border:0;background:rgba(255,255,255,.92);color:#201D18;
+    font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .cl-ctl button:disabled{opacity:.35;cursor:default}
+  .cl-hint{font-size:13px;color:var(--ink-faint);margin-top:12px}
+  .cl-preview canvas{width:auto;max-width:100%;max-height:78vh;height:auto;border-radius:14px;box-shadow:var(--shadow-lg);display:block;margin:0 auto;background:#F4F0E7}
+  @media(min-width:900px){.cl-preview{position:sticky;top:84px}}
+  .cl-sec{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rubric);font-weight:600;margin:26px 0 10px}
+  .cl-sec:first-child{margin-top:0}
+  .cl-seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--hair-strong);background:var(--surface)}
+  .cl-seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--ink-soft);padding:7px 14px;border-radius:999px;cursor:pointer}
+  .cl-seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .cl-temas{display:flex;gap:10px}
+  .cl-tema{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:600;padding:6px 12px 6px 6px;border-radius:999px;
+    border:1px solid var(--hair-strong);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+  .cl-tema i{width:22px;height:22px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+  .cl-tema[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .cl-diseno{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  textarea.cl-input{resize:vertical;min-height:72px;line-height:1.4}
+  .cl-acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .cl-acciones [hidden]{display:none}
+  .cl-cta{margin-top:16px;font-size:15px;color:var(--ink-soft)}
+  .cl-cta a{color:var(--rubric);font-weight:600}
+  dialog.cl-dlg{border:1px solid var(--hair-strong);border-radius:18px;background:var(--surface);color:var(--ink);
+    width:min(560px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 64px));padding:0;box-shadow:var(--shadow-lg)}
+  dialog.cl-dlg::backdrop{background:rgba(0,0,0,.45)}
+  .cl-dlg-cab{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--hair);position:sticky;top:0;background:var(--surface)}
+  .cl-dlg-cab input{flex:1;min-width:0}
+  .cl-dlg-cab button{flex:none}
+  .cl-res{list-style:none;padding:6px}
+  .cl-res li button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;color:inherit;
+    font:inherit;padding:8px;border-radius:12px;cursor:pointer}
+  .cl-res li button:hover,.cl-res li button:focus{background:var(--paper-2);outline:none}
+  .cl-res img,.cl-res .ph{width:40px;height:60px;border-radius:4px;object-fit:cover;flex:none;background:var(--hair)}
+  .cl-res .t{font-weight:600;font-size:15px;line-height:1.25}
+  .cl-res .a{font-size:13px;color:var(--ink-soft)}
+  .cl-estado{padding:14px 18px;font-size:14px;color:var(--ink-faint)}
+  .cl-oculto{position:absolute;left:-9999px}
+  .cl-modo{margin-bottom:16px}
+  .cl-ejemplo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px;padding:12px 14px;border-radius:14px;
+    background:color-mix(in srgb,var(--rubric) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--rubric) 25%,var(--hair))}
+  .cl-ejemplo span{flex:1;min-width:200px;font-size:14px;color:var(--ink-soft)}
+  .cl-ejemplo button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;
+    background:var(--ink);color:var(--paper)}
+  .cl-ejemplo[hidden]{display:none}
+  .cl-tarjetas{display:grid;gap:14px}
+  .cl-tj{border:1px solid var(--hair);border-radius:16px;padding:14px;background:var(--surface);display:grid;gap:12px;cursor:pointer}
+  .cl-tj[aria-current="true"]{border-color:var(--rubric);box-shadow:0 0 0 1px var(--rubric)}
+  .cl-tj-cab{display:flex;align-items:center;gap:10px}
+  .cl-tj-cab .n{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+  .cl-tj-cab button{margin-left:auto;font:inherit;font-size:13px;border:0;background:none;color:var(--ink-faint);cursor:pointer;padding:4px}
+  .cl-tj-cab button:hover{color:var(--rubric)}
+  .cl-para{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .cl-para span{font-family:ui-serif,"New York",Palatino,Georgia,serif;font-size:17px;color:var(--ink-soft);white-space:nowrap}
+  .cl-para input{flex:1;min-width:160px}
+  .cl-tj .cl-grid{gap:10px}
+  .cl-mas{font:inherit;font-size:14px;font-weight:600;border:1.5px dashed var(--hair-strong);border-radius:14px;background:none;color:var(--ink-soft);padding:12px;cursor:pointer;width:100%}
+  .cl-mas:hover{border-color:var(--rubric);color:var(--rubric)}
+  .cl-mas:disabled{opacity:.45;cursor:default}
+  .cl-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 12px}
+  .cl-nav button{width:38px;height:38px;border-radius:19px;border:1px solid var(--hair-strong);background:var(--surface);color:var(--ink);font-size:16px;cursor:pointer}
+  .cl-nav button:disabled{opacity:.35;cursor:default}
+  .cl-nav[hidden]{display:none}
+  .cl-nav span{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;color:var(--ink-soft);min-width:52px;text-align:center}
+</style>
+
+<section class="compartir">
+  <div class="wrap">
+    <div class="eyebrow" data-t="eyebrow">Share your books</div>
+    <h1 class="cl-h1 serif" data-t="h1">Share your favorite books</h1>
+    <p class="cl-lead" data-t="lead">Pick your favorites, add your photo and your handle, and share the image. Free, no sign-up, and nothing you choose leaves your browser.</p>
+
+    <div class="cl-layout">
+      <div>
+        <div class="cl-seg cl-modo" id="cl-modo" role="group" aria-label="Mode"></div>
+        <div class="cl-ejemplo" id="cl-ejemplo" hidden>
+          <span data-t="ejemploAviso">This is an example so you can see what you can make. Change the books and titles, or start yours from scratch.</span>
+          <button type="button" id="cl-mio" data-t="empezarMio">Start mine</button>
+        </div>
+        <div class="cl-sec" data-t="secTu">You</div>
+        <div class="cl-campos">
+          <div class="cl-yo">
+            <button type="button" class="cl-foto" id="cl-foto" aria-label="Choose your photo">+</button>
+            <div class="cl-foto-txt">
+              <button type="button" id="cl-foto-elegir" data-t="fotoElegir">Add your photo</button>
+              <span data-t="fotoNota">From your computer or your phone. It stays on your device.</span>
+            </div>
+            <input type="file" id="cl-foto-input" accept="image/*" class="cl-oculto" tabindex="-1">
+          </div>
+          <div class="cl-etq">
+            <span data-t="lRed">Your handle (optional)</span>
+            <div class="cl-redes" id="cl-redes" role="group"></div>
+            <div class="cl-usuario"><span>@</span><input class="cl-input" id="cl-usuario" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username"></div>
+          </div>
+          <label><span data-t="lBio">A line about you (optional)</span><input class="cl-input" id="cl-bio" maxlength="80" autocomplete="off"></label>
+        </div>
+        <div id="cl-modo-grid">
+        <div class="cl-sec" data-t="secLista">Your list</div>
+        <div class="cl-campos">
+          <label><span data-t="lTitulo">Title</span><input class="cl-input" id="cl-titulo" maxlength="60" autocomplete="off"></label>
+        </div>
+        <div class="cl-grid" id="cl-grid"></div>
+        <p class="cl-hint" data-t="hint">Tap an empty square to add a book (up to 9). Use the arrows to reorder.</p>
+        <div class="cl-sec" data-t="secFrase">The line that stayed with you</div>
+        <div class="cl-campos">
+          <label><span data-t="lFrase">A sentence from one of your books (optional)</span><textarea class="cl-input" id="cl-frase" maxlength="220" rows="3"></textarea></label>
+          <label><span data-t="lFraseLibro">From</span><select class="cl-input" id="cl-frase-libro"></select></label>
+        </div>
+        </div>
+        <div id="cl-modo-para" hidden>
+          <div class="cl-sec" data-t="secTarjetas">Your cards</div>
+          <div class="cl-campos">
+            <label><span data-t="lSerie">Series title (on every card)</span><input class="cl-input" id="cl-serie" maxlength="40" autocomplete="off"></label>
+          </div>
+          <div class="cl-tarjetas" id="cl-tarjetas"></div>
+          <button type="button" class="cl-mas" id="cl-otra" data-t="otraTarjeta">+ Another card</button>
+          <p class="cl-hint" data-t="hintPara">A series for a carousel, or in Story format for your stories and reels: the series title goes on every card and each card has its own, with up to 3 books.</p>
+        </div>
+        <div class="cl-sec" data-t="secDiseno">Design</div>
+        <div class="cl-diseno">
+          <div class="cl-seg" id="cl-formato" role="group" aria-label="Format"></div>
+          <div class="cl-temas" id="cl-temas" role="group" aria-label="Style"></div>
+        </div>
+      </div>
+      <div class="cl-preview">
+        <div class="cl-nav" id="cl-nav" hidden>
+          <button type="button" id="cl-ant" aria-label="Previous card">←</button>
+          <span id="cl-pos">1 / 1</span>
+          <button type="button" id="cl-sig" aria-label="Next card">→</button>
+        </div>
+        <canvas id="cl-canvas" width="1080" height="1350" role="img" aria-label="Preview of your image"></canvas>
+        <div class="cl-acciones">
+          <button type="button" class="btn btn-primary" id="cl-descargar" data-t="descargar">Download image</button>
+          <button type="button" class="btn btn-ghost" id="cl-copiar" hidden data-t="copiar">Copy image</button>
+          <button type="button" class="btn btn-ghost" id="cl-compartir" hidden data-t="compartir">Share</button>
+          <button type="button" class="btn btn-ghost" id="cl-todas" hidden>All cards</button>
+          <button type="button" class="btn btn-ghost" id="cl-limpiar" data-t="limpiar">Start over</button>
+        </div>
+        <p class="cl-cta"><span data-t="cta">In Aleph, your favorite books carry the line that stayed with you and the hours you actually spent reading them.</span>
+          <a href="/#notify" data-t="ctaLink">The first 100 get a year free.</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="cl-dlg" id="cl-dlg" aria-labelledby="cl-q-label">
+  <form class="cl-dlg-cab" id="cl-form" method="dialog">
+    <label id="cl-q-label" for="cl-q" class="cl-oculto" data-t="buscar">Search a book</label>
+    <input class="cl-input" id="cl-q" type="search" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="btn btn-ghost" id="cl-cerrar" data-t="cerrar">Close</button>
+  </form>
+  <ul class="cl-res" id="cl-res"></ul>
+  <div class="cl-estado" id="cl-estado"></div>
+</dialog>
+
+{% raw %}
+<script>
+(function () {
+  var DICC = { es: {
+    eyebrow: "Comparte tus libros", h1: "Comparte tus libros favoritos",
+    lead: "Elige tus favoritos, agrega tu foto y tu usuario, y comparte la imagen. Gratis, sin cuenta, y nada de lo que eliges sale de tu navegador.",
+    fotoElegir: "Agrega tu foto", fotoCambiar: "Cambiar foto", fotoQuitar: "Quitar", fotoNota: "De tu compu o de tu teléfono. Se queda en tu dispositivo.",
+    lTitulo: "Título", lRed: "Tu usuario (opcional)", ninguna: "Ninguna",
+    secTu: "Tú", secLista: "Tu lista", secFrase: "La frase que se te quedó", secDiseno: "Diseño",
+    lBio: "Una línea sobre ti (opcional)", lFrase: "Una frase de uno de tus libros (opcional)", lFraseLibro: "De",
+    otroLibro: "Otro libro", post: "Publicación", historia: "Historia", papel: "Papel", noche: "Noche", rubrica: "Rúbrica",
+    guardarFotos: "Guardar en Fotos", notaFotos: "En el menú, toca «Guardar imagen»: va a tu carrete.",
+    lema: "Únete a la Gran Conversación",
+    modoGrid: "Cuadrícula", modoPara: "Tarjetas", secTarjetas: "Tus tarjetas", lPara: "Mis favoritos para", eyebrowPara: "MIS FAVORITOS PARA", ejemplosPara: ["pensar con calma", "entender el poder", "un viaje largo", "leer en vacaciones"], otraTarjeta: "+ Otra tarjeta", quitarTarjeta: "Quitar", tarjeta: "Tarjeta", hintPara: "Una serie para un carrusel, o en formato Historia para tus historias y reels: el título de la serie va en todas y cada tarjeta lleva el suyo con hasta 3 libros.", lEncabezado: "Encabezado (opcional)", lTituloTarjeta: "Título", todas: function (n) { return "Todas (" + n + ")"; }, todasFotos: function (n) { return "Todas a Fotos (" + n + ")"; }, archivoPara: "tarjeta-aleph", anterior: "Tarjeta anterior", siguiente: "Tarjeta siguiente",
+    lSerie: "Título de la serie (va en todas)", ejemploAviso: "Es un ejemplo para que veas lo que se puede hacer. Cambia los libros y los títulos, o empieza el tuyo de cero.", empezarMio: "Empezar el mío",
+    preparando: "Preparando…", otraVez: function (n) { return "Listas: toca otra vez (" + n + ")"; },
+    hint: "Toca un cuadro vacío para agregar un libro (hasta 9). Usa las flechas para ordenarlos.",
+    descargar: "Descargar imagen", compartir: "Compartir", limpiar: "Empezar de nuevo", copiar: "Copiar imagen", copiada: "Copiada ✓", noCopio: "No se pudo copiar",
+    cta: "En Aleph, tus libros favoritos llevan la frase que se te quedó y las horas que de verdad los leíste.",
+    ctaLink: "Los primeros 100 tienen un año gratis.",
+    buscar: "Busca un libro", placeholder: "Título o autor", cerrar: "Cerrar",
+    tituloDefault: "Mis libros favoritos", buscando: "Buscando…",
+    nada: "No lo encontramos.", sinRed: "No pudimos buscar. Revisa tu conexión.",
+    sinPortada: function (q) { return "Agregar «" + q + "» sin portada"; },
+    agregar: "Agregar libro", mover: "Mover", quitar: "Quitar",
+    pie: "alephlibrary.com/shareyourbooks", archivo: "mis-libros-favoritos-aleph.png", vacio: "Agrega tus libros"
+  }, en: {
+    eyebrow: "Share your books", h1: "Share your favorite books",
+    lead: "Pick your favorites, add your photo and your handle, and share the image. Free, no sign-up, and nothing you choose leaves your browser.",
+    fotoElegir: "Add your photo", fotoCambiar: "Change photo", fotoQuitar: "Remove", fotoNota: "From your computer or your phone. It stays on your device.",
+    lTitulo: "Title", lRed: "Your handle (optional)", ninguna: "None",
+    secTu: "You", secLista: "Your list", secFrase: "The line that stayed with you", secDiseno: "Design",
+    lBio: "A line about you (optional)", lFrase: "A sentence from one of your books (optional)", lFraseLibro: "From",
+    otroLibro: "Another book", post: "Post", historia: "Story", papel: "Paper", noche: "Night", rubrica: "Rubric",
+    guardarFotos: "Save to Photos", notaFotos: "In the menu, tap “Save Image”: it goes to your camera roll.",
+    lema: "Join the Great Conversation",
+    modoGrid: "Grid", modoPara: "Cards", secTarjetas: "Your cards", lPara: "My favorites for", eyebrowPara: "MY FAVORITES FOR", ejemplosPara: ["thinking slowly", "understanding power", "a long trip", "a summer off"], otraTarjeta: "+ Another card", quitarTarjeta: "Remove", tarjeta: "Card", hintPara: "A series for a carousel, or in Story format for your stories and reels: the series title goes on every card and each card has its own, with up to 3 books.", lEncabezado: "Heading (optional)", lTituloTarjeta: "Title", todas: function (n) { return "All cards (" + n + ")"; }, todasFotos: function (n) { return "All to Photos (" + n + ")"; }, archivoPara: "card-aleph", anterior: "Previous card", siguiente: "Next card",
+    lSerie: "Series title (on every card)", ejemploAviso: "This is an example so you can see what you can make. Change the books and titles, or start yours from scratch.", empezarMio: "Start mine",
+    preparando: "Preparing…", otraVez: function (n) { return "Ready: tap again (" + n + ")"; },
+    hint: "Tap an empty square to add a book (up to 9). Use the arrows to reorder.",
+    descargar: "Download image", compartir: "Share", limpiar: "Start over", copiar: "Copy image", copiada: "Copied ✓", noCopio: "Couldn't copy",
+    cta: "In Aleph, your favorite books carry the line that stayed with you and the hours you actually spent reading them.",
+    ctaLink: "The first 100 get a year free.",
+    buscar: "Search a book", placeholder: "Title or author", cerrar: "Close",
+    tituloDefault: "My favorite books", buscando: "Searching…",
+    nada: "We couldn't find it.", sinRed: "We couldn't search. Check your connection.",
+    sinPortada: function (q) { return "Add “" + q + "” without a cover"; },
+    agregar: "Add a book", mover: "Move", quitar: "Remove",
+    pie: "alephlibrary.com/shareyourbooks", archivo: "my-favorite-books-aleph.png", vacio: "Add your books"
+  }, fr: {
+    eyebrow: "Partagez vos livres", h1: "Partagez vos livres préférés",
+    lead: "Choisissez vos préférés, ajoutez votre photo et votre pseudo, puis partagez l’image. Gratuit, sans inscription, et rien de ce que vous choisissez ne quitte votre navigateur.",
+    fotoElegir: "Ajouter votre photo", fotoCambiar: "Changer de photo", fotoQuitar: "Retirer", fotoNota: "Depuis votre ordinateur ou votre téléphone. Elle reste sur votre appareil.",
+    lTitulo: "Titre", lRed: "Votre pseudo (facultatif)", ninguna: "Aucun",
+    secTu: "Vous", secLista: "Votre liste", secFrase: "La phrase qui vous est restée", secDiseno: "Design",
+    lBio: "Une ligne sur vous (facultatif)", lFrase: "Une phrase de l’un de vos livres (facultatif)", lFraseLibro: "Tirée de",
+    otroLibro: "Un autre livre", post: "Publication", historia: "Story", papel: "Papier", noche: "Nuit", rubrica: "Carmin",
+    guardarFotos: "Enregistrer dans Photos", notaFotos: "Dans le menu, touchez « Enregistrer l’image » : elle va dans votre pellicule.",
+    lema: "Rejoignez la Grande Conversation",
+    modoGrid: "Grille", modoPara: "Cartes", secTarjetas: "Vos cartes", lPara: "Mes favoris pour", eyebrowPara: "MES FAVORIS POUR", ejemplosPara: ["penser lentement", "comprendre le pouvoir", "un long voyage", "les vacances"], otraTarjeta: "+ Une autre carte", quitarTarjeta: "Retirer", tarjeta: "Carte", hintPara: "Une série pour un carrousel, ou au format Story pour vos stories et reels : le titre de la série va sur toutes les cartes et chacune a le sien, avec jusqu’à 3 livres.", lEncabezado: "En-tête (facultatif)", lTituloTarjeta: "Titre", todas: function (n) { return "Toutes (" + n + ")"; }, todasFotos: function (n) { return "Toutes dans Photos (" + n + ")"; }, archivoPara: "carte-aleph", anterior: "Carte précédente", siguiente: "Carte suivante",
+    lSerie: "Titre de la série (sur toutes les cartes)", ejemploAviso: "C’est un exemple pour voir ce qu’on peut faire. Changez les livres et les titres, ou partez de zéro.", empezarMio: "Commencer le mien",
+    preparando: "Préparation…", otraVez: function (n) { return "Prêtes : touchez encore (" + n + ")"; },
+    hint: "Touchez une case vide pour ajouter un livre (jusqu’à 9). Utilisez les flèches pour changer l’ordre.",
+    descargar: "Télécharger l’image", compartir: "Partager", limpiar: "Recommencer", copiar: "Copier l’image", copiada: "Copiée ✓", noCopio: "Impossible de copier",
+    cta: "Dans Aleph, vos livres préférés gardent la phrase qui vous est restée et les heures que vous avez vraiment passées à les lire.",
+    ctaLink: "Les 100 premiers ont une année offerte.",
+    buscar: "Chercher un livre", placeholder: "Titre ou auteur", cerrar: "Fermer",
+    tituloDefault: "Mes livres préférés", buscando: "Recherche…",
+    nada: "Introuvable.", sinRed: "Recherche impossible. Vérifiez votre connexion.",
+    sinPortada: function (q) { return "Ajouter « " + q + " » sans couverture"; },
+    agregar: "Ajouter un livre", mover: "Déplacer", quitar: "Retirer",
+    pie: "alephlibrary.com/shareyourbooks", archivo: "mes-livres-preferes-aleph.png", vacio: "Ajoutez vos livres"
+  }, pt: {
+    eyebrow: "Compartilhe seus livros", h1: "Compartilhe seus livros favoritos",
+    lead: "Escolha seus favoritos, adicione sua foto e seu usuário e compartilhe a imagem. Grátis, sem cadastro, e nada do que você escolhe sai do seu navegador.",
+    fotoElegir: "Adicionar sua foto", fotoCambiar: "Trocar foto", fotoQuitar: "Remover", fotoNota: "Do computador ou do celular. Ela fica no seu dispositivo.",
+    lTitulo: "Título", lRed: "Seu usuário (opcional)", ninguna: "Nenhuma",
+    secTu: "Você", secLista: "Sua lista", secFrase: "A frase que ficou com você", secDiseno: "Design",
+    lBio: "Uma linha sobre você (opcional)", lFrase: "Uma frase de um dos seus livros (opcional)", lFraseLibro: "De",
+    otroLibro: "Outro livro", post: "Post", historia: "Story", papel: "Papel", noche: "Noite", rubrica: "Carmim",
+    guardarFotos: "Salvar em Fotos", notaFotos: "No menu, toque em “Salvar Imagem”: ela vai para a sua fototeca.",
+    lema: "Junte-se à Grande Conversa",
+    modoGrid: "Grade", modoPara: "Cartões", secTarjetas: "Seus cartões", lPara: "Meus favoritos para", eyebrowPara: "MEUS FAVORITOS PARA", ejemplosPara: ["pensar com calma", "entender o poder", "uma viagem longa", "ler nas férias"], otraTarjeta: "+ Outro cartão", quitarTarjeta: "Remover", tarjeta: "Cartão", hintPara: "Uma série para um carrossel, ou no formato Story para seus stories e reels: o título da série vai em todos e cada cartão tem o seu, com até 3 livros.", lEncabezado: "Cabeçalho (opcional)", lTituloTarjeta: "Título", todas: function (n) { return "Todos (" + n + ")"; }, todasFotos: function (n) { return "Todos para Fotos (" + n + ")"; }, archivoPara: "cartao-aleph", anterior: "Cartão anterior", siguiente: "Próximo cartão",
+    lSerie: "Título da série (vai em todos)", ejemploAviso: "É um exemplo para você ver o que dá para fazer. Troque os livros e os títulos, ou comece o seu do zero.", empezarMio: "Começar o meu",
+    preparando: "Preparando…", otraVez: function (n) { return "Prontos: toque de novo (" + n + ")"; },
+    hint: "Toque num quadro vazio para adicionar um livro (até 9). Use as setas para mudar a ordem.",
+    descargar: "Baixar imagem", compartir: "Compartilhar", limpiar: "Começar de novo", copiar: "Copiar imagem", copiada: "Copiada ✓", noCopio: "Não foi possível copiar",
+    cta: "No Aleph, seus livros favoritos guardam a frase que ficou com você e as horas que você realmente passou lendo cada um.",
+    ctaLink: "Os 100 primeiros ganham um ano grátis.",
+    buscar: "Buscar um livro", placeholder: "Título ou autor", cerrar: "Fechar",
+    tituloDefault: "Meus livros favoritos", buscando: "Buscando…",
+    nada: "Não encontramos.", sinRed: "Não conseguimos buscar. Verifique sua conexão.",
+    sinPortada: function (q) { return "Adicionar “" + q + "” sem capa"; },
+    agregar: "Adicionar livro", mover: "Mover", quitar: "Remover",
+    pie: "alephlibrary.com/shareyourbooks", archivo: "meus-livros-favoritos-aleph.png", vacio: "Adicione seus livros"
+  }, ru: {
+    eyebrow: "Поделитесь книгами", h1: "Поделитесь любимыми книгами",
+    lead: "Выберите любимые книги, добавьте фото и свой ник и поделитесь картинкой. Бесплатно, без регистрации, и ничего из выбранного не покидает ваш браузер.",
+    fotoElegir: "Добавить фото", fotoCambiar: "Сменить фото", fotoQuitar: "Убрать", fotoNota: "С компьютера или телефона. Фото остаётся на вашем устройстве.",
+    lTitulo: "Название", lRed: "Ваш ник (необязательно)", ninguna: "Нет",
+    secTu: "Вы", secLista: "Ваш список", secFrase: "Фраза, которая запомнилась", secDiseno: "Оформление",
+    lBio: "Строка о себе (необязательно)", lFrase: "Фраза из одной из ваших книг (необязательно)", lFraseLibro: "Из книги",
+    otroLibro: "Другая книга", post: "Пост", historia: "Сторис", papel: "Бумага", noche: "Ночь", rubrica: "Кармин",
+    guardarFotos: "Сохранить в Фото", notaFotos: "В меню нажмите «Сохранить изображение»: оно попадёт в вашу медиатеку.",
+    lema: "Присоединяйтесь к Великому разговору",
+    modoGrid: "Сетка", modoPara: "Карточки", secTarjetas: "Ваши карточки", lPara: "Мои любимые для", eyebrowPara: "МОИ ЛЮБИМЫЕ ДЛЯ", ejemplosPara: ["неспешных размышлений", "понимания власти", "долгой дороги", "отпуска"], otraTarjeta: "+ Ещё карточка", quitarTarjeta: "Убрать", tarjeta: "Карточка", hintPara: "Серия для карусели или в формате Story для историй и reels: название серии стоит на всех карточках, а у каждой — свой заголовок и до 3 книг.", lEncabezado: "Надзаголовок (необязательно)", lTituloTarjeta: "Заголовок", todas: function (n) { return "Все (" + n + ")"; }, todasFotos: function (n) { return "Все в Фото (" + n + ")"; }, archivoPara: "kartochka-aleph", anterior: "Предыдущая карточка", siguiente: "Следующая карточка",
+    lSerie: "Название серии (на всех карточках)", ejemploAviso: "Это пример, чтобы вы увидели, что можно сделать. Замените книги и заголовки или начните своё с нуля.", empezarMio: "Начать своё",
+    preparando: "Готовим…", otraVez: function (n) { return "Готово: нажмите ещё раз (" + n + ")"; },
+    hint: "Нажмите на пустую клетку, чтобы добавить книгу (до 9). Стрелками можно менять порядок.",
+    descargar: "Скачать картинку", compartir: "Поделиться", limpiar: "Начать заново", copiar: "Копировать картинку", copiada: "Скопировано ✓", noCopio: "Не удалось скопировать",
+    cta: "В Aleph ваши любимые книги хранят фразу, которая вам запомнилась, и часы, которые вы действительно провели за чтением.",
+    ctaLink: "Первые 100 получают год бесплатно.",
+    buscar: "Найти книгу", placeholder: "Название или автор", cerrar: "Закрыть",
+    tituloDefault: "Мои любимые книги", buscando: "Ищем…",
+    nada: "Ничего не нашлось.", sinRed: "Не удалось выполнить поиск. Проверьте подключение.",
+    sinPortada: function (q) { return "Добавить «" + q + "» без обложки"; },
+    agregar: "Добавить книгу", mover: "Переместить", quitar: "Убрать",
+    pie: "alephlibrary.com/shareyourbooks", archivo: "moi-lyubimye-knigi-aleph.png", vacio: "Добавьте свои книги"
+  } };
+  var pedido = (new URLSearchParams(location.search).get("idioma") || "").toLowerCase();
+  var idioma = DICC[pedido] ? pedido : (navigator.language || "en").toLowerCase().slice(0, 2);
+  if (!DICC[idioma]) idioma = "en";
+  var T = DICC[idioma];
+  document.querySelectorAll("[data-t]").forEach(function (n) {
+    var v = T[n.getAttribute("data-t")]; if (typeof v === "string") n.textContent = v;
+  });
+  if (idioma !== "en") {
+    document.documentElement.lang = idioma; document.title = T.h1 + " — Aleph";
+    var irAPortada = document.querySelector('[data-t="ctaLink"]'); if (irAPortada) irAPortada.setAttribute("href", "/" + idioma + "/#notify");
+  }
+  document.querySelectorAll("[data-idioma-auto]").forEach(function (a) { if (a.getAttribute("data-idioma-auto") === idioma) a.setAttribute("aria-current", "page"); });
+
+  var TRAZO = {
+    x: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z",
+    tiktok: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+  };
+  var REDES = [
+    { id: "instagram", nombre: "Instagram" }, { id: "x", nombre: "X" },
+    { id: "tiktok", nombre: "TikTok" }, { id: "facebook", nombre: "Facebook" }
+  ];
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgRed(id) {
+    var s = document.createElementNS(SVGNS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    function hijo(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); s.appendChild(e); return e; }
+    if (TRAZO[id]) hijo("path", { d: TRAZO[id], fill: "currentColor" });
+    else if (id === "instagram") {
+      hijo("rect", { x: 2.5, y: 2.5, width: 19, height: 19, rx: 5.5, fill: "none", stroke: "currentColor", "stroke-width": 2.2 });
+      hijo("circle", { cx: 12, cy: 12, r: 4.4, fill: "none", stroke: "currentColor", "stroke-width": 2.2 });
+      hijo("circle", { cx: 17.4, cy: 6.6, r: 1.3, fill: "currentColor" });
+    } else if (id === "facebook") {
+      hijo("rect", { x: 2.5, y: 2.5, width: 19, height: 19, rx: 5, fill: "none", stroke: "currentColor", "stroke-width": 2.2 });
+      var t = hijo("text", { x: 13.4, y: 19.2, "text-anchor": "middle", "font-size": 16, "font-weight": 800, "font-family": "Helvetica, Arial, sans-serif", fill: "currentColor" });
+      t.textContent = "f";
+    }
+    return s;
+  }
+
+  var PALETA = ["#7FA88B", "#6E8CB0", "#6FB0AE", "#9182B0", "#C08BA0", "#9A968F", "#CF9A6A"];
+  var CLAVE = "aleph.compartirLibros";
+  var vacios = function () { return [null, null, null, null, null, null, null, null, null]; };
+  var tarjetaVacia = function () { return { titulo: "", libros: [null, null, null] }; };
+  var st = { libros: vacios(), titulo: "", red: "instagram", usuario: "", foto: "", bio: "", frase: "", fraseLibro: -1, formato: "post", tema: "papel",
+             modo: "grid", serie: "", tarjetas: [tarjetaVacia()], actual: 0, esEjemplo: false };
+  var LIBROS_EJ = {
+    quijote: [14428305, { es: "Don Quijote de la Mancha", en: "Don Quixote", fr: "Don Quichotte", pt: "Dom Quixote", ru: "Дон Кихот" }, { def: "Miguel de Cervantes", ru: "Мигель де Сервантес" }],
+    cien: [12627383, { es: "Cien años de soledad", en: "One Hundred Years of Solitude", fr: "Cent ans de solitude", pt: "Cem anos de solidão", ru: "Сто лет одиночества" }, { def: "Gabriel García Márquez", ru: "Габриэль Гарсиа Маркес" }],
+    paramo: [15154618, { def: "Pedro Páramo", ru: "Педро Парамо" }, { def: "Juan Rulfo", ru: "Хуан Рульфо" }],
+    principito: [10708272, { es: "El principito", en: "The Little Prince", fr: "Le Petit Prince", pt: "O Pequeno Príncipe", ru: "Маленький принц" }, { def: "Antoine de Saint-Exupéry", ru: "Антуан де Сент-Экзюпери" }],
+    crimen: [9411873, { es: "Crimen y castigo", en: "Crime and Punishment", fr: "Crime et Châtiment", pt: "Crime e Castigo", ru: "Преступление и наказание" }, { def: "Fyodor Dostoevsky", es: "Fiódor Dostoievski", fr: "Fiodor Dostoïevski", pt: "Fiódor Dostoiévski", ru: "Фёдор Достоевский" }],
+    orgullo: [14348537, { es: "Orgullo y prejuicio", en: "Pride and Prejudice", fr: "Orgueil et Préjugés", pt: "Orgulho e Preconceito", ru: "Гордость и предубеждение" }, { def: "Jane Austen", ru: "Джейн Остин" }],
+    meta: [12820198, { es: "La metamorfosis", en: "The Metamorphosis", fr: "La Métamorphose", pt: "A Metamorfose", ru: "Превращение" }, { def: "Franz Kafka", ru: "Франц Кафка" }],
+    ficciones: [13854343, { es: "Ficciones", en: "Ficciones", fr: "Fictions", pt: "Ficções", ru: "Вымыслы" }, { def: "Jorge Luis Borges", ru: "Хорхе Луис Борхес" }],
+    viejo: [463307, { es: "El viejo y el mar", en: "The Old Man and the Sea", fr: "Le Vieil Homme et la Mer", pt: "O Velho e o Mar", ru: "Старик и море" }, { def: "Ernest Hemingway", ru: "Эрнест Хемингуэй" }],
+    med: [211529, { es: "Meditaciones", en: "Meditations", fr: "Pensées pour moi-même", pt: "Meditações", ru: "Наедине с собой" }, { def: "Marcus Aurelius", es: "Marco Aurelio", fr: "Marc Aurèle", pt: "Marco Aurélio", ru: "Марк Аврелий" }],
+    walden: [11248037, { def: "Walden", ru: "Уолден" }, { def: "Henry David Thoreau", ru: "Генри Дэвид Торо" }],
+    sidd: [6562535, { def: "Siddhartha", ru: "Сиддхартха" }, { def: "Hermann Hesse", ru: "Герман Гессе" }],
+    principe: [6603635, { es: "El príncipe", en: "The Prince", fr: "Le Prince", pt: "O Príncipe", ru: "Государь" }, { def: "Niccolò Machiavelli", es: "Nicolás Maquiavelo", fr: "Nicolas Machiavel", pt: "Nicolau Maquiavel", ru: "Никколо Макиавелли" }],
+    n1984: [9267242, { def: "1984" }, { def: "George Orwell", ru: "Джордж Оруэлл" }],
+    granja: [11261770, { es: "Rebelión en la granja", en: "Animal Farm", fr: "La Ferme des animaux", pt: "A Revolução dos Bichos", ru: "Скотный двор" }, { def: "George Orwell", ru: "Джордж Оруэлл" }],
+    odisea: [9045853, { es: "La Odisea", en: "The Odyssey", fr: "L’Odyssée", pt: "A Odisseia", ru: "Одиссея" }, { def: "Homer", es: "Homero", fr: "Homère", pt: "Homero", ru: "Гомер" }],
+    moby: [10544254, { def: "Moby Dick", ru: "Моби Дик" }, { def: "Herman Melville", ru: "Герман Мелвилл" }]
+  };
+  var TEXTOS_EJ = {
+    es: { titulo: "Los que me formaron", frase: "El que lee mucho y anda mucho, ve mucho y sabe mucho.", serie: "Mis favoritos para" },
+    en: { titulo: "The books that shaped me", frase: "He who reads much and walks much, sees much and knows much.", serie: "My favorites for" },
+    fr: { titulo: "Ceux qui m’ont formé", frase: "Qui lit beaucoup et marche beaucoup voit beaucoup et sait beaucoup.", serie: "Mes favoris pour" },
+    pt: { titulo: "Os que me formaram", frase: "Quem lê muito e anda muito vê muito e sabe muito.", serie: "Meus favoritos para" },
+    ru: { titulo: "Книги, которые меня сформировали", frase: "Кто много читает и много ходит, тот много видит и много знает.", serie: "Мои любимые книги для" }
+  };
+  function libroEj(k) {
+    var d = LIBROS_EJ[k];
+    return { title: d[1][idioma] || d[1].def, author: d[2][idioma] || d[2].def, cover: d[0] };
+  }
+  function ejemplo() {
+    var tx = TEXTOS_EJ[idioma] || TEXTOS_EJ.en;
+    return {
+      libros: ["quijote", "cien", "paramo", "principito", "crimen", "orgullo", "meta", "ficciones", "viejo"].map(libroEj),
+      titulo: tx.titulo, frase: tx.frase, fraseLibro: 0, serie: tx.serie,
+      tarjetas: [["med", "walden", "sidd"], ["principe", "n1984", "granja"], ["odisea", "quijote", "moby"]].map(function (ks, i) {
+        return { titulo: T.ejemplosPara[i], libros: ks.map(libroEj) };
+      }),
+      actual: 0, esEjemplo: true
+    };
+  }
+  var habiaGuardado = false;
+  try {
+    var g = JSON.parse(localStorage.getItem(CLAVE) || "null");
+    if (g && Array.isArray(g.libros) && g.libros.length === 9) { st = Object.assign(st, g); habiaGuardado = true; }
+  } catch (e) {}
+  if (!habiaGuardado) st = Object.assign(st, ejemplo());
+  if (typeof st.serie !== "string") st.serie = "";
+  if (!st.serie && Array.isArray(st.tarjetas)) {
+    var conEnc = st.tarjetas.filter(function (c) { return c && typeof c.encabezado === "string" && c.encabezado.trim(); })[0];
+    if (conEnc) st.serie = conEnc.encabezado;
+  }
+  if (!Array.isArray(st.tarjetas) || !st.tarjetas.length) st.tarjetas = [tarjetaVacia()];
+  st.tarjetas = st.tarjetas.slice(0, 8).map(function (c) {
+    var l = Array.isArray(c && c.libros) ? c.libros.slice(0, 3) : [];
+    while (l.length < 3) l.push(null);
+    return { titulo: (c && typeof c.titulo === "string") ? c.titulo : "", libros: l };
+  });
+  if (!(st.actual >= 0 && st.actual < st.tarjetas.length)) st.actual = 0;
+  if (st.modo !== "para") st.modo = "grid";
+  var modoPedido = new URLSearchParams(location.search).get("modo");
+  if (modoPedido === "grid" || modoPedido === "para") st.modo = modoPedido;
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(st)); } catch (e) {} }
+  function tocar() { if (st.esEjemplo) { st.esEjemplo = false; pintarAviso(); } }
+  var $aviso = document.getElementById("cl-ejemplo");
+  function pintarAviso() { $aviso.hidden = !st.esEjemplo; }
+
+  function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto != null) e.textContent = texto; return e; }
+  function portadaURL(id, tam) { return "https://covers.openlibrary.org/b/id/" + encodeURIComponent(id) + "-" + tam + ".jpg"; }
+  function colorDe(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return PALETA[h % PALETA.length]; }
+
+  var $titulo = document.getElementById("cl-titulo");
+  $titulo.placeholder = T.tituloDefault; $titulo.value = st.titulo;
+  $titulo.addEventListener("input", function () { st.titulo = $titulo.value; tocar(); guardar(); dibujar(); });
+
+  var $redes = document.getElementById("cl-redes"), $usuario = document.getElementById("cl-usuario");
+  $usuario.value = st.usuario;
+  function pintarRedes() {
+    $redes.textContent = "";
+    REDES.forEach(function (r) {
+      var b = el("button", "cl-red"); b.type = "button";
+      b.setAttribute("aria-pressed", String(st.red === r.id));
+      b.appendChild(svgRed(r.id)); b.appendChild(el("span", null, r.nombre));
+      b.addEventListener("click", function () { st.red = r.id; guardar(); pintarRedes(); dibujar(); });
+      $redes.appendChild(b);
+    });
+  }
+  $usuario.addEventListener("input", function () {
+    st.usuario = $usuario.value.replace(/^@+/, "").replace(/\s+/g, "");
+    if ($usuario.value !== st.usuario) $usuario.value = st.usuario;
+    guardar(); dibujar();
+  });
+
+  var $bio = document.getElementById("cl-bio"), $frase = document.getElementById("cl-frase");
+  var $fraseLibro = document.getElementById("cl-frase-libro");
+  $bio.value = st.bio || ""; $frase.value = st.frase || "";
+  $bio.addEventListener("input", function () { st.bio = $bio.value; guardar(); dibujar(); });
+  $frase.addEventListener("input", function () { st.frase = $frase.value; tocar(); guardar(); dibujar(); });
+  $fraseLibro.addEventListener("change", function () { st.fraseLibro = Number($fraseLibro.value); guardar(); dibujar(); });
+  function pintarFraseLibro() {
+    $fraseLibro.textContent = "";
+    var hay = false;
+    st.libros.forEach(function (l, i) {
+      if (!l) return;
+      hay = true;
+      var o = el("option", null, l.title + (l.author ? " — " + l.author : "")); o.value = String(i); $fraseLibro.appendChild(o);
+    });
+    var otro = el("option", null, T.otroLibro); otro.value = "-1"; $fraseLibro.appendChild(otro);
+    if (st.fraseLibro >= 0 && !st.libros[st.fraseLibro]) st.fraseLibro = -1;
+    if (st.fraseLibro < 0 && hay && !st.frase) st.fraseLibro = st.libros.findIndex(Boolean);
+    $fraseLibro.value = String(st.fraseLibro);
+  }
+  var TEMAS = {
+    papel:   { fondo: "#F4F0E7", tinta: "#201D18", suave: "#5C5445", acento: "#9E2B25", linea: "#D0C7B2", muestra: "#F4F0E7" },
+    noche:   { fondo: "#141218", tinta: "#EDE6D6", suave: "#ABA5B4", acento: "#E9614F", linea: "#3A3542", muestra: "#141218" },
+    rubrica: { fondo: "#7C2019", tinta: "#F7EFE3", suave: "#EBCFC2", acento: "#F2C46D", linea: "#A2463B", muestra: "#7C2019" }
+  };
+  var $formato = document.getElementById("cl-formato"), $temas = document.getElementById("cl-temas");
+  function pintarDiseno() {
+    $formato.textContent = "";
+    [["post", T.post], ["historia", T.historia]].forEach(function (f) {
+      var b = el("button", null, f[1]); b.type = "button"; b.setAttribute("aria-pressed", String(st.formato === f[0]));
+      b.addEventListener("click", function () { st.formato = f[0]; guardar(); pintarDiseno(); dibujar(); });
+      $formato.appendChild(b);
+    });
+    $temas.textContent = "";
+    ["papel", "noche", "rubrica"].forEach(function (k) {
+      var b = el("button", "cl-tema"); b.type = "button"; b.setAttribute("aria-pressed", String(st.tema === k));
+      var m = el("i"); m.style.background = TEMAS[k].muestra; b.appendChild(m); b.appendChild(el("span", null, T[k]));
+      b.addEventListener("click", function () { st.tema = k; guardar(); pintarDiseno(); dibujar(); });
+      $temas.appendChild(b);
+    });
+  }
+
+  var $foto = document.getElementById("cl-foto"), $fotoInput = document.getElementById("cl-foto-input");
+  var $fotoBtn = document.getElementById("cl-foto-elegir");
+  var fotoImg = null;
+  function cargarFoto() {
+    fotoImg = null;
+    $foto.textContent = "";
+    if (!st.foto) { $foto.textContent = "+"; $fotoBtn.textContent = T.fotoElegir; quitarBtn.hidden = true; dibujar(); return; }
+    var im = el("img"); im.alt = ""; im.src = st.foto; $foto.appendChild(im);
+    var c = new Image(); c.onload = function () { fotoImg = c; dibujar(); }; c.src = st.foto;
+    $fotoBtn.textContent = T.fotoCambiar; quitarBtn.hidden = false;
+  }
+  var quitarBtn = el("button", null, T.fotoQuitar); quitarBtn.type = "button";
+  quitarBtn.style.color = "var(--ink-faint)"; quitarBtn.style.fontWeight = "500";
+  $fotoBtn.parentNode.insertBefore(quitarBtn, $fotoBtn.nextSibling);
+  quitarBtn.addEventListener("click", function () { st.foto = ""; guardar(); cargarFoto(); });
+  function elegirFoto() { $fotoInput.click(); }
+  $foto.addEventListener("click", elegirFoto); $fotoBtn.addEventListener("click", elegirFoto);
+  $fotoInput.addEventListener("change", function () {
+    var f = $fotoInput.files && $fotoInput.files[0];
+    if (!f) return;
+    var u = URL.createObjectURL(f), im = new Image();
+    im.onload = function () {
+      var lado = Math.min(im.naturalWidth, im.naturalHeight), L = 320;
+      var c = document.createElement("canvas"); c.width = L; c.height = L;
+      c.getContext("2d").drawImage(im, (im.naturalWidth - lado) / 2, (im.naturalHeight - lado) / 2, lado, lado, 0, 0, L, L);
+      st.foto = c.toDataURL("image/jpeg", 0.86);
+      URL.revokeObjectURL(u); $fotoInput.value = "";
+      guardar(); cargarFoto();
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); };
+    im.src = u;
+  });
+
+  var imgs = {};
+  function imagen(id) {
+    if (!id) return null;
+    if (imgs[id]) return imgs[id];
+    var im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = dibujar; im.onerror = function () { im.fallo = true; dibujar(); };
+    im.src = portadaURL(id, "L");
+    imgs[id] = im;
+    return im;
+  }
+
+  var $grid = document.getElementById("cl-grid");
+  var destino = 0;
+  function pintarCasillas() {
+    $grid.textContent = "";
+    st.libros.forEach(function (l, i) {
+      if (!l) {
+        var b = el("button", "cl-slot", "+"); b.type = "button";
+        b.setAttribute("aria-label", T.agregar + " " + (i + 1));
+        b.addEventListener("click", function () { abrirBusqueda(i); });
+        $grid.appendChild(b); return;
+      }
+      var d = el("div", "cl-slot lleno");
+      if (l.cover) {
+        var im = el("img"); im.src = portadaURL(l.cover, "M"); im.alt = l.title; im.loading = "lazy"; d.appendChild(im);
+      } else {
+        var s = el("div", "sin", l.title); s.style.background = colorDe(l.title); d.appendChild(s);
+      }
+      var c = el("div", "cl-ctl");
+      var izq = el("button", null, "←"); izq.type = "button"; izq.setAttribute("aria-label", T.mover + " ←"); izq.disabled = i === 0;
+      var x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", T.quitar + ": " + l.title);
+      var der = el("button", null, "→"); der.type = "button"; der.setAttribute("aria-label", T.mover + " →"); der.disabled = i === 8;
+      izq.addEventListener("click", function () { mover(i, i - 1); });
+      der.addEventListener("click", function () { mover(i, i + 1); });
+      x.addEventListener("click", function () { st.libros[i] = null; cambio(); });
+      c.appendChild(izq); c.appendChild(x); c.appendChild(der); d.appendChild(c);
+      d.title = l.title + (l.author ? " — " + l.author : "");
+      $grid.appendChild(d);
+    });
+  }
+  function mover(a, b) { if (b < 0 || b > 8) return; var t = st.libros[a]; st.libros[a] = st.libros[b]; st.libros[b] = t; cambio(); }
+  function cambio() { tocar(); guardar(); pintarCasillas(); pintarFraseLibro(); dibujar(); }
+
+  var $dlg = document.getElementById("cl-dlg"), $q = document.getElementById("cl-q");
+  var $res = document.getElementById("cl-res"), $estado = document.getElementById("cl-estado");
+  $q.placeholder = T.placeholder;
+  document.getElementById("cl-cerrar").addEventListener("click", function () { $dlg.close(); });
+  document.getElementById("cl-form").addEventListener("submit", function (e) { e.preventDefault(); buscar(); });
+  var alElegir = null;
+  function abrirBusqueda(i, cb) {
+    destino = i; alElegir = cb || null; $q.value = ""; $res.textContent = ""; $estado.textContent = "";
+    if ($dlg.showModal) $dlg.showModal(); else $dlg.setAttribute("open", "");
+    setTimeout(function () { $q.focus(); }, 30);
+  }
+  var espera = null, turno = 0;
+  $q.addEventListener("input", function () { clearTimeout(espera); espera = setTimeout(buscar, 350); });
+  function elegir(libro) {
+    $dlg.close();
+    if (alElegir) { alElegir(libro); alElegir = null; return; }
+    st.libros[destino] = libro; cambio();
+  }
+  function buscar() {
+    var q = $q.value.trim();
+    $res.textContent = "";
+    if (q.length < 2) { $estado.textContent = ""; return; }
+    var mio = ++turno;
+    $estado.textContent = T.buscando;
+    var url = "https://openlibrary.org/search.json?limit=12&fields=key,title,author_name,cover_i,first_publish_year&q=" + encodeURIComponent(q);
+    var ctl = new AbortController(); setTimeout(function () { ctl.abort(); }, 9000);
+    fetch(url, { signal: ctl.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        if (mio !== turno) return;
+        $estado.textContent = "";
+        var docs = (j.docs || []).filter(function (d) { return d.title; });
+        docs.forEach(function (d) {
+          var li = el("li"), b = el("button"); b.type = "button";
+          if (d.cover_i) { var im = el("img"); im.src = portadaURL(d.cover_i, "S"); im.alt = ""; im.loading = "lazy"; b.appendChild(im); }
+          else b.appendChild(el("div", "ph"));
+          var t = el("div"); t.appendChild(el("div", "t", d.title));
+          var autor = (d.author_name || [])[0] || "";
+          t.appendChild(el("div", "a", [autor, d.first_publish_year].filter(Boolean).join(" · ")));
+          b.appendChild(t);
+          b.addEventListener("click", function () { elegir({ title: d.title, author: autor, cover: d.cover_i || null }); });
+          li.appendChild(b); $res.appendChild(li);
+        });
+        if (!docs.length) $estado.textContent = T.nada;
+        var li2 = el("li"), b2 = el("button"); b2.type = "button";
+        b2.appendChild(el("div", "ph")); b2.appendChild(el("div", "t", T.sinPortada(q)));
+        b2.addEventListener("click", function () { elegir({ title: q, author: "", cover: null }); });
+        li2.appendChild(b2); $res.appendChild(li2);
+      })
+      .catch(function () { if (mio === turno) $estado.textContent = T.sinRed; });
+  }
+
+  var $canvas = document.getElementById("cl-canvas"), ctx = $canvas.getContext("2d");
+  var W = 1080, M = 90;
+  var SERIF = 'ui-serif, "New York", "Iowan Old Style", Palatino, Georgia, serif';
+  var SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif';
+  var logo = new Image(); logo.onload = dibujar; logo.src = "/aleph_logo_tinta_transparente.png";
+  var logos = {};
+  function logoDe(color) {
+    if (!logo.complete || !logo.naturalWidth) return null;
+    if (logos[color]) return logos[color];
+    var c = document.createElement("canvas"); c.width = logo.naturalWidth; c.height = logo.naturalHeight;
+    var g = c.getContext("2d"); g.drawImage(logo, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
+    logos[color] = c; return c;
+  }
+
+  function lineas(texto, ancho, maxLineas) {
+    var palabras = texto.split(/\s+/).filter(Boolean), out = [], linea = "";
+    palabras.forEach(function (p) {
+      var prueba = linea ? linea + " " + p : p;
+      if (ctx.measureText(prueba).width > ancho && linea) { out.push(linea); linea = p; } else linea = prueba;
+    });
+    if (linea) out.push(linea);
+    if (out.length > maxLineas) { out = out.slice(0, maxLineas); out[maxLineas - 1] = out[maxLineas - 1].replace(/\s*\S*$/, "") + "…"; }
+    return out;
+  }
+  function redondo(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function iconoRed(id, x, y, t, color, fondo) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(t / 24, t / 24); ctx.fillStyle = color; ctx.strokeStyle = color;
+    if (TRAZO[id] && window.Path2D) { ctx.fill(new Path2D(TRAZO[id])); }
+    else if (id === "instagram") {
+      ctx.lineWidth = 2.2; redondo(2.5, 2.5, 19, 19, 5.5); ctx.stroke();
+      ctx.beginPath(); ctx.arc(12, 12, 4.4, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(17.4, 6.6, 1.3, 0, Math.PI * 2); ctx.fill();
+    } else if (id === "facebook") {
+      ctx.lineWidth = 2.2; redondo(2.5, 2.5, 19, 19, 5); ctx.stroke();
+      ctx.font = "800 16px Helvetica, Arial, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("f", 13.4, 19.2);
+    }
+    ctx.restore();
+  }
+
+  function dibujar() {
+    if (st.modo === "para") { dibujarPara(st.tarjetas[st.actual] || tarjetaVacia(), st.actual); programarPreparacion(); }
+    else dibujarCuadricula();
+  }
+  function dibujarCuadricula() {
+    var historia = st.formato === "historia";
+    var H = historia ? 1920 : 1350;
+    if ($canvas.height !== H) $canvas.height = H;
+    var t = TEMAS[st.tema] || TEMAS.papel;
+    var arriba = historia ? 230 : 64, abajo = historia ? 250 : 0;
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = t.fondo; ctx.fillRect(0, 0, W, H);
+
+    var lg = logoDe(t.tinta);
+    if (lg) { var lh = 40, lw = lg.width * lh / lg.height; ctx.drawImage(lg, M, arriba, lw, lh); }
+
+    var y = arriba + 84, xTexto = M, F = historia ? 156 : 140;
+    var conFoto = !!fotoImg;
+    if (conFoto) xTexto = M + F + 34;
+    var anchoTexto = W - M - xTexto;
+    ctx.font = "700 " + (historia ? 64 : 58) + "px " + SERIF;
+    var lsTitulo = lineas((st.titulo || "").trim() || T.tituloDefault, anchoTexto, 2);
+    var altoTitulo = lsTitulo.length * (historia ? 72 : 66);
+    ctx.font = "italic 400 28px " + SERIF;
+    var lsBio = (st.bio || "").trim() ? lineas(st.bio.trim(), anchoTexto, 2) : [];
+    var altoTexto = altoTitulo + (st.usuario ? 48 : 0) + lsBio.length * 38 + (lsBio.length ? 8 : 0);
+    var altoEnc = Math.max(conFoto ? F : 0, altoTexto);
+    if (conFoto) {
+      var fy = y + (altoEnc - F) / 2;
+      ctx.save(); ctx.beginPath(); ctx.arc(M + F / 2, fy + F / 2, F / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+      ctx.drawImage(fotoImg, M, fy, F, F); ctx.restore();
+      ctx.beginPath(); ctx.arc(M + F / 2, fy + F / 2, F / 2 + 4, 0, Math.PI * 2); ctx.strokeStyle = t.acento; ctx.lineWidth = 3; ctx.stroke();
+    }
+    var ty = y + (altoEnc - altoTexto) / 2;
+    ctx.fillStyle = t.tinta; ctx.font = "700 " + (historia ? 64 : 58) + "px " + SERIF;
+    lsTitulo.forEach(function (l) { ty += historia ? 64 : 58; ctx.fillText(l, xTexto, ty); ty += historia ? 8 : 8; });
+    if (st.usuario) {
+      ty += 40;
+      iconoRed(st.red, xTexto, ty - 27, 32, t.tinta, t.fondo);
+      ctx.fillStyle = t.suave; ctx.font = "600 30px " + SANS;
+      ctx.fillText("@" + st.usuario, xTexto + 44, ty);
+    }
+    if (lsBio.length) {
+      ty += 8; ctx.fillStyle = t.suave; ctx.font = "italic 400 28px " + SERIF;
+      lsBio.forEach(function (l) { ty += 38; ctx.fillText(l, xTexto, ty); });
+    }
+    var top = y + altoEnc + (historia ? 70 : 46);
+
+    var pieY = H - abajo - 52, lineaPie = H - abajo - 96;
+
+    var frase = (st.frase || "").trim(), fuente = "";
+    if (frase) {
+      var lb = st.fraseLibro >= 0 ? st.libros[st.fraseLibro] : null;
+      if (lb) fuente = "— " + lb.title + (lb.author ? ", " + lb.author : "");
+    }
+    var fondoFrase = lineaPie - 30;
+    if (frase) {
+      ctx.font = "italic 400 " + (historia ? 40 : 34) + "px " + SERIF;
+      var lsFrase = lineas("“" + frase + "”", W - 2 * M - 40, historia ? 5 : 3);
+      var paso = historia ? 54 : 46;
+      var altoFrase = lsFrase.length * paso + (fuente ? 46 : 0);
+      var fy0 = fondoFrase - altoFrase;
+      ctx.fillStyle = t.acento; ctx.fillRect(M, fy0 + 8, 4, altoFrase - (fuente ? 30 : 4));
+      ctx.fillStyle = t.tinta;
+      var yy = fy0;
+      lsFrase.forEach(function (l) { yy += paso; ctx.fillText(l, M + 32, yy - 10); });
+      if (fuente) { ctx.font = "500 24px " + SANS; ctx.fillStyle = t.suave; ctx.fillText(lineas(fuente, W - 2 * M - 40, 1)[0], M + 32, yy + 34); }
+      fondoFrase = fy0 - (historia ? 60 : 40);
+    }
+
+    var elegidos = st.libros.filter(Boolean);
+    var cw = historia ? 262 : 236, ch = cw * 1.5, gx = 34, gy = 30;
+    var filas = Math.max(1, Math.ceil(elegidos.length / 3));
+    var alto = filas * ch + (filas - 1) * gy;
+    var disponible = fondoFrase - top;
+    if (alto > disponible) { var esc = disponible / alto; cw *= esc; ch *= esc; gx *= esc; gy *= esc; alto = disponible; }
+    var y0 = top + Math.max(0, (disponible - alto) / 2);
+    if (!elegidos.length) {
+      ctx.font = "italic 400 34px " + SERIF; ctx.fillStyle = t.suave; ctx.textAlign = "center";
+      ctx.fillText(T.vacio, W / 2, top + disponible / 2); ctx.textAlign = "left";
+    }
+    var sombra = st.tema === "papel" ? "rgba(32,29,24,.22)" : "rgba(0,0,0,.45)";
+    elegidos.forEach(function (l, i) {
+      var f = Math.floor(i / 3), enFila = Math.min(3, elegidos.length - f * 3), c = i % 3;
+      var x0 = (W - (enFila * cw + (enFila - 1) * gx)) / 2;
+      var x = x0 + c * (cw + gx), yy = y0 + f * (ch + gy);
+      ctx.save();
+      ctx.shadowColor = sombra; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+      redondo(x, yy, cw, ch, 8); ctx.fillStyle = colorDe(l.title); ctx.fill();
+      ctx.restore();
+      var im = imagen(l.cover);
+      ctx.save(); redondo(x, yy, cw, ch, 8); ctx.clip();
+      if (im && im.complete && im.naturalWidth && !im.fallo) {
+        var r = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+        var iw = im.naturalWidth * r, ih = im.naturalHeight * r;
+        ctx.drawImage(im, x + (cw - iw) / 2, yy + (ch - ih) / 2, iw, ih);
+      } else {
+        ctx.fillStyle = "#F7F2E8"; ctx.font = "600 " + Math.round(cw * 0.105) + "px " + SERIF;
+        var lt = lineas(l.title, cw - 32, 5), ly = yy + ch - 22 - (lt.length - 1) * cw * 0.125;
+        lt.forEach(function (s) { ctx.fillText(s, x + 16, ly); ly += cw * 0.125; });
+        if (l.author) { ctx.font = "400 " + Math.round(cw * 0.07) + "px " + SANS; ctx.fillText(l.author, x + 16, yy + 34); }
+      }
+      ctx.restore();
+    });
+
+    ctx.fillStyle = t.linea; ctx.fillRect(M, lineaPie, W - 2 * M, 1);
+    ctx.font = "italic 400 25px " + SERIF; ctx.fillStyle = t.suave;
+    ctx.fillText("Aleph · " + T.lema, M, pieY);
+    ctx.font = "600 22px " + SANS; ctx.fillStyle = t.acento; ctx.textAlign = "right";
+    ctx.fillText(T.pie, W - M, pieY);
+    ctx.textAlign = "left";
+  }
+
+  function portadaEn(l, x, y, w, h, ang, sombra) {
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2); ctx.rotate(ang); ctx.translate(-w / 2, -h / 2);
+    ctx.shadowColor = sombra; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14;
+    redondo(0, 0, w, h, 10); ctx.fillStyle = colorDe(l.title); ctx.fill();
+    ctx.shadowColor = "transparent";
+    var im = imagen(l.cover);
+    redondo(0, 0, w, h, 10); ctx.clip();
+    if (im && im.complete && im.naturalWidth && !im.fallo) {
+      var r = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * r, ih = im.naturalHeight * r;
+      ctx.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih);
+    } else {
+      ctx.fillStyle = "#F7F2E8"; ctx.font = "600 " + Math.round(w * 0.105) + "px " + SERIF;
+      var lt = lineas(l.title, w - 36, 5), ly = h - 26 - (lt.length - 1) * w * 0.125;
+      lt.forEach(function (s) { ctx.fillText(s, 18, ly); ly += w * 0.125; });
+      if (l.author) { ctx.font = "400 " + Math.round(w * 0.07) + "px " + SANS; ctx.fillText(lineas(l.author, w - 36, 1)[0], 18, 40); }
+    }
+    redondo(1, 1, w - 2, h - 2, 9); ctx.strokeStyle = "rgba(0,0,0,.10)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+  }
+  function dibujarPara(c, indice) {
+    var historia = st.formato === "historia";
+    var H = historia ? 1920 : 1350;
+    if ($canvas.height !== H) $canvas.height = H;
+    var t = TEMAS[st.tema] || TEMAS.papel;
+    var arriba = historia ? 230 : 70, abajo = historia ? 250 : 0;
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = t.fondo; ctx.fillRect(0, 0, W, H);
+    var lg = logoDe(t.tinta);
+    if (lg) { var lh = 36, lw = lg.width * lh / lg.height; ctx.drawImage(lg, M, arriba, lw, lh); }
+    var y = arriba + (historia ? 120 : 80);
+    var encabezado = (st.serie || "").trim(), titulo = (c.titulo || "").trim();
+    if (encabezado) {
+      y += 50;
+      ctx.font = "700 26px " + SANS; ctx.fillStyle = t.acento;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "6px";
+      ctx.fillText(lineas(encabezado.toLocaleUpperCase(idioma), W - 2 * M, 1)[0], M, y);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    }
+    if (titulo) {
+      ctx.font = "700 " + (historia ? 88 : 80) + "px " + SERIF; ctx.fillStyle = t.tinta;
+      var ls = lineas(titulo, W - 2 * M, 3), paso = historia ? 96 : 88;
+      ls.forEach(function (l) { y += paso; ctx.fillText(l, M, y); });
+    }
+    var libros = c.libros.filter(Boolean);
+    var lineaPie = H - abajo - 96, pieY = H - abajo - 52;
+    var listaAlto = libros.length ? libros.length * 40 + 30 : 0;
+    var zonaArriba = y + (historia ? 90 : 60), zonaAbajo = lineaPie - listaAlto - (historia ? 70 : 40);
+    var dispo = zonaAbajo - zonaArriba;
+    var sombra = st.tema === "papel" ? "rgba(32,29,24,.28)" : "rgba(0,0,0,.5)";
+    if (!libros.length) {
+      ctx.font = "italic 400 34px " + SERIF; ctx.fillStyle = t.suave; ctx.textAlign = "center";
+      ctx.fillText(T.vacio, W / 2, zonaArriba + dispo / 2); ctx.textAlign = "left";
+    } else {
+      var ch = Math.min(dispo, historia ? 760 : 620), cw = ch / 1.5;
+      var cx = W / 2, cy = zonaArriba + dispo / 2;
+      var lados = libros.length === 3 ? [libros[0], libros[2]] : libros.length === 2 ? [libros[0], libros[1]] : [];
+      var centro = libros.length === 3 ? libros[1] : libros.length === 1 ? libros[0] : null;
+      var sw = cw * 0.84, sh = ch * 0.84, sep = cw * 0.72;
+      if (libros.length === 2) {
+        portadaEn(lados[0], cx - sep * 0.62 - sw / 2, cy - sh / 2, sw, sh, -0.06, sombra);
+        portadaEn(lados[1], cx + sep * 0.62 - sw / 2, cy - sh / 2, sw, sh, 0.06, sombra);
+      } else {
+        if (lados.length) {
+          portadaEn(lados[0], cx - sep - sw / 2, cy - sh / 2 + 18, sw, sh, -0.09, sombra);
+          portadaEn(lados[1], cx + sep - sw / 2, cy - sh / 2 + 18, sw, sh, 0.09, sombra);
+        }
+        portadaEn(centro, cx - cw / 2, cy - ch / 2, cw, ch, 0, sombra);
+      }
+      var ly = zonaAbajo + (historia ? 70 : 52);
+      libros.forEach(function (l, i) {
+        ctx.font = "600 26px " + SANS; ctx.fillStyle = t.tinta;
+        var linea = (i + 1) + "  " + l.title + (l.author ? " — " + l.author : "");
+        ctx.fillText(lineas(linea, W - 2 * M, 1)[0], M, ly); ly += 40;
+      });
+    }
+    ctx.fillStyle = t.linea; ctx.fillRect(M, lineaPie, W - 2 * M, 1);
+    if (st.usuario) {
+      iconoRed(st.red, M, pieY - 25, 30, t.suave, t.fondo);
+      ctx.fillStyle = t.suave; ctx.font = "600 26px " + SANS; ctx.fillText("@" + st.usuario, M + 42, pieY);
+    } else {
+      ctx.font = "italic 400 25px " + SERIF; ctx.fillStyle = t.suave; ctx.fillText("Aleph · " + T.lema, M, pieY);
+    }
+    ctx.font = "600 22px " + SANS; ctx.fillStyle = t.acento; ctx.textAlign = "right";
+    ctx.fillText("alephlibrary.com", W - M, pieY); ctx.textAlign = "left";
+  }
+
+  var $modo = document.getElementById("cl-modo"), $modoGrid = document.getElementById("cl-modo-grid");
+  var $modoPara = document.getElementById("cl-modo-para"), $tarjetas = document.getElementById("cl-tarjetas");
+  var $otra = document.getElementById("cl-otra"), $nav = document.getElementById("cl-nav"), $pos = document.getElementById("cl-pos");
+  var $ant = document.getElementById("cl-ant"), $sig = document.getElementById("cl-sig"), $todas = document.getElementById("cl-todas");
+  $ant.setAttribute("aria-label", T.anterior); $sig.setAttribute("aria-label", T.siguiente);
+  function pintarModo() {
+    $modo.textContent = "";
+    [["grid", T.modoGrid], ["para", T.modoPara]].forEach(function (m) {
+      var b = el("button", null, m[1]); b.type = "button"; b.setAttribute("aria-pressed", String(st.modo === m[0]));
+      b.addEventListener("click", function () { st.modo = m[0]; guardar(); pintarModo(); dibujar(); });
+      $modo.appendChild(b);
+    });
+    var para = st.modo === "para";
+    $modoGrid.hidden = para; $modoPara.hidden = !para;
+    $nav.hidden = !para || st.tarjetas.length < 2;
+    $pos.textContent = (st.actual + 1) + " / " + st.tarjetas.length;
+    $ant.disabled = st.actual === 0; $sig.disabled = st.actual >= st.tarjetas.length - 1;
+    var llenas = conContenido().length;
+    $todas.hidden = !(para && llenas > 1);
+    $todas.textContent = (aFotos ? T.todasFotos : T.todas)(llenas);
+    if (para) pintarTarjetas();
+  }
+  function conContenido() {
+    return st.tarjetas.filter(function (c) { return (c.titulo || "").trim() || c.libros.some(Boolean); });
+  }
+  var $serie = document.getElementById("cl-serie");
+  $serie.value = st.serie; $serie.placeholder = T.lPara;
+  $serie.addEventListener("input", function () { st.serie = $serie.value; tocar(); guardar(); dibujar(); });
+  function elegirTarjeta(i) { if (i < 0 || i >= st.tarjetas.length || i === st.actual) return; st.actual = i; guardar(); pintarModo(); dibujar(); }
+  $ant.addEventListener("click", function () { elegirTarjeta(st.actual - 1); });
+  $sig.addEventListener("click", function () { elegirTarjeta(st.actual + 1); });
+  $otra.addEventListener("click", function () {
+    if (st.tarjetas.length >= 8) return;
+    st.tarjetas.push(tarjetaVacia()); st.actual = st.tarjetas.length - 1; guardar(); pintarModo(); dibujar();
+  });
+  function actualizarTodas() {
+    var llenas = conContenido().length;
+    $todas.hidden = !(st.modo === "para" && llenas > 1);
+    $todas.textContent = (aFotos ? T.todasFotos : T.todas)(llenas);
+  }
+  function pintarTarjetas() {
+    $tarjetas.textContent = "";
+    $otra.disabled = st.tarjetas.length >= 8;
+    st.tarjetas.forEach(function (c, k) {
+      var caja = el("div", "cl-tj"); caja.setAttribute("aria-current", String(k === st.actual));
+      caja.addEventListener("click", function (e) { if (e.target === caja || e.target.classList.contains("cl-tj-cab")) elegirTarjeta(k); });
+      caja.addEventListener("focusin", function () { elegirTarjeta(k); });
+      var cab = el("div", "cl-tj-cab"); cab.appendChild(el("span", "n", T.tarjeta + " " + (k + 1)));
+      if (st.tarjetas.length > 1) {
+        var q = el("button", null, T.quitarTarjeta); q.type = "button";
+        q.addEventListener("click", function (e) {
+          e.stopPropagation(); st.tarjetas.splice(k, 1); st.actual = Math.min(st.actual, st.tarjetas.length - 1);
+          guardar(); pintarModo(); dibujar();
+        });
+        cab.appendChild(q);
+      }
+      caja.appendChild(cab);
+      var campos = el("div", "cl-campos");
+      var lTit = el("label"); lTit.appendChild(el("span", null, T.lTituloTarjeta));
+      var inp = el("input", "cl-input"); inp.maxLength = 60; inp.autocomplete = "off"; inp.value = c.titulo;
+      inp.placeholder = T.ejemplosPara[k % T.ejemplosPara.length];
+      inp.addEventListener("input", function () { c.titulo = inp.value; tocar(); guardar(); actualizarTodas(); if (k === st.actual) dibujar(); });
+      lTit.appendChild(inp); campos.appendChild(lTit);
+      caja.appendChild(campos);
+      var g3 = el("div", "cl-grid");
+      c.libros.forEach(function (l, i) {
+        if (!l) {
+          var b = el("button", "cl-slot", "+"); b.type = "button"; b.setAttribute("aria-label", T.agregar + " " + (i + 1));
+          b.addEventListener("click", function () {
+            st.actual = k;
+            abrirBusqueda(i, function (libro) { c.libros[i] = libro; tocar(); guardar(); pintarModo(); dibujar(); });
+          });
+          g3.appendChild(b); return;
+        }
+        var d = el("div", "cl-slot lleno");
+        if (l.cover) { var im = el("img"); im.src = portadaURL(l.cover, "M"); im.alt = l.title; im.loading = "lazy"; d.appendChild(im); }
+        else { var s = el("div", "sin", l.title); s.style.background = colorDe(l.title); d.appendChild(s); }
+        var ctl = el("div", "cl-ctl");
+        var iz = el("button", null, "←"); iz.type = "button"; iz.disabled = i === 0; iz.setAttribute("aria-label", T.mover + " ←");
+        var x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", T.quitar + ": " + l.title);
+        var de = el("button", null, "→"); de.type = "button"; de.disabled = i === 2; de.setAttribute("aria-label", T.mover + " →");
+        iz.addEventListener("click", function () { var tmp = c.libros[i - 1]; c.libros[i - 1] = c.libros[i]; c.libros[i] = tmp; st.actual = k; tocar(); guardar(); pintarModo(); dibujar(); });
+        de.addEventListener("click", function () { var tmp = c.libros[i + 1]; c.libros[i + 1] = c.libros[i]; c.libros[i] = tmp; st.actual = k; tocar(); guardar(); pintarModo(); dibujar(); });
+        x.addEventListener("click", function () { c.libros[i] = null; st.actual = k; tocar(); guardar(); pintarModo(); dibujar(); });
+        ctl.appendChild(iz); ctl.appendChild(x); ctl.appendChild(de); d.appendChild(ctl);
+        d.title = l.title + (l.author ? " — " + l.author : "");
+        g3.appendChild(d);
+      });
+      caja.appendChild(g3);
+      $tarjetas.appendChild(caja);
+    });
+  }
+  function esperarPortadas(listo) {
+    var ids = []; st.tarjetas.forEach(function (c) { c.libros.forEach(function (l) { if (l && l.cover) ids.push(l.cover); }); });
+    ids.forEach(imagen);
+    var intentos = 0;
+    (function revisar() {
+      var faltan = ids.some(function (id) { var im = imgs[id]; return im && !im.complete && !im.fallo; });
+      if (faltan && intentos++ < 40) setTimeout(revisar, 100); else listo();
+    })();
+  }
+  var listas = { clave: "", archivos: null, preparando: false, avisar: [] };
+  function claveTarjetas() {
+    return JSON.stringify([st.serie, conContenido(), st.formato, st.tema, st.usuario, st.red, idioma]);
+  }
+  function dibujarFuera(c, k) {
+    var visible = $canvas, ctxVisible = ctx;
+    var lienzo = document.createElement("canvas"); lienzo.width = W; lienzo.height = visible.height;
+    $canvas = lienzo; ctx = lienzo.getContext("2d");
+    try { dibujarPara(c, k); } finally { $canvas = visible; ctx = ctxVisible; }
+    return lienzo;
+  }
+  function prepararTodas(cb) {
+    if (cb) listas.avisar.push(cb);
+    var clave = claveTarjetas();
+    if (listas.archivos && listas.clave === clave) { var fs0 = listas.archivos; listas.avisar.splice(0).forEach(function (f) { f(fs0); }); return; }
+    if (listas.preparando) return;
+    listas.preparando = true;
+    esperarPortadas(function () {
+      var llenas = conContenido(), archivos = [], k = 0;
+      (function siguiente() {
+        if (k >= llenas.length) {
+          listas.preparando = false;
+          if (claveTarjetas() !== clave) { prepararTodas(); return; }
+          listas.clave = clave; listas.archivos = archivos;
+          listas.avisar.splice(0).forEach(function (f) { f(archivos); });
+          return;
+        }
+        var lienzo = dibujarFuera(llenas[k], k), n = k;
+        lienzo.toBlob(function (b) {
+          if (b) archivos.push(new File([b], T.archivoPara + "-" + (n + 1) + ".png", { type: "image/png" }));
+          k++; siguiente();
+        }, "image/png");
+      })();
+    });
+  }
+  var esperaPrep = null;
+  function programarPreparacion() {
+    if (st.modo !== "para" || conContenido().length < 2) return;
+    if (listas.archivos && listas.clave === claveTarjetas()) return;
+    clearTimeout(esperaPrep);
+    esperaPrep = setTimeout(function () { prepararTodas(); }, 900);
+  }
+  function entregar(fs) {
+    if (!fs.length) return;
+    if (puedeArchivos) { navigator.share({ files: fs }).catch(function () {}); return; }
+    fs.forEach(function (f, i) {
+      setTimeout(function () {
+        var u = URL.createObjectURL(f), a = document.createElement("a");
+        a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+      }, i * 350);
+    });
+  }
+  $todas.addEventListener("click", function () {
+    if (listas.archivos && listas.clave === claveTarjetas()) { entregar(listas.archivos); actualizarTodas(); return; }
+    $todas.disabled = true; $todas.textContent = T.preparando;
+    prepararTodas(function (fs) {
+      $todas.disabled = false;
+      if (puedeArchivos) $todas.textContent = T.otraVez(fs.length);
+      else { entregar(fs); actualizarTodas(); }
+    });
+  });
+
+  function archivo(cb) { $canvas.toBlob(function (b) { cb(b); }, "image/png"); }
+  var puedeArchivos = false;
+  try {
+    var prueba = new File([new Blob(["x"], { type: "image/png" })], "x.png", { type: "image/png" });
+    puedeArchivos = !!(navigator.canShare && navigator.canShare({ files: [prueba] }));
+  } catch (e) {}
+  var esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var $descargar = document.getElementById("cl-descargar"), $comp = document.getElementById("cl-compartir");
+  function nombreArchivo() { return st.modo === "para" ? T.archivoPara + "-" + (st.actual + 1) + ".png" : T.archivo; }
+  var aFotos = esIOS && puedeArchivos;
+  if (aFotos) {
+    $descargar.textContent = T.guardarFotos;
+    var nota = el("p", "cl-hint", T.notaFotos); $descargar.parentNode.parentNode.insertBefore(nota, $descargar.parentNode.nextSibling);
+  } else if (puedeArchivos) {
+    $comp.hidden = false;
+  }
+  $descargar.addEventListener("click", function () {
+    archivo(function (b) {
+      if (!b) return;
+      if (aFotos) {
+        navigator.share({ files: [new File([b], nombreArchivo(), { type: "image/png" })] }).catch(function () {});
+        return;
+      }
+      var u = URL.createObjectURL(b), a = document.createElement("a");
+      a.href = u; a.download = nombreArchivo(); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+    });
+  });
+  var $copiar = document.getElementById("cl-copiar");
+  if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) $copiar.hidden = false;
+  $copiar.addEventListener("click", function () {
+    var png = new Promise(function (ok, mal) { $canvas.toBlob(function (b) { b ? ok(b) : mal(); }, "image/png"); });
+    navigator.clipboard.write([new ClipboardItem({ "image/png": png })])
+      .then(function () { $copiar.textContent = T.copiada; })
+      .catch(function () { $copiar.textContent = T.noCopio; })
+      .then(function () { setTimeout(function () { $copiar.textContent = T.copiar; }, 1800); });
+  });
+  $comp.addEventListener("click", function () {
+    archivo(function (b) {
+      if (!b) return;
+      var f = new File([b], nombreArchivo(), { type: "image/png" });
+      navigator.share({ files: [f], title: (st.titulo || T.tituloDefault), text: T.pie }).catch(function () {});
+    });
+  });
+  function empezarDeCero() {
+    st = { libros: vacios(), titulo: "", red: st.red, usuario: st.usuario, foto: st.foto, bio: st.bio, frase: "", fraseLibro: -1, formato: st.formato, tema: st.tema,
+           modo: st.modo, serie: "", tarjetas: [tarjetaVacia()], actual: 0, esEjemplo: false };
+    $titulo.value = ""; $frase.value = ""; $serie.value = ""; pintarAviso(); pintarModo(); cambio();
+  }
+  document.getElementById("cl-mio").addEventListener("click", empezarDeCero);
+  document.getElementById("cl-limpiar").addEventListener("click", function () {
+    empezarDeCero();
+    st.usuario = ""; st.foto = ""; st.bio = ""; $usuario.value = ""; $bio.value = ""; cargarFoto(); guardar(); dibujar();
+  });
+
+  pintarAviso();
+  pintarRedes();
+  pintarModo();
+  pintarDiseno();
+  pintarCasillas();
+  pintarFraseLibro();
+  cargarFoto();
+  dibujar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibujar);
+})();
+</script>
+{% endraw %}
